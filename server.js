@@ -171,15 +171,105 @@ const server = createServer(async (req, res) => {
       }
     }
 
+    // ---------- 馆外承包商维修单：公开入口 / 承包商入口 / 内勤入口 ----------
+    if (req.method === 'GET' && pathname === '/api/public/repair-board') {
+      return sendJson(res, 200, system.publicRepairBoard());
+    }
+
+    const publicRepairMatch = pathname.match(/^\/api\/public\/repair-orders\/([^/]+)$/)
+      || pathname.match(/^\/api\/public\/repairs\/([^/]+)$/);
+    if (req.method === 'GET' && publicRepairMatch) {
+      const version = url.searchParams.get('version');
+      return sendJson(res, 200, system.publicRepairLookup(decodeURIComponent(publicRepairMatch[1]), version ? { version } : {}));
+    }
+
+    if (req.method === 'GET' && pathname === '/api/contractor/repair-board') {
+      return sendJson(res, 200, system.contractorRepairView({
+        contractorId: url.searchParams.get('contractorId') || req.headers['x-contractor-id'] || 'CTR-LZ-01',
+        workerId: url.searchParams.get('workerId') || req.headers['x-worker-id'] || null,
+      }));
+    }
+
+    if (req.method === 'GET' && pathname === '/api/repair/backoffice') {
+      return sendJson(res, 200, system.repairBackoffice());
+    }
+
+    if (req.method === 'GET' && pathname === '/api/repair/overview') {
+      return sendJson(res, 200, system.repairOverview());
+    }
+
+    if (req.method === 'POST' && pathname === '/api/repair/demo/prepare') {
+      const body = await readBody(req);
+      return sendJson(res, 200, system.prepareRepairScenario(body));
+    }
+
+    if (req.method === 'POST' && pathname === '/api/repair/demo/propagate-hb') {
+      const body = await readBody(req);
+      return sendJson(res, 200, system.propagateHbRepairs(body));
+    }
+
+    if (req.method === 'POST' && pathname === '/api/repair/demo/propagate-sp') {
+      const body = await readBody(req);
+      return sendJson(res, 200, system.propagateSpRepairs(body));
+    }
+
+    if (req.method === 'POST' && pathname === '/api/repair/demo/publish-fine') {
+      const body = await readBody(req);
+      return sendJson(res, 200, system.publishFineRepairReschedule(body));
+    }
+
+    if (req.method === 'POST' && pathname === '/api/repair/demo/coarse-promise') {
+      const body = await readBody(req);
+      return sendJson(res, 200, system.publishCoarseRepairPromise(body.publicNo || 'PUB-MNT-0001', body));
+    }
+
+    const repairInternalMatch = pathname.match(/^\/api\/repair\/orders\/([^/]+)\/internal$/);
+    if (req.method === 'POST' && repairInternalMatch) {
+      const body = await readBody(req);
+      return sendJson(res, 200, system.updateRepairInternalDetails(decodeURIComponent(repairInternalMatch[1]), body.patch || body, body));
+    }
+
+    const repairGrantMatch = pathname.match(/^\/api\/repair\/grants\/([^/]+)$/);
+    if (req.method === 'POST' && repairGrantMatch) {
+      const body = await readBody(req);
+      return sendJson(res, 200, system.updateRepairFieldGrant(decodeURIComponent(repairGrantMatch[1]), body, body));
+    }
+
+    const repairAcceptMatch = pathname.match(/^\/api\/repair\/orders\/([^/]+)\/accept$/);
+    if (req.method === 'POST' && repairAcceptMatch) {
+      const body = await readBody(req);
+      return sendJson(res, 200, system.acceptRepairArrangement(decodeURIComponent(repairAcceptMatch[1]), body));
+    }
+
+    const repairReminderMatch = pathname.match(/^\/api\/repair\/reminders\/([^/]+)\/revoke$/);
+    if (req.method === 'POST' && repairReminderMatch) {
+      const body = await readBody(req);
+      return sendJson(res, 200, system.revokeRepairReminder(decodeURIComponent(repairReminderMatch[1]), body));
+    }
+
+    const repairReviewMatch = pathname.match(/^\/api\/repair\/reviews\/([^/]+)\/lock$/);
+    if (req.method === 'POST' && repairReviewMatch) {
+      const body = await readBody(req);
+      return sendJson(res, 200, system.lockRepairReviewItem(decodeURIComponent(repairReviewMatch[1]), body));
+    }
+
+    if (req.method === 'POST' && pathname === '/api/repair/duty-trips') {
+      const body = await readBody(req);
+      return sendJson(res, 200, system.createRepairDutyTrip(body));
+    }
+
     if (pathname.startsWith('/api/')) {
       return sendJson(res, 404, { ok: false, error: 'API not found' });
     }
     return serveStatic(req, res, pathname);
   } catch (error) {
-    return sendJson(res, error.code === 'SESSION_OPEN' ? 409 : 400, {
+    const status = error.status || (error.code === 'SESSION_OPEN' ? 409 : 400);
+    return sendJson(res, status, {
       ok: false,
       error: error.message,
       code: error.code || 'BAD_REQUEST',
+      ...(error.missingBatches ? { missingBatches: error.missingBatches } : {}),
+      ...(error.unauthorizedWorkerIds ? { unauthorizedWorkerIds: error.unauthorizedWorkerIds, eligibleWorkerIds: error.eligibleWorkerIds } : {}),
     });
   }
 });

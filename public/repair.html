@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>馆外维修单 · 公开粒度与联合台信号</title>
+    <link rel="stylesheet" href="/static/styles.css" />
+    <link rel="stylesheet" href="/static/repair.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div>
+        <p class="kicker">馆外承包商维修单 · 最小公开信号 · 方案 B</p>
+        <h1>场次暂停更新后，维修单公开到什么粒度？</h1>
+        <p class="subtitle">
+          公开入口只呈现<b>已批准公告版本内的维修时窗段</b>（公开号 + 看板栏目 + 日期/起止 + 区域概称 + 版本）；
+          经办人、细条款、工人身份、授权区、隐私复核范围与签署人真名只在内勤/受权承包商入口可见。
+          <a href="/">← 返回两馆排映台</a>
+        </p>
+      </div>
+      <div class="top-actions">
+        <button id="btn-prepare" class="primary">① 准备维修旧案</button>
+        <button id="btn-hb">② HB 批次：订正复办并传导（整单解除）</button>
+        <button id="btn-sp">③ SP 批次：缩短独占并传导（部分时窗解除）</button>
+        <button id="btn-publish" class="primary">④ 两馆核齐 · 发布细时段重排（方案 B）</button>
+      </div>
+    </header>
+
+    <main class="layout repair-layout">
+      <section class="brief">
+        <article class="card narrative">
+          <h2>本次要核对的四件事</h2>
+          <ol class="scenario-list">
+            <li><strong>两种变化可从旧案追到</strong><span>HB（CR-2026-011）整单由暂停变可播；SP（AMEND-LIC-A-SP-01）仅晚场时窗解除、下午场仍暂停。参考工作树用 <code>baseline_checks/cut.mjs</code>、<code>window.mjs</code> 确认同一原工单追加轮次。</span></li>
+            <li><strong>联合台最小信号</strong><span>信号逐段给出可用时段，并附每一次修改的签署链（谁、什么角色、何时、签名指纹）与批次/订正引用。</span></li>
+            <li><strong>信号驱动真实动作</strong><span>创建值班行程（校验工人维护区授权）、撤销已失实的独立提醒、锁定一条内部隐私待复查事项。</span></li>
+            <li><strong>两个入口各自能办的事</strong><span>公开看板/按号回查只读且字段最小；承包商入口按字段许可与工人授权变化；内勤入口可改内部条款、换许可、执行动作。公告窗与公开号不变时，只改内勤经办人/细条款，公开结果保持相同。</span></li>
+          </ol>
+          <div id="action-result" class="action-result" aria-live="polite"></div>
+        </article>
+
+        <article class="card">
+          <div class="card-head">
+            <h2>维修台计数</h2>
+            <button id="btn-refresh" class="small">刷新</button>
+          </div>
+          <div id="counts" class="counts"></div>
+          <h3>选定决策</h3>
+          <div id="policy-box" class="policy-box"></div>
+        </article>
+
+        <article class="card log-card">
+          <h2>操作与审计反馈</h2>
+          <div id="op-log" class="events"></div>
+        </article>
+      </section>
+
+      <section class="console card repair-console">
+        <nav class="tabs" aria-label="维修入口">
+          <button class="tab active" data-entry="public">公开看板（匿名）</button>
+          <button class="tab" data-entry="contractor">承包商入口（字段许可+授权区）</button>
+          <button class="tab" data-entry="internal">内勤入口（维修联合台）</button>
+        </nav>
+        <div class="tab-actions">
+          <span id="view-title" class="view-title"></span>
+          <span id="entry-meta" class="muted"></span>
+        </div>
+        <div id="entry-view" class="role-view"></div>
+      </section>
+    </main>
+
+    <script src="/static/repair.js" type="module"></script>
+  </body>
+</html>

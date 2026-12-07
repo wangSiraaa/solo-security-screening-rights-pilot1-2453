@@ -1,0 +1,10 @@
+>> 创建参考工作树：/tmp/solo-reference-worktree-2456 @ 9f4dbabad2f8c65c21d25f7de6e5d430dd7fc21d（初始任务材料，不含本次维修子系统改动）
+Preparing worktree (detached HEAD 9f4dbab)
+HEAD is now at 9f4dbab Initial task materials 2456
+>> git worktree list
+/workspace                         9f4dbab (detached HEAD)
+/tmp/solo-reference-worktree-2456  9f4dbab (detached HEAD)
+>> 在参考工作树运行项目附的两个小测
+Edition correction releases the one blocked screening and preserves the earlier work order.
+The noon hold survives the shorter window and the evening screening becomes playable.
+>> 参考工作树小测全部通过：两种变化均可从原工单旧轮次追到。

@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import { createRepairApi, seedRepairState } from './repair.js';
 
 const ARCHITECTURE = 'ONE_TIME_LOCAL_LEDGER';
 
@@ -264,6 +265,8 @@ function seedState() {
       },
     },
     events: [],
+    // 馆外承包商维修单子系统：公开看板投影、字段许可、维护区授权、值班行程、提醒与隐私复核。
+    repair: seedRepairState(),
   };
 }
 
@@ -291,6 +294,18 @@ export const EXPORT_MATRIX = [
     name: '联合排映台岗位',
     aloneCanExport: ['双方确认同版后的发布包', '两馆准许公开的合同片段', '仅同版作品的最小放映字段', '撞期核查、暂停/解除/复办工单'],
     aloneCannotReconstruct: ['未确认重合的目录和近似名候选', '完整合同、底价、内部备注', '散会后的一次性句柄', '仅凭案号重新向两馆原册发起同版核验'],
+  },
+  {
+    post: 'repair-public',
+    name: '馆外维修公开看板入口（匿名）',
+    aloneCanExport: ['公开号（PUB-MNT-*）与看板栏目', '已批准公告窗和维修时窗段（日期/起止/区域公开概称）', '公开版本历史（旧版仍可按号回查）', '公开粒度策略与能力说明'],
+    aloneCannotReconstruct: ['内勤经办人与细工单条款', '工人真实姓名/电话与维护区授权名单', '隐私复核范围与被锁定事项', '签署人真名（仅角色/签名指纹）', '排映工单号、场次号与版权订正台账', '未批公告的草稿细时段'],
+  },
+  {
+    post: 'repair-internal',
+    name: '维修联合台内勤入口',
+    aloneCanExport: ['维修单全量（含经办人/细条款/内部备注）', '两馆批次核齐状态与带签署链的最小维护信号', '承包商字段许可台账', '工人、授权维护区与值班行程', '独立提醒及其撤销记录', '隐私复核事项与锁定记录、看板重排配额'],
+    aloneCannotReconstruct: ['两馆版权原册与合同底价', '一次性会话句柄映射', '对馆目录（仍只经排映台既有边界获取最小字段）'],
   },
 ];
 
@@ -334,6 +349,12 @@ export function createSystem() {
     const wo = state.desk.workOrders.find((w) => w.id === woId);
     assert(wo, `未知工单 ${woId}`);
     return wo;
+  }
+
+  function findScreening(screeningId) {
+    return state.archives.a.screenings.find((s) => s.id === screeningId)
+      || state.archives.b.screenings.find((s) => s.id === screeningId)
+      || null;
   }
 
   function findRelease(workKey) {
@@ -967,6 +988,16 @@ export function createSystem() {
     };
   }
 
+  const repair = createRepairApi({
+    getState: () => state,
+    log,
+    clone,
+    getScreening: findScreening,
+    ensureInitialDesk: () => (state.desk.workOrders.length === 0 ? prepareInitialCollision() : null),
+    runHbBatch: () => runCorrectionAndReplayHb(),
+    runSpBatch: () => shortenSpExclusivityToBeforeEvening(),
+  });
+
   return {
     reset,
     importCatalog,
@@ -988,6 +1019,24 @@ export function createSystem() {
     overviewForUi,
     prepareInitialCollision,
     titleSimilarity,
+    // 馆外维修单子系统（也可直接使用 system.repair.*）。
+    repair,
+    prepareRepairScenario: repair.prepareScenario,
+    propagateHbRepairs: repair.propagateHb,
+    propagateSpRepairs: repair.propagateSp,
+    publishFineRepairReschedule: repair.publishFineReschedule,
+    publishCoarseRepairPromise: repair.publishCoarsePromise,
+    updateRepairInternalDetails: repair.updateInternalDetails,
+    updateRepairFieldGrant: repair.updateFieldGrant,
+    acceptRepairArrangement: repair.acceptArrangement,
+    createRepairDutyTrip: repair.createDutyTrip,
+    revokeRepairReminder: repair.revokeReminder,
+    lockRepairReviewItem: repair.lockReviewItem,
+    publicRepairBoard: repair.publicBoard,
+    publicRepairLookup: repair.publicLookup,
+    contractorRepairView: repair.contractorView,
+    repairBackoffice: repair.backoffice,
+    repairOverview: repair.overview,
     // 测试/脚本可直接读取投影，不直接暴露可变 state。
     _debugState: () => state,
   };

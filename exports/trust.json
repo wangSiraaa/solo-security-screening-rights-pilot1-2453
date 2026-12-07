@@ -1,5 +1,5 @@
 {
-  "exportedAt": "2026-11-27T01:56:16.816Z",
+  "exportedAt": "2026-12-07T06:43:33.780Z",
   "post": "trust",
   "architecture": "ONE_TIME_LOCAL_LEDGER",
   "activeOneTimeSessions": [],
@@ -66,7 +66,7 @@
       "alias": "夜航雾港（导演剪辑版）",
       "lock": "LOCK-HB-DIRECTORS-CUT",
       "status": "VALID",
-      "issuedAt": "2026-11-27T01:56:16.813Z",
+      "issuedAt": "2026-12-07T06:43:33.776Z",
       "correctionOrderId": "CR-2026-011",
       "statement": "卖方订正回执：旧别名误挂 4K 修复版，实际对应另一剪辑版。"
     }
@@ -74,7 +74,7 @@
   "correctionLedger": [
     {
       "id": "CR-2026-011",
-      "at": "2026-11-27T01:56:16.813Z",
+      "at": "2026-12-07T06:43:33.776Z",
       "type": "ALIAS_EDITION_REASSIGNMENT",
       "oldReceiptId": "RCPT-B-HB",
       "newReceiptId": "RCPT-B-HB-C2",
@@ -86,7 +86,7 @@
     {
       "id": "AMEND-LIC-A-SP-01",
       "type": "LICENSE_EXCLUSIVITY_AMENDMENT",
-      "at": "2026-11-27T01:56:16.815Z",
+      "at": "2026-12-07T06:43:33.779Z",
       "licenseId": "LIC-A-SP",
       "field": "exclusiveEnd",
       "before": "2026-12-19T22:30:00+08:00",
@@ -99,7 +99,7 @@
       "id": "WIT-0002",
       "workKey": "HB",
       "status": "SUPERSEDED_BY_CORRECTION",
-      "issuedAt": "2026-11-27T01:56:16.811Z",
+      "issuedAt": "2026-12-07T06:43:33.774Z",
       "statement": "本地受托相等性接口：两份当前有效回执在签发时对应同一版次封签。",
       "supersededByCorrection": "CR-2026-011"
     },
@@ -107,7 +107,7 @@
       "id": "WIT-0003",
       "workKey": "SP",
       "status": "ACTIVE",
-      "issuedAt": "2026-11-27T01:56:16.812Z",
+      "issuedAt": "2026-12-07T06:43:33.774Z",
       "statement": "本地受托相等性接口：两份当前有效回执在签发时对应同一版次封签。"
     }
   ],

@@ -1,0 +1,1390 @@
+{
+  "entry": "internal",
+  "policy": {
+    "chosenPath": "B_BATCH_VERIFIED_FINE_SEGMENTS",
+    "rejectedPath": "A_COARSE_BACKEND_BLOCK_WITH_INDEPENDENT_REVOCABLE_REMINDER",
+    "publicGranularity": "APPROVED_TIME_SEGMENT",
+    "daytimeRescheduleLimitPerBoardDay": 1,
+    "turnoverMinutes": 15,
+    "postShowBlockMinutes": 150,
+    "ruleNote": "PAUSE 场次的原排映时窗即可用检修段；恢复可播的场次，检修排在散场后（15 分钟清场 + 150 分钟检修块）。该常数是联合台本地受案约定，可由两馆/承包商替换。"
+  },
+  "columns": [
+    {
+      "id": "COL-PLAN",
+      "name": "待核排期",
+      "public": true,
+      "desc": "批次未齐或信号未签，只挂内部待核，不公开细时段。"
+    },
+    {
+      "id": "COL-ANNOUNCED",
+      "name": "已公告维修时段",
+      "public": true,
+      "desc": "已批准公告窗与维修时窗段，公开号可回查。"
+    },
+    {
+      "id": "COL-ONGOING",
+      "name": "检修进行中",
+      "public": true,
+      "desc": "值班行程已出工。"
+    },
+    {
+      "id": "COL-DONE",
+      "name": "已完工",
+      "public": true,
+      "desc": "检修完成并由馆务签认。"
+    },
+    {
+      "id": "COL-REVOKED",
+      "name": "已撤销/改期",
+      "public": true,
+      "desc": "提醒或公告因事实变化被撤销，旧版仍可按号回查。"
+    }
+  ],
+  "actors": {
+    "DSK-LEAD": {
+      "actorId": "DSK-LEAD",
+      "name": "顾衡",
+      "role": "联合排映台值班长",
+      "org": "联合排映台"
+    },
+    "DSK-REVIEW": {
+      "actorId": "DSK-REVIEW",
+      "name": "沈砚",
+      "role": "联合台复核员",
+      "org": "联合排映台"
+    },
+    "REP-HANDLER": {
+      "actorId": "REP-HANDLER",
+      "name": "许勤",
+      "role": "维修联合台经办人",
+      "org": "联合排映台维修受理"
+    },
+    "ARCH-A-OPS": {
+      "actorId": "ARCH-A-OPS",
+      "name": "周闻",
+      "role": "东屿资料馆馆务值班",
+      "org": "东屿资料馆"
+    },
+    "ARCH-B-OPS": {
+      "actorId": "ARCH-B-OPS",
+      "name": "韩峤",
+      "role": "西潮影像馆馆务值班",
+      "org": "西潮影像馆"
+    },
+    "PRIV-OFFICER": {
+      "actorId": "PRIV-OFFICER",
+      "name": "罗慎",
+      "role": "隐私复核员",
+      "org": "联合台隐私复核"
+    },
+    "CTR-DISPATCH": {
+      "actorId": "CTR-DISPATCH",
+      "name": "澜州维保调度台",
+      "role": "承包商调度",
+      "org": "澜州夜间设施维保承包商"
+    }
+  },
+  "zones": [
+    {
+      "id": "Z-B-H2",
+      "venue": "b",
+      "internalName": "西潮二厅放映设备区（含光源舱 RACK-03）",
+      "publicAreaLabel": "西潮影像馆 · 二厅",
+      "privacyScope": "HALL_EQUIPMENT"
+    },
+    {
+      "id": "Z-B-EXT",
+      "venue": "b",
+      "internalName": "西潮馆外外立面灯箱与导引区",
+      "publicAreaLabel": "西潮影像馆 · 馆外区",
+      "privacyScope": "EXTERIOR"
+    },
+    {
+      "id": "Z-A-H1",
+      "venue": "a",
+      "internalName": "东屿一号厅放映设备区",
+      "publicAreaLabel": "东屿资料馆 · 一号厅",
+      "privacyScope": "HALL_EQUIPMENT"
+    },
+    {
+      "id": "Z-A-EXT",
+      "venue": "a",
+      "internalName": "东屿馆外灯箱与外景设备区",
+      "publicAreaLabel": "东屿资料馆 · 馆外区",
+      "privacyScope": "EXTERIOR"
+    }
+  ],
+  "contractors": [
+    {
+      "id": "CTR-LZ-01",
+      "name": "澜州夜间设施维保承包商",
+      "contactPrivate": "合同联系人：马经理（仅内勤）"
+    }
+  ],
+  "workers": [
+    {
+      "id": "W-01",
+      "name": "高岩",
+      "contractorId": "CTR-LZ-01",
+      "phonePrivate": "138-0000-0101",
+      "authorizedZoneIds": [
+        "Z-A-H1",
+        "Z-A-EXT"
+      ],
+      "status": "ACTIVE"
+    },
+    {
+      "id": "W-02",
+      "name": "林岚",
+      "contractorId": "CTR-LZ-01",
+      "phonePrivate": "139-0000-0202",
+      "authorizedZoneIds": [
+        "Z-B-H2",
+        "Z-B-EXT"
+      ],
+      "status": "ACTIVE"
+    },
+    {
+      "id": "W-03",
+      "name": "陈炬",
+      "contractorId": "CTR-LZ-01",
+      "phonePrivate": "137-0000-0303",
+      "authorizedZoneIds": [
+        "Z-A-H1",
+        "Z-B-H2"
+      ],
+      "status": "ACTIVE"
+    }
+  ],
+  "fieldGrants": [
+    {
+      "id": "GRANT-LZ-01",
+      "contractorId": "CTR-LZ-01",
+      "updatedAt": "2026-12-07T08:10:00+08:00",
+      "updatedBy": "DSK-LEAD",
+      "fields": {
+        "publicNo": true,
+        "boardColumn": true,
+        "windowDate": true,
+        "exactWindowTime": true,
+        "zoneCode": true,
+        "zonePublicLabel": true,
+        "sourceCaseRefs": true,
+        "signerRole": true,
+        "signerIdentity": false,
+        "workerIdOnly": true,
+        "workerName": false,
+        "workerPhone": false,
+        "internalHandler": false,
+        "detailTerms": false,
+        "privacyReviewScope": false
+      },
+      "history": [
+        {
+          "at": "2026-12-07T08:10:00+08:00",
+          "by": "DSK-LEAD",
+          "change": "INITIAL_GRANT",
+          "patch": {
+            "publicNo": true,
+            "boardColumn": true,
+            "windowDate": true,
+            "exactWindowTime": true,
+            "zoneCode": true,
+            "zonePublicLabel": true,
+            "sourceCaseRefs": true,
+            "signerRole": true,
+            "signerIdentity": false,
+            "workerIdOnly": true,
+            "workerName": false,
+            "workerPhone": false,
+            "internalHandler": false,
+            "detailTerms": false,
+            "privacyReviewScope": false
+          }
+        }
+      ]
+    }
+  ],
+  "batches": {
+    "BATCH-HB-CR-2026-011": {
+      "id": "BATCH-HB-CR-2026-011",
+      "kind": "EDITION_CORRECTION",
+      "workOrderId": "WO-HB-1212",
+      "correctionId": "CR-2026-011",
+      "venueSignerIds": [
+        "ARCH-A-OPS",
+        "ARCH-B-OPS"
+      ],
+      "reconciledAt": "2026-12-07T14:20:00+08:00",
+      "signalId": "MNT-SIG-HB-02",
+      "reconciledBy": [
+        "ARCH-B-OPS",
+        "ARCH-A-OPS",
+        "DSK-LEAD"
+      ]
+    },
+    "BATCH-SP-AMEND-LIC-A-SP-01": {
+      "id": "BATCH-SP-AMEND-LIC-A-SP-01",
+      "kind": "LICENSE_SCOPE_AMENDMENT",
+      "workOrderId": "WO-SP-1219",
+      "amendmentId": "AMEND-LIC-A-SP-01",
+      "venueSignerIds": [
+        "ARCH-A-OPS"
+      ],
+      "reconciledAt": "2026-12-07T15:10:00+08:00",
+      "signalId": "MNT-SIG-SP-02",
+      "reconciledBy": [
+        "ARCH-A-OPS",
+        "DSK-LEAD"
+      ]
+    }
+  },
+  "orders": [
+    {
+      "id": "MRO-HB-1212",
+      "publicNo": "PUB-MNT-0001",
+      "titleInternal": "西潮二厅放映机光源模块与馆外导引灯夜间检修（联动 WO-HB-1212）",
+      "contractorId": "CTR-LZ-01",
+      "zoneId": "Z-B-H2",
+      "sourceWorkOrderIds": [
+        "WO-HB-1212"
+      ],
+      "sourceScreeningIds": [
+        "SCR-B-HB"
+      ],
+      "batchIds": [
+        "BATCH-HB-CR-2026-011"
+      ],
+      "boardColumn": "COL-ANNOUNCED",
+      "publicStatus": "PUBLISHED",
+      "handlerId": "REP-HANDLER",
+      "handlerName": "许勤",
+      "detailTerms": "内部细条款 v2（批次核齐后更新）：按 v2 细时段出工，完工签认。",
+      "internalNote": "旧安排按 SCR-B-HB 暂停假设给出粗后台块；工人 W-02 已接受 v1。",
+      "createdAt": "2026-12-07T08:10:00+08:00",
+      "currentVersion": "v2",
+      "announcements": [
+        {
+          "version": "v1",
+          "kind": "INITIAL",
+          "policy": "COARSE_OLD_ARRANGEMENT",
+          "policyLabel": "旧安排：粗后台时间（工人已接受）",
+          "status": "SUPERSEDED",
+          "publishedAt": "2026-12-07T09:10:00+08:00",
+          "dayKey": "2026-12-07",
+          "actorId": "DSK-LEAD",
+          "approvedWindow": {
+            "start": "2026-12-12T18:00:00+08:00",
+            "end": "2026-12-12T23:00:00+08:00",
+            "granularity": "COARSE_BLOCK"
+          },
+          "segments": [
+            {
+              "segmentId": "SEG-HB-V1-COARSE",
+              "windowId": "WIN-COARSE-HB",
+              "screeningId": "SCR-B-HB",
+              "zoneId": "Z-B-H2",
+              "granularity": "COARSE_BLOCK",
+              "start": "2026-12-12T18:00:00+08:00",
+              "end": "2026-12-12T23:00:00+08:00",
+              "areaLabel": "西潮影像馆 · 二厅",
+              "basis": "COARSE_BACKEND_PROMISE",
+              "restrictedEquipmentPosition": null
+            }
+          ],
+          "approvedPublicFields": [
+            "publicNo",
+            "boardColumn",
+            "window",
+            "segments.areaLabel",
+            "version"
+          ],
+          "signOffIds": [
+            "SG-0001"
+          ],
+          "supersededBy": "v2"
+        },
+        {
+          "version": "v2",
+          "kind": "RESCHEDULE",
+          "policy": "BATCH_VERIFIED_FINE_SEGMENTS",
+          "policyLabel": "方案 B：两馆批次核齐并签字后发布的可直接出工细时段",
+          "status": "CURRENT",
+          "publishedAt": "2026-12-07T15:40:00+08:00",
+          "dayKey": "2026-12-07",
+          "actorId": "DSK-REVIEW",
+          "approvedWindow": {
+            "start": "2026-12-12T21:20:00+08:00",
+            "end": "2026-12-12T23:50:00+08:00",
+            "granularity": "TIME_SEGMENT"
+          },
+          "segments": [
+            {
+              "segmentId": "SEG-HB-V2-SCR-B-HB-POSTSHOW",
+              "windowId": "WIN-SCR-B-HB-POSTSHOW",
+              "screeningId": "SCR-B-HB",
+              "zoneId": "Z-B-H2",
+              "granularity": "TIME_SEGMENT",
+              "start": "2026-12-12T21:20:00+08:00",
+              "end": "2026-12-12T23:50:00+08:00",
+              "areaLabel": "西潮影像馆 · 二厅",
+              "basis": "POST_SHOW_NIGHT_MAINT_BLOCK",
+              "restrictedEquipmentPosition": "二厅放映机房光源舱 RACK-03（内勤/受权承包商可见，公开投影剥离）"
+            }
+          ],
+          "approvedPublicFields": [
+            "publicNo",
+            "boardColumn",
+            "window",
+            "segments.start/end",
+            "segments.areaLabel",
+            "version"
+          ],
+          "rescheduleId": "BR-0001",
+          "basedOnSignalId": "MNT-SIG-HB-02",
+          "signOffIds": [
+            "SG-0006",
+            "SG-0007",
+            "SG-0008"
+          ]
+        }
+      ],
+      "draftSegments": [
+        {
+          "segmentId": "SEG-HB-V2-SCR-B-HB-POSTSHOW",
+          "windowId": "WIN-SCR-B-HB-POSTSHOW",
+          "screeningId": "SCR-B-HB",
+          "zoneId": "Z-B-H2",
+          "granularity": "TIME_SEGMENT",
+          "start": "2026-12-12T21:20:00+08:00",
+          "end": "2026-12-12T23:50:00+08:00",
+          "areaLabel": "西潮影像馆 · 二厅",
+          "basis": "POST_SHOW_NIGHT_MAINT_BLOCK",
+          "restrictedEquipmentPosition": "二厅放映机房光源舱 RACK-03（内勤/受权承包商可见，公开投影剥离）"
+        }
+      ],
+      "publicNoticeText": "12 月 12 日夜间西潮影像馆二厅区域安排设施检修；公开号可按号回查，细时段以联合台批次核齐后的最新公告为准。",
+      "internalRevisions": [
+        {
+          "id": "IR-001",
+          "at": "2026-12-07T16:10:00+08:00",
+          "actorId": "REP-HANDLER",
+          "actorName": "许勤",
+          "changes": {
+            "detailTerms": {
+              "before": "内部细条款 v1：夜间断电后更换二厅放映机光源模块；承包商须持高空/电工证；噪声≤45dB；完工后恢复封签并由西潮馆务签认；备件由承包商自带。",
+              "after": "内部细条款 v2（批次核齐后更新）：按 v2 细时段出工，完工签认。"
+            }
+          },
+          "kind": "INTERNAL_ONLY_AMENDMENT",
+          "publicNo": "PUB-MNT-0001",
+          "publicNoUnchanged": true,
+          "announcementWindowUnchanged": true,
+          "currentVersion": "v2",
+          "currentVersionUnchanged": true,
+          "note": "仅内勤可见的经办人/细工单条款变更；不新增公告版本、不改公告窗与公开号。"
+        }
+      ]
+    },
+    {
+      "id": "MRO-SP-1219",
+      "publicNo": "PUB-MNT-0002",
+      "titleInternal": "东屿一号厅放映设备检修（联动 WO-SP-1219，下午场/晚场两时窗）",
+      "contractorId": "CTR-LZ-01",
+      "zoneId": "Z-A-H1",
+      "sourceWorkOrderIds": [
+        "WO-SP-1219"
+      ],
+      "sourceScreeningIds": [
+        "SCR-A-SP-PM",
+        "SCR-A-SP-EVE"
+      ],
+      "batchIds": [
+        "BATCH-SP-AMEND-LIC-A-SP-01"
+      ],
+      "boardColumn": "COL-ANNOUNCED",
+      "publicStatus": "PUBLISHED",
+      "handlerId": "REP-HANDLER",
+      "handlerName": "许勤",
+      "detailTerms": "内部细条款 v1：下午停场时窗做放映机除尘与光路检查；晚场散场后做服务器固件与排映同步；两项分别出工、分别签认。",
+      "internalNote": "SP 为部分时窗解除样例：下午场始终在双重独占交集内。",
+      "createdAt": "2026-12-07T08:10:00+08:00",
+      "currentVersion": "v2",
+      "announcements": [
+        {
+          "version": "v1",
+          "kind": "INITIAL",
+          "policy": "SEGMENT_PUBLIC",
+          "policyLabel": "初始公告：下午/晚场两个暂停时窗段",
+          "status": "SUPERSEDED",
+          "publishedAt": "2026-12-07T09:10:00+08:00",
+          "dayKey": "2026-12-07",
+          "actorId": "DSK-LEAD",
+          "approvedWindow": {
+            "start": "2026-12-19T14:30:00+08:00",
+            "end": "2026-12-19T21:20:00+08:00",
+            "granularity": "TIME_SEGMENT"
+          },
+          "segments": [
+            {
+              "segmentId": "SEG-SP-V1-SCR-A-SP-PM-PAUSE",
+              "windowId": "WIN-SCR-A-SP-PM-PAUSE",
+              "screeningId": "SCR-A-SP-PM",
+              "zoneId": "Z-A-H1",
+              "granularity": "TIME_SEGMENT",
+              "start": "2026-12-19T14:30:00+08:00",
+              "end": "2026-12-19T16:20:00+08:00",
+              "areaLabel": "东屿资料馆 · 一号厅",
+              "basis": "PAUSED_SCREENING_SLOT",
+              "restrictedEquipmentPosition": null
+            },
+            {
+              "segmentId": "SEG-SP-V1-SCR-A-SP-EVE-PAUSE",
+              "windowId": "WIN-SCR-A-SP-EVE-PAUSE",
+              "screeningId": "SCR-A-SP-EVE",
+              "zoneId": "Z-A-H1",
+              "granularity": "TIME_SEGMENT",
+              "start": "2026-12-19T19:30:00+08:00",
+              "end": "2026-12-19T21:20:00+08:00",
+              "areaLabel": "东屿资料馆 · 一号厅",
+              "basis": "PAUSED_SCREENING_SLOT",
+              "restrictedEquipmentPosition": null
+            }
+          ],
+          "approvedPublicFields": [
+            "publicNo",
+            "boardColumn",
+            "window",
+            "segments",
+            "version"
+          ],
+          "signOffIds": [
+            "SG-0004"
+          ],
+          "supersededBy": "v2"
+        },
+        {
+          "version": "v2",
+          "kind": "RESCHEDULE",
+          "policy": "BATCH_VERIFIED_FINE_SEGMENTS",
+          "policyLabel": "方案 B：两馆批次核齐并签字后发布的可直接出工细时段",
+          "status": "CURRENT",
+          "publishedAt": "2026-12-07T15:40:00+08:00",
+          "dayKey": "2026-12-07",
+          "actorId": "DSK-REVIEW",
+          "approvedWindow": {
+            "start": "2026-12-19T14:30:00+08:00",
+            "end": "2026-12-20T00:05:00+08:00",
+            "granularity": "TIME_SEGMENT"
+          },
+          "segments": [
+            {
+              "segmentId": "SEG-SP-V2-SCR-A-SP-PM-PAUSE",
+              "windowId": "WIN-SCR-A-SP-PM-PAUSE",
+              "screeningId": "SCR-A-SP-PM",
+              "zoneId": "Z-A-H1",
+              "granularity": "TIME_SEGMENT",
+              "start": "2026-12-19T14:30:00+08:00",
+              "end": "2026-12-19T16:20:00+08:00",
+              "areaLabel": "东屿资料馆 · 一号厅",
+              "basis": "PAUSED_SCREENING_SLOT",
+              "restrictedEquipmentPosition": null
+            },
+            {
+              "segmentId": "SEG-SP-V2-SCR-A-SP-EVE-POSTSHOW",
+              "windowId": "WIN-SCR-A-SP-EVE-POSTSHOW",
+              "screeningId": "SCR-A-SP-EVE",
+              "zoneId": "Z-A-H1",
+              "granularity": "TIME_SEGMENT",
+              "start": "2026-12-19T21:35:00+08:00",
+              "end": "2026-12-20T00:05:00+08:00",
+              "areaLabel": "东屿资料馆 · 一号厅",
+              "basis": "POST_SHOW_NIGHT_MAINT_BLOCK",
+              "restrictedEquipmentPosition": null
+            }
+          ],
+          "approvedPublicFields": [
+            "publicNo",
+            "boardColumn",
+            "window",
+            "segments.start/end",
+            "segments.areaLabel",
+            "version"
+          ],
+          "rescheduleId": "BR-0001",
+          "basedOnSignalId": "MNT-SIG-SP-02",
+          "signOffIds": [
+            "SG-0011",
+            "SG-0012"
+          ]
+        }
+      ],
+      "draftSegments": [
+        {
+          "segmentId": "SEG-SP-V2-SCR-A-SP-PM-PAUSE",
+          "windowId": "WIN-SCR-A-SP-PM-PAUSE",
+          "screeningId": "SCR-A-SP-PM",
+          "zoneId": "Z-A-H1",
+          "granularity": "TIME_SEGMENT",
+          "start": "2026-12-19T14:30:00+08:00",
+          "end": "2026-12-19T16:20:00+08:00",
+          "areaLabel": "东屿资料馆 · 一号厅",
+          "basis": "PAUSED_SCREENING_SLOT",
+          "restrictedEquipmentPosition": null
+        },
+        {
+          "segmentId": "SEG-SP-V2-SCR-A-SP-EVE-POSTSHOW",
+          "windowId": "WIN-SCR-A-SP-EVE-POSTSHOW",
+          "screeningId": "SCR-A-SP-EVE",
+          "zoneId": "Z-A-H1",
+          "granularity": "TIME_SEGMENT",
+          "start": "2026-12-19T21:35:00+08:00",
+          "end": "2026-12-20T00:05:00+08:00",
+          "areaLabel": "东屿资料馆 · 一号厅",
+          "basis": "POST_SHOW_NIGHT_MAINT_BLOCK",
+          "restrictedEquipmentPosition": null
+        }
+      ],
+      "publicNoticeText": "12 月 19 日东屿资料馆一号厅分时段安排检修；下午与晚间时窗分别公告，解除范围以复办决定为准。",
+      "internalRevisions": []
+    }
+  ],
+  "signals": [
+    {
+      "signalId": "MNT-SIG-HB-01",
+      "orderPublicNo": "PUB-MNT-0001",
+      "internalOrderId": "MRO-HB-1212",
+      "sourceWorkOrderId": "WO-HB-1212",
+      "sourceReleaseId": "REL-HB",
+      "sourceRound": 1,
+      "traceFromCase": {
+        "workOrderId": "WO-HB-1212",
+        "earlierRound": 1,
+        "sameWorkOrderPreserved": true,
+        "attachedChecks": [
+          "baseline_checks/cut.mjs",
+          "baseline_checks/window.mjs"
+        ],
+        "note": "两种变化都在原工单上追加轮次，可凭案号从旧案追到本轮。"
+      },
+      "at": "2026-12-07T08:10:00+08:00",
+      "trigger": "INITIAL_ADJUDICATION_WO-HB-1212",
+      "changeKind": "INITIAL_PAUSE",
+      "batchId": "BATCH-HB-CR-2026-011",
+      "revisionRefs": [
+        "INITIAL_WITNESS-WIT-0001"
+      ],
+      "windows": [
+        {
+          "windowId": "WIN-SCR-B-HB-PAUSE",
+          "screeningId": "SCR-B-HB",
+          "decision": "PAUSE",
+          "available": true,
+          "start": "2026-12-12T19:00:00+08:00",
+          "end": "2026-12-12T21:05:00+08:00",
+          "granularity": "TIME_SEGMENT",
+          "derivation": "PAUSED_SCREENING_SLOT",
+          "basis": "该场次暂停，原排映时窗可直接用于检修。"
+        }
+      ],
+      "signOffs": [
+        {
+          "signId": "SG-0002",
+          "targetType": "availability_signal",
+          "targetId": "MNT-SIG-HB-01",
+          "action": "SIGN_AVAILABILITY_SIGNAL",
+          "at": "2026-12-07T08:10:00+08:00",
+          "actorId": "DSK-LEAD",
+          "actorName": "顾衡",
+          "actorRole": "联合排映台值班长",
+          "org": "联合排映台",
+          "note": "就 PUB-MNT-0001 第 1 轮复办决定签发最小维护信号；可用时窗 1 段。",
+          "signature": "SIG-D5B98E7D45FE"
+        }
+      ],
+      "signerIds": [
+        "DSK-LEAD"
+      ],
+      "status": "SIGNED"
+    },
+    {
+      "signalId": "MNT-SIG-SP-01",
+      "orderPublicNo": "PUB-MNT-0002",
+      "internalOrderId": "MRO-SP-1219",
+      "sourceWorkOrderId": "WO-SP-1219",
+      "sourceReleaseId": "REL-SP",
+      "sourceRound": 1,
+      "traceFromCase": {
+        "workOrderId": "WO-SP-1219",
+        "earlierRound": 1,
+        "sameWorkOrderPreserved": true,
+        "attachedChecks": [
+          "baseline_checks/cut.mjs",
+          "baseline_checks/window.mjs"
+        ],
+        "note": "两种变化都在原工单上追加轮次，可凭案号从旧案追到本轮。"
+      },
+      "at": "2026-12-07T08:10:00+08:00",
+      "trigger": "INITIAL_ADJUDICATION_WO-SP-1219",
+      "changeKind": "INITIAL_PAUSE",
+      "batchId": "BATCH-SP-AMEND-LIC-A-SP-01",
+      "revisionRefs": [
+        "INITIAL_WITNESS-WIT-0002"
+      ],
+      "windows": [
+        {
+          "windowId": "WIN-SCR-A-SP-PM-PAUSE",
+          "screeningId": "SCR-A-SP-PM",
+          "decision": "PAUSE",
+          "available": true,
+          "start": "2026-12-19T14:30:00+08:00",
+          "end": "2026-12-19T16:20:00+08:00",
+          "granularity": "TIME_SEGMENT",
+          "derivation": "PAUSED_SCREENING_SLOT",
+          "basis": "该场次暂停，原排映时窗可直接用于检修。"
+        },
+        {
+          "windowId": "WIN-SCR-A-SP-EVE-PAUSE",
+          "screeningId": "SCR-A-SP-EVE",
+          "decision": "PAUSE",
+          "available": true,
+          "start": "2026-12-19T19:30:00+08:00",
+          "end": "2026-12-19T21:20:00+08:00",
+          "granularity": "TIME_SEGMENT",
+          "derivation": "PAUSED_SCREENING_SLOT",
+          "basis": "该场次暂停，原排映时窗可直接用于检修。"
+        }
+      ],
+      "signOffs": [
+        {
+          "signId": "SG-0005",
+          "targetType": "availability_signal",
+          "targetId": "MNT-SIG-SP-01",
+          "action": "SIGN_AVAILABILITY_SIGNAL",
+          "at": "2026-12-07T08:10:00+08:00",
+          "actorId": "DSK-LEAD",
+          "actorName": "顾衡",
+          "actorRole": "联合排映台值班长",
+          "org": "联合排映台",
+          "note": "就 PUB-MNT-0002 第 1 轮复办决定签发最小维护信号；可用时窗 2 段。",
+          "signature": "SIG-711F9FE16474"
+        }
+      ],
+      "signerIds": [
+        "DSK-LEAD"
+      ],
+      "status": "SIGNED"
+    },
+    {
+      "signalId": "MNT-SIG-HB-02",
+      "orderPublicNo": "PUB-MNT-0001",
+      "internalOrderId": "MRO-HB-1212",
+      "sourceWorkOrderId": "WO-HB-1212",
+      "sourceReleaseId": "REL-HB",
+      "sourceRound": 2,
+      "traceFromCase": {
+        "workOrderId": "WO-HB-1212",
+        "earlierRound": 1,
+        "sameWorkOrderPreserved": true,
+        "attachedChecks": [
+          "baseline_checks/cut.mjs",
+          "baseline_checks/window.mjs"
+        ],
+        "note": "两种变化都在原工单上追加轮次，可凭案号从旧案追到本轮。"
+      },
+      "at": "2026-12-07T14:20:00+08:00",
+      "trigger": "CORRECTION_CR-2026-011_ORIGINAL_WO_REPLAY",
+      "changeKind": "FULL_LIFT",
+      "batchId": "BATCH-HB-CR-2026-011",
+      "revisionRefs": [
+        "CR-2026-011",
+        "NEW_ONE_TIME_SESSION_NO_EQUAL_WITNESS"
+      ],
+      "windows": [
+        {
+          "windowId": "WIN-SCR-B-HB-POSTSHOW",
+          "screeningId": "SCR-B-HB",
+          "decision": "PLAYABLE",
+          "available": true,
+          "start": "2026-12-12T21:20:00+08:00",
+          "end": "2026-12-12T23:50:00+08:00",
+          "granularity": "TIME_SEGMENT",
+          "derivation": "POST_SHOW_NIGHT_MAINT_BLOCK",
+          "sourceShowStart": "2026-12-12T19:00:00+08:00",
+          "sourceShowEnd": "2026-12-12T21:05:00+08:00",
+          "derivationNote": "场次结论 PLAYABLE（DIFFERENT_CUT）：演出占用 2026-12-12T19:00:00+08:00–2026-12-12T21:05:00+08:00，检修排散场后 15 分钟清场 + 150 分钟检修块。",
+          "basis": "场次恢复可播，可用检修时段为散场后 2026-12-12T21:20:00+08:00–2026-12-12T23:50:00+08:00。"
+        }
+      ],
+      "signOffs": [
+        {
+          "signId": "SG-0006",
+          "targetType": "availability_signal",
+          "targetId": "MNT-SIG-HB-02",
+          "action": "SIGN_AVAILABILITY_SIGNAL",
+          "at": "2026-12-07T14:20:00+08:00",
+          "actorId": "ARCH-B-OPS",
+          "actorName": "韩峤",
+          "actorRole": "西潮影像馆馆务值班",
+          "org": "西潮影像馆",
+          "note": "就 PUB-MNT-0001 第 2 轮复办决定签发最小维护信号；可用时窗 1 段。",
+          "signature": "SIG-360FC619422C"
+        },
+        {
+          "signId": "SG-0007",
+          "targetType": "availability_signal",
+          "targetId": "MNT-SIG-HB-02",
+          "action": "SIGN_AVAILABILITY_SIGNAL",
+          "at": "2026-12-07T14:20:00+08:00",
+          "actorId": "ARCH-A-OPS",
+          "actorName": "周闻",
+          "actorRole": "东屿资料馆馆务值班",
+          "org": "东屿资料馆",
+          "note": "就 PUB-MNT-0001 第 2 轮复办决定签发最小维护信号；可用时窗 1 段。",
+          "signature": "SIG-529C866C8B10"
+        },
+        {
+          "signId": "SG-0008",
+          "targetType": "availability_signal",
+          "targetId": "MNT-SIG-HB-02",
+          "action": "SIGN_AVAILABILITY_SIGNAL",
+          "at": "2026-12-07T14:20:00+08:00",
+          "actorId": "DSK-LEAD",
+          "actorName": "顾衡",
+          "actorRole": "联合排映台值班长",
+          "org": "联合排映台",
+          "note": "就 PUB-MNT-0001 第 2 轮复办决定签发最小维护信号；可用时窗 1 段。",
+          "signature": "SIG-677660C38CC9"
+        }
+      ],
+      "signerIds": [
+        "ARCH-B-OPS",
+        "ARCH-A-OPS",
+        "DSK-LEAD"
+      ],
+      "status": "SIGNED",
+      "diff": {
+        "changeKind": "FULL_LIFT",
+        "liftedScreeningIds": [
+          "SCR-B-HB"
+        ],
+        "stillPausedScreeningIds": [],
+        "released": [
+          "SCR-B-HB"
+        ],
+        "retained": [],
+        "replaced": [
+          {
+            "screeningId": "SCR-B-HB",
+            "from": {
+              "start": "2026-12-12T19:00:00+08:00",
+              "end": "2026-12-12T21:05:00+08:00"
+            },
+            "to": {
+              "start": "2026-12-12T21:20:00+08:00",
+              "end": "2026-12-12T23:50:00+08:00"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "signalId": "MNT-SIG-SP-02",
+      "orderPublicNo": "PUB-MNT-0002",
+      "internalOrderId": "MRO-SP-1219",
+      "sourceWorkOrderId": "WO-SP-1219",
+      "sourceReleaseId": "REL-SP",
+      "sourceRound": 2,
+      "traceFromCase": {
+        "workOrderId": "WO-SP-1219",
+        "earlierRound": 1,
+        "sameWorkOrderPreserved": true,
+        "attachedChecks": [
+          "baseline_checks/cut.mjs",
+          "baseline_checks/window.mjs"
+        ],
+        "note": "两种变化都在原工单上追加轮次，可凭案号从旧案追到本轮。"
+      },
+      "at": "2026-12-07T15:10:00+08:00",
+      "trigger": "LICENSE_AMENDMENT_AMEND-LIC-A-SP-01_ORIGINAL_WO_REPLAY",
+      "changeKind": "PARTIAL_LIFT",
+      "batchId": "BATCH-SP-AMEND-LIC-A-SP-01",
+      "revisionRefs": [
+        "AMEND-LIC-A-SP-01"
+      ],
+      "windows": [
+        {
+          "windowId": "WIN-SCR-A-SP-PM-PAUSE",
+          "screeningId": "SCR-A-SP-PM",
+          "decision": "PAUSE",
+          "available": true,
+          "start": "2026-12-19T14:30:00+08:00",
+          "end": "2026-12-19T16:20:00+08:00",
+          "granularity": "TIME_SEGMENT",
+          "derivation": "PAUSED_SCREENING_SLOT",
+          "basis": "该场次暂停，原排映时窗可直接用于检修。"
+        },
+        {
+          "windowId": "WIN-SCR-A-SP-EVE-POSTSHOW",
+          "screeningId": "SCR-A-SP-EVE",
+          "decision": "PLAYABLE",
+          "available": true,
+          "start": "2026-12-19T21:35:00+08:00",
+          "end": "2026-12-20T00:05:00+08:00",
+          "granularity": "TIME_SEGMENT",
+          "derivation": "POST_SHOW_NIGHT_MAINT_BLOCK",
+          "sourceShowStart": "2026-12-19T19:30:00+08:00",
+          "sourceShowEnd": "2026-12-19T21:20:00+08:00",
+          "derivationNote": "场次结论 PLAYABLE（OUTSIDE_MUTUAL_EXCLUSIVE_OVERLAP）：演出占用 2026-12-19T19:30:00+08:00–2026-12-19T21:20:00+08:00，检修排散场后 15 分钟清场 + 150 分钟检修块。",
+          "basis": "场次恢复可播，可用检修时段为散场后 2026-12-19T21:35:00+08:00–2026-12-20T00:05:00+08:00。"
+        }
+      ],
+      "signOffs": [
+        {
+          "signId": "SG-0011",
+          "targetType": "availability_signal",
+          "targetId": "MNT-SIG-SP-02",
+          "action": "SIGN_AVAILABILITY_SIGNAL",
+          "at": "2026-12-07T15:10:00+08:00",
+          "actorId": "ARCH-A-OPS",
+          "actorName": "周闻",
+          "actorRole": "东屿资料馆馆务值班",
+          "org": "东屿资料馆",
+          "note": "就 PUB-MNT-0002 第 2 轮复办决定签发最小维护信号；可用时窗 2 段。",
+          "signature": "SIG-CFEACF7FDDEA"
+        },
+        {
+          "signId": "SG-0012",
+          "targetType": "availability_signal",
+          "targetId": "MNT-SIG-SP-02",
+          "action": "SIGN_AVAILABILITY_SIGNAL",
+          "at": "2026-12-07T15:10:00+08:00",
+          "actorId": "DSK-LEAD",
+          "actorName": "顾衡",
+          "actorRole": "联合排映台值班长",
+          "org": "联合排映台",
+          "note": "就 PUB-MNT-0002 第 2 轮复办决定签发最小维护信号；可用时窗 2 段。",
+          "signature": "SIG-CE8A873392F2"
+        }
+      ],
+      "signerIds": [
+        "ARCH-A-OPS",
+        "DSK-LEAD"
+      ],
+      "status": "SIGNED",
+      "diff": {
+        "changeKind": "PARTIAL_LIFT",
+        "liftedScreeningIds": [
+          "SCR-A-SP-EVE"
+        ],
+        "stillPausedScreeningIds": [
+          "SCR-A-SP-PM"
+        ],
+        "released": [
+          "SCR-A-SP-EVE"
+        ],
+        "retained": [
+          "SCR-A-SP-PM"
+        ],
+        "replaced": [
+          {
+            "screeningId": "SCR-A-SP-EVE",
+            "from": {
+              "start": "2026-12-19T19:30:00+08:00",
+              "end": "2026-12-19T21:20:00+08:00"
+            },
+            "to": {
+              "start": "2026-12-19T21:35:00+08:00",
+              "end": "2026-12-20T00:05:00+08:00"
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "signLedger": [
+    {
+      "signId": "SG-0001",
+      "targetType": "announcement",
+      "targetId": "PUB-MNT-0001@v1",
+      "action": "APPROVE_PUBLIC_ANNOUNCEMENT",
+      "at": "2026-12-07T09:10:00+08:00",
+      "actorId": "DSK-LEAD",
+      "actorName": "顾衡",
+      "actorRole": "联合排映台值班长",
+      "org": "联合排映台",
+      "note": "批准旧公告窗与公开号 PUB-MNT-0001；粗后台块，细时段待批次。",
+      "signature": "SIG-18E95F2B21C0"
+    },
+    {
+      "signId": "SG-0002",
+      "targetType": "availability_signal",
+      "targetId": "MNT-SIG-HB-01",
+      "action": "SIGN_AVAILABILITY_SIGNAL",
+      "at": "2026-12-07T08:10:00+08:00",
+      "actorId": "DSK-LEAD",
+      "actorName": "顾衡",
+      "actorRole": "联合排映台值班长",
+      "org": "联合排映台",
+      "note": "就 PUB-MNT-0001 第 1 轮复办决定签发最小维护信号；可用时窗 1 段。",
+      "signature": "SIG-D5B98E7D45FE"
+    },
+    {
+      "signId": "SG-0003",
+      "targetType": "acceptance",
+      "targetId": "ACC-0001",
+      "action": "WORKER_ACCEPTED_ARRANGEMENT",
+      "at": "2026-12-07T09:40:00+08:00",
+      "actorId": "W-02",
+      "actorName": "W-02",
+      "actorRole": "未知签署人",
+      "org": "",
+      "note": "工人接受旧粗安排；接受记录属内勤/承包商受权视图。",
+      "signature": "SIG-5C046485CB9A"
+    },
+    {
+      "signId": "SG-0004",
+      "targetType": "announcement",
+      "targetId": "PUB-MNT-0002@v1",
+      "action": "APPROVE_PUBLIC_ANNOUNCEMENT",
+      "at": "2026-12-07T09:10:00+08:00",
+      "actorId": "DSK-LEAD",
+      "actorName": "顾衡",
+      "actorRole": "联合排映台值班长",
+      "org": "联合排映台",
+      "note": "批准 SP 两个暂停时窗段公开。",
+      "signature": "SIG-A8B324D90F85"
+    },
+    {
+      "signId": "SG-0005",
+      "targetType": "availability_signal",
+      "targetId": "MNT-SIG-SP-01",
+      "action": "SIGN_AVAILABILITY_SIGNAL",
+      "at": "2026-12-07T08:10:00+08:00",
+      "actorId": "DSK-LEAD",
+      "actorName": "顾衡",
+      "actorRole": "联合排映台值班长",
+      "org": "联合排映台",
+      "note": "就 PUB-MNT-0002 第 1 轮复办决定签发最小维护信号；可用时窗 2 段。",
+      "signature": "SIG-711F9FE16474"
+    },
+    {
+      "signId": "SG-0006",
+      "targetType": "availability_signal",
+      "targetId": "MNT-SIG-HB-02",
+      "action": "SIGN_AVAILABILITY_SIGNAL",
+      "at": "2026-12-07T14:20:00+08:00",
+      "actorId": "ARCH-B-OPS",
+      "actorName": "韩峤",
+      "actorRole": "西潮影像馆馆务值班",
+      "org": "西潮影像馆",
+      "note": "就 PUB-MNT-0001 第 2 轮复办决定签发最小维护信号；可用时窗 1 段。",
+      "signature": "SIG-360FC619422C"
+    },
+    {
+      "signId": "SG-0007",
+      "targetType": "availability_signal",
+      "targetId": "MNT-SIG-HB-02",
+      "action": "SIGN_AVAILABILITY_SIGNAL",
+      "at": "2026-12-07T14:20:00+08:00",
+      "actorId": "ARCH-A-OPS",
+      "actorName": "周闻",
+      "actorRole": "东屿资料馆馆务值班",
+      "org": "东屿资料馆",
+      "note": "就 PUB-MNT-0001 第 2 轮复办决定签发最小维护信号；可用时窗 1 段。",
+      "signature": "SIG-529C866C8B10"
+    },
+    {
+      "signId": "SG-0008",
+      "targetType": "availability_signal",
+      "targetId": "MNT-SIG-HB-02",
+      "action": "SIGN_AVAILABILITY_SIGNAL",
+      "at": "2026-12-07T14:20:00+08:00",
+      "actorId": "DSK-LEAD",
+      "actorName": "顾衡",
+      "actorRole": "联合排映台值班长",
+      "org": "联合排映台",
+      "note": "就 PUB-MNT-0001 第 2 轮复办决定签发最小维护信号；可用时窗 1 段。",
+      "signature": "SIG-677660C38CC9"
+    },
+    {
+      "signId": "SG-0009",
+      "targetType": "reminder",
+      "targetId": "REM-0001",
+      "action": "REVOKE_STALE_REMINDER",
+      "at": "2026-12-07T14:20:00+08:00",
+      "actorId": "DSK-LEAD",
+      "actorName": "顾衡",
+      "actorRole": "联合排映台值班长",
+      "org": "联合排映台",
+      "note": "信号 MNT-SIG-HB-02：WO-HB-1212 第 2 轮 LIFTED_DIFFERENT_CUT；SCR-B-HB 19:00–21:05 恢复可播，v1 粗块 18:00–23:00 依赖的“场次暂停”前提失实。",
+      "signature": "SIG-DFF3C9D970F8"
+    },
+    {
+      "signId": "SG-0010",
+      "targetType": "review_item",
+      "targetId": "PRV-0001",
+      "action": "LOCK_INTERNAL_REVIEW",
+      "at": "2026-12-07T14:20:00+08:00",
+      "actorId": "PRIV-OFFICER",
+      "actorName": "罗慎",
+      "actorRole": "隐私复核员",
+      "org": "联合台隐私复核",
+      "note": "信号 MNT-SIG-HB-02 发布细时段前触发隐私复核范围：zoneEquipmentPosition、workerAssignment、exactEntryPoint；锁定为内部待复查，未 clearance 前公开投影剥离设备位/工人指派。",
+      "signature": "SIG-513C225AF83F"
+    },
+    {
+      "signId": "SG-0011",
+      "targetType": "availability_signal",
+      "targetId": "MNT-SIG-SP-02",
+      "action": "SIGN_AVAILABILITY_SIGNAL",
+      "at": "2026-12-07T15:10:00+08:00",
+      "actorId": "ARCH-A-OPS",
+      "actorName": "周闻",
+      "actorRole": "东屿资料馆馆务值班",
+      "org": "东屿资料馆",
+      "note": "就 PUB-MNT-0002 第 2 轮复办决定签发最小维护信号；可用时窗 2 段。",
+      "signature": "SIG-CFEACF7FDDEA"
+    },
+    {
+      "signId": "SG-0012",
+      "targetType": "availability_signal",
+      "targetId": "MNT-SIG-SP-02",
+      "action": "SIGN_AVAILABILITY_SIGNAL",
+      "at": "2026-12-07T15:10:00+08:00",
+      "actorId": "DSK-LEAD",
+      "actorName": "顾衡",
+      "actorRole": "联合排映台值班长",
+      "org": "联合排映台",
+      "note": "就 PUB-MNT-0002 第 2 轮复办决定签发最小维护信号；可用时窗 2 段。",
+      "signature": "SIG-CE8A873392F2"
+    },
+    {
+      "signId": "SG-0013",
+      "targetType": "duty_trip",
+      "targetId": "DUTY-0001-B-HB-NIGHT",
+      "action": "CREATE_DUTY_TRIP_FROM_SIGNAL",
+      "at": "2026-12-07T15:40:00+08:00",
+      "actorId": "DSK-REVIEW",
+      "actorName": "沈砚",
+      "actorRole": "联合台复核员",
+      "org": "联合排映台",
+      "note": "按信号 MNT-SIG-HB-02 创建值班行程，指派 W-02。",
+      "signature": "SIG-BA37D3B7B5D4"
+    },
+    {
+      "signId": "SG-0014",
+      "targetType": "duty_trip",
+      "targetId": "DUTY-0002-A-SP-PM-PAUSE",
+      "action": "CREATE_DUTY_TRIP_FROM_SIGNAL",
+      "at": "2026-12-07T15:40:00+08:00",
+      "actorId": "DSK-REVIEW",
+      "actorName": "沈砚",
+      "actorRole": "联合台复核员",
+      "org": "联合排映台",
+      "note": "按信号 MNT-SIG-SP-02 创建值班行程，指派 W-01。",
+      "signature": "SIG-E6B5294DB83F"
+    },
+    {
+      "signId": "SG-0015",
+      "targetType": "duty_trip",
+      "targetId": "DUTY-0002-A-SP-EVE-NIGHT",
+      "action": "CREATE_DUTY_TRIP_FROM_SIGNAL",
+      "at": "2026-12-07T15:40:00+08:00",
+      "actorId": "DSK-REVIEW",
+      "actorName": "沈砚",
+      "actorRole": "联合台复核员",
+      "org": "联合排映台",
+      "note": "按信号 MNT-SIG-SP-02 创建值班行程，指派 W-01。",
+      "signature": "SIG-4E389DE26B17"
+    },
+    {
+      "signId": "SG-0016",
+      "targetType": "board_reschedule",
+      "targetId": "BR-0001",
+      "action": "PUBLISH_COORDINATED_FINE_RESCHEDULE",
+      "at": "2026-12-07T15:40:00+08:00",
+      "actorId": "DSK-REVIEW",
+      "actorName": "沈砚",
+      "actorRole": "联合台复核员",
+      "org": "联合排映台",
+      "note": "白天唯一一次重排；公开号与公告窗批准机制不变，旧版仍可按号回查。",
+      "signature": "SIG-337C1E3D2DD8"
+    },
+    {
+      "signId": "SG-0017",
+      "targetType": "internal_revision",
+      "targetId": "PUB-MNT-0001@IR-1",
+      "action": "UPDATE_INTERNAL_ONLY_DETAILS",
+      "at": "2026-12-07T16:10:00+08:00",
+      "actorId": "REP-HANDLER",
+      "actorName": "许勤",
+      "actorRole": "维修联合台经办人",
+      "org": "联合排映台维修受理",
+      "note": "内部字段变更：detailTerms",
+      "signature": "SIG-B369E7D5EE29"
+    }
+  ],
+  "acceptances": [
+    {
+      "id": "ACC-0001",
+      "publicNo": "PUB-MNT-0001",
+      "version": "v1",
+      "workerId": "W-02",
+      "contractorId": "CTR-LZ-01",
+      "at": "2026-12-07T09:40:00+08:00",
+      "result": "ACCEPTED_OLD_ARRANGEMENT",
+      "arrangementSummary": "接受 12/12 夜间西潮二厅粗后台块 18:00–23:00。"
+    }
+  ],
+  "reminders": [
+    {
+      "id": "REM-0001",
+      "publicNo": "PUB-MNT-0001",
+      "version": "v1",
+      "kind": "COARSE_TIME_CONFIRMATION",
+      "independent": true,
+      "revocable": true,
+      "text": "【独立提醒】12/12 夜间西潮二厅检修粗时段 18:00–23:00；细时段待两馆批次核齐后另行公告。",
+      "channel": "CONTRACTOR_PORTAL",
+      "status": "REVOKED_STALE",
+      "createdAt": "2026-12-07T09:40:00+08:00",
+      "createdBy": "CTR-DISPATCH",
+      "acceptedByWorkerId": "W-02",
+      "revokedAt": "2026-12-07T14:20:00+08:00",
+      "revokedBy": "DSK-LEAD",
+      "revokeReason": "信号 MNT-SIG-HB-02：WO-HB-1212 第 2 轮 LIFTED_DIFFERENT_CUT；SCR-B-HB 19:00–21:05 恢复可播，v1 粗块 18:00–23:00 依赖的“场次暂停”前提失实。"
+    }
+  ],
+  "dutyTrips": [
+    {
+      "id": "DUTY-0001-B-HB-NIGHT",
+      "publicNo": "PUB-MNT-0001",
+      "internalOrderId": "MRO-HB-1212",
+      "version": "v2",
+      "segmentId": "SEG-HB-V2-SCR-B-HB-POSTSHOW",
+      "zoneId": "Z-B-H2",
+      "start": "2026-12-12T21:20:00+08:00",
+      "end": "2026-12-12T23:50:00+08:00",
+      "workerIds": [
+        "W-02"
+      ],
+      "contractorId": "CTR-LZ-01",
+      "sourceSignalId": "MNT-SIG-HB-02",
+      "status": "SCHEDULED",
+      "createdAt": "2026-12-07T15:40:00+08:00",
+      "history": [
+        {
+          "at": "2026-12-07T15:40:00+08:00",
+          "action": "CREATED_FROM_SIGNAL",
+          "by": "DSK-REVIEW"
+        }
+      ]
+    },
+    {
+      "id": "DUTY-0002-A-SP-PM-PAUSE",
+      "publicNo": "PUB-MNT-0002",
+      "internalOrderId": "MRO-SP-1219",
+      "version": "v2",
+      "segmentId": "SEG-SP-V2-SCR-A-SP-PM-PAUSE",
+      "zoneId": "Z-A-H1",
+      "start": "2026-12-19T14:30:00+08:00",
+      "end": "2026-12-19T16:20:00+08:00",
+      "workerIds": [
+        "W-01"
+      ],
+      "contractorId": "CTR-LZ-01",
+      "sourceSignalId": "MNT-SIG-SP-02",
+      "status": "SCHEDULED",
+      "createdAt": "2026-12-07T15:40:00+08:00",
+      "history": [
+        {
+          "at": "2026-12-07T15:40:00+08:00",
+          "action": "CREATED_FROM_SIGNAL",
+          "by": "DSK-REVIEW"
+        }
+      ]
+    },
+    {
+      "id": "DUTY-0002-A-SP-EVE-NIGHT",
+      "publicNo": "PUB-MNT-0002",
+      "internalOrderId": "MRO-SP-1219",
+      "version": "v2",
+      "segmentId": "SEG-SP-V2-SCR-A-SP-EVE-POSTSHOW",
+      "zoneId": "Z-A-H1",
+      "start": "2026-12-19T21:35:00+08:00",
+      "end": "2026-12-20T00:05:00+08:00",
+      "workerIds": [
+        "W-01"
+      ],
+      "contractorId": "CTR-LZ-01",
+      "sourceSignalId": "MNT-SIG-SP-02",
+      "status": "SCHEDULED",
+      "createdAt": "2026-12-07T15:40:00+08:00",
+      "history": [
+        {
+          "at": "2026-12-07T15:40:00+08:00",
+          "action": "CREATED_FROM_SIGNAL",
+          "by": "DSK-REVIEW"
+        }
+      ]
+    }
+  ],
+  "reviewItems": [
+    {
+      "id": "PRV-0001",
+      "scope": "PUBLIC_FINE_WINDOW_ZONE_DETAIL_AND_WORKER_ID",
+      "title": "细时段公告是否可写到二厅设备位与当班工人编号",
+      "orderPublicNo": "PUB-MNT-0001",
+      "status": "LOCKED_PENDING_REVIEW",
+      "requestedAt": "2026-12-07T08:10:00+08:00",
+      "requestedBy": "PRIV-OFFICER",
+      "privacyFields": [
+        "zoneEquipmentPosition",
+        "workerAssignment",
+        "exactEntryPoint"
+      ],
+      "note": "公开看板只发维修时窗段与区域公开概称；设备位、工人指派与入场点属隐私复核范围。",
+      "lockedAt": "2026-12-07T14:20:00+08:00",
+      "lockedBy": "PRIV-OFFICER",
+      "lockReason": "信号 MNT-SIG-HB-02 发布细时段前触发隐私复核范围：zoneEquipmentPosition、workerAssignment、exactEntryPoint；锁定为内部待复查，未 clearance 前公开投影剥离设备位/工人指派。"
+    }
+  ],
+  "boardReschedules": [
+    {
+      "id": "BR-0001",
+      "dayKey": "2026-12-07",
+      "at": "2026-12-07T15:40:00+08:00",
+      "actorId": "DSK-REVIEW",
+      "kind": "COORDINATED_FINE_RESCHEDULE",
+      "publishedVersions": [
+        {
+          "publicNo": "PUB-MNT-0001",
+          "version": "v2",
+          "signalId": "MNT-SIG-HB-02",
+          "segmentCount": 1
+        },
+        {
+          "publicNo": "PUB-MNT-0002",
+          "version": "v2",
+          "signalId": "MNT-SIG-SP-02",
+          "segmentCount": 2
+        }
+      ],
+      "dutyTripIds": [
+        "DUTY-0001-B-HB-NIGHT",
+        "DUTY-0002-A-SP-PM-PAUSE",
+        "DUTY-0002-A-SP-EVE-NIGHT"
+      ],
+      "note": "白天唯一一次重排；公开号与公告窗批准机制不变，旧版仍可按号回查。"
+    }
+  ],
+  "capabilities": {
+    "entry": "internal",
+    "name": "维修联合台内勤入口",
+    "readBoard": true,
+    "lookupByPublicNo": true,
+    "seeApprovedSegmentTime": true,
+    "seeExactTimeOnlyForApproved": true,
+    "seeZoneCode": true,
+    "seeSignerRole": true,
+    "seeSignerName": true,
+    "seeSourceCaseRefs": true,
+    "seeWorkers": true,
+    "seeWorkerAssignments": true,
+    "seeWorkerName": true,
+    "seeWorkerPhone": true,
+    "seeInternalHandler": true,
+    "seeDetailTerms": true,
+    "seePrivacyScope": true,
+    "publishReschedule": true,
+    "acceptArrangement": true,
+    "dispatchDuty": true,
+    "revokeReminder": true,
+    "lockReview": true,
+    "editInternalDetails": true
+  },
+  "capabilityMatrix": {
+    "public": {
+      "entry": "public",
+      "name": "公开看板入口（匿名）",
+      "readBoard": true,
+      "lookupByPublicNo": true,
+      "seeApprovedSegmentTime": true,
+      "seeExactTimeOnlyForApproved": true,
+      "seeZoneCode": false,
+      "seeSignerRole": false,
+      "seeSignerName": false,
+      "seeSourceCaseRefs": false,
+      "seeWorkers": false,
+      "seeWorkerAssignments": false,
+      "seeInternalHandler": false,
+      "seeDetailTerms": false,
+      "seePrivacyScope": false,
+      "publishReschedule": false,
+      "acceptArrangement": false,
+      "dispatchDuty": false,
+      "revokeReminder": false,
+      "lockReview": false,
+      "editInternalDetails": false
+    },
+    "contractor": {
+      "entry": "contractor",
+      "name": "设施承包商入口（字段许可 + 维护区授权）",
+      "contractorId": "CTR-LZ-01",
+      "workerId": "W-02",
+      "workerAuthorizedZones": [
+        "Z-B-H2",
+        "Z-B-EXT"
+      ],
+      "readBoard": true,
+      "lookupByPublicNo": true,
+      "seeApprovedSegmentTime": true,
+      "seeExactTimeOnlyForApproved": true,
+      "seeZoneCode": true,
+      "seeSignerRole": true,
+      "seeSignerName": false,
+      "seeSourceCaseRefs": true,
+      "seeWorkers": true,
+      "seeWorkerAssignments": true,
+      "seeWorkerName": false,
+      "seeWorkerPhone": false,
+      "seeInternalHandler": false,
+      "seeDetailTerms": false,
+      "seePrivacyScope": false,
+      "publishReschedule": false,
+      "acceptArrangement": true,
+      "dispatchDuty": false,
+      "revokeReminder": false,
+      "lockReview": false,
+      "editInternalDetails": false,
+      "grantId": "GRANT-LZ-01"
+    },
+    "internal": {
+      "entry": "internal",
+      "name": "维修联合台内勤入口",
+      "readBoard": true,
+      "lookupByPublicNo": true,
+      "seeApprovedSegmentTime": true,
+      "seeExactTimeOnlyForApproved": true,
+      "seeZoneCode": true,
+      "seeSignerRole": true,
+      "seeSignerName": true,
+      "seeSourceCaseRefs": true,
+      "seeWorkers": true,
+      "seeWorkerAssignments": true,
+      "seeWorkerName": true,
+      "seeWorkerPhone": true,
+      "seeInternalHandler": true,
+      "seeDetailTerms": true,
+      "seePrivacyScope": true,
+      "publishReschedule": true,
+      "acceptArrangement": true,
+      "dispatchDuty": true,
+      "revokeReminder": true,
+      "lockReview": true,
+      "editInternalDetails": true
+    }
+  }
+}

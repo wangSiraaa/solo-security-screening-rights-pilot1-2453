@@ -67,6 +67,8 @@ button, .button {
 }
 button:hover, .button:hover { transform: translateY(-1px); box-shadow: 0 8px 20px rgba(31, 41, 51, .08); border-color: #bfb6a5; }
 button.primary { background: var(--accent); border-color: var(--accent); color: white; }
+a.button.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+a.button.primary:hover { background: #174a47; color: #fff; }
 button.danger-ghost { color: var(--danger); border-color: #f0a99f; background: #fff7f6; }
 button.small, .button.small { padding: 6px 10px; font-size: 13px; border-radius: 8px; }
 

@@ -1,0 +1,164 @@
+{
+  "entry": "public",
+  "granularityAnswer": "APPROVED_TIME_SEGMENT",
+  "chosenPath": "B_BATCH_VERIFIED_FINE_SEGMENTS",
+  "columns": [
+    {
+      "id": "COL-PLAN",
+      "name": "待核排期",
+      "public": true,
+      "desc": "批次未齐或信号未签，只挂内部待核，不公开细时段。",
+      "itemPublicNos": []
+    },
+    {
+      "id": "COL-ANNOUNCED",
+      "name": "已公告维修时段",
+      "public": true,
+      "desc": "已批准公告窗与维修时窗段，公开号可回查。",
+      "itemPublicNos": [
+        "PUB-MNT-0001",
+        "PUB-MNT-0002"
+      ]
+    },
+    {
+      "id": "COL-ONGOING",
+      "name": "检修进行中",
+      "public": true,
+      "desc": "值班行程已出工。",
+      "itemPublicNos": []
+    },
+    {
+      "id": "COL-DONE",
+      "name": "已完工",
+      "public": true,
+      "desc": "检修完成并由馆务签认。",
+      "itemPublicNos": []
+    },
+    {
+      "id": "COL-REVOKED",
+      "name": "已撤销/改期",
+      "public": true,
+      "desc": "提醒或公告因事实变化被撤销，旧版仍可按号回查。",
+      "itemPublicNos": []
+    }
+  ],
+  "items": [
+    {
+      "publicNo": "PUB-MNT-0001",
+      "boardColumn": "COL-ANNOUNCED",
+      "boardColumnName": "已公告维修时段",
+      "publicStatus": "PUBLISHED",
+      "currentVersion": "v2",
+      "publishedAt": "2026-12-07T15:40:00+08:00",
+      "granularity": "TIME_SEGMENT",
+      "window": {
+        "start": "2026-12-12T21:20:00+08:00",
+        "end": "2026-12-12T23:50:00+08:00",
+        "granularity": "TIME_SEGMENT"
+      },
+      "segments": [
+        {
+          "segmentId": "PUB-SEG-0001-V2-01",
+          "granularity": "TIME_SEGMENT",
+          "areaLabel": "西潮影像馆 · 二厅",
+          "basis": "POST_SHOW_NIGHT_MAINT_BLOCK",
+          "start": "2026-12-12T21:20:00+08:00",
+          "end": "2026-12-12T23:50:00+08:00"
+        }
+      ],
+      "notice": "12 月 12 日夜间西潮影像馆二厅区域安排设施检修；公开号可按号回查，细时段以联合台批次核齐后的最新公告为准。",
+      "history": [
+        {
+          "version": "v1",
+          "kind": "INITIAL",
+          "policyLabel": "旧安排：粗后台时间（工人已接受）",
+          "publishedAt": "2026-12-07T09:10:00+08:00",
+          "dayKey": "2026-12-07",
+          "status": "SUPERSEDED"
+        },
+        {
+          "version": "v2",
+          "kind": "RESCHEDULE",
+          "policyLabel": "方案 B：两馆批次核齐并签字后发布的可直接出工细时段",
+          "publishedAt": "2026-12-07T15:40:00+08:00",
+          "dayKey": "2026-12-07",
+          "status": "CURRENT"
+        }
+      ]
+    },
+    {
+      "publicNo": "PUB-MNT-0002",
+      "boardColumn": "COL-ANNOUNCED",
+      "boardColumnName": "已公告维修时段",
+      "publicStatus": "PUBLISHED",
+      "currentVersion": "v2",
+      "publishedAt": "2026-12-07T15:40:00+08:00",
+      "granularity": "TIME_SEGMENT",
+      "window": {
+        "start": "2026-12-19T14:30:00+08:00",
+        "end": "2026-12-20T00:05:00+08:00",
+        "granularity": "TIME_SEGMENT"
+      },
+      "segments": [
+        {
+          "segmentId": "PUB-SEG-0002-V2-01",
+          "granularity": "TIME_SEGMENT",
+          "areaLabel": "东屿资料馆 · 一号厅",
+          "basis": "PAUSED_SCREENING_SLOT",
+          "start": "2026-12-19T14:30:00+08:00",
+          "end": "2026-12-19T16:20:00+08:00"
+        },
+        {
+          "segmentId": "PUB-SEG-0002-V2-02",
+          "granularity": "TIME_SEGMENT",
+          "areaLabel": "东屿资料馆 · 一号厅",
+          "basis": "POST_SHOW_NIGHT_MAINT_BLOCK",
+          "start": "2026-12-19T21:35:00+08:00",
+          "end": "2026-12-20T00:05:00+08:00"
+        }
+      ],
+      "notice": "12 月 19 日东屿资料馆一号厅分时段安排检修；下午与晚间时窗分别公告，解除范围以复办决定为准。",
+      "history": [
+        {
+          "version": "v1",
+          "kind": "INITIAL",
+          "policyLabel": "初始公告：下午/晚场两个暂停时窗段",
+          "publishedAt": "2026-12-07T09:10:00+08:00",
+          "dayKey": "2026-12-07",
+          "status": "SUPERSEDED"
+        },
+        {
+          "version": "v2",
+          "kind": "RESCHEDULE",
+          "policyLabel": "方案 B：两馆批次核齐并签字后发布的可直接出工细时段",
+          "publishedAt": "2026-12-07T15:40:00+08:00",
+          "dayKey": "2026-12-07",
+          "status": "CURRENT"
+        }
+      ]
+    }
+  ],
+  "capabilities": {
+    "entry": "public",
+    "name": "公开看板入口（匿名）",
+    "readBoard": true,
+    "lookupByPublicNo": true,
+    "seeApprovedSegmentTime": true,
+    "seeExactTimeOnlyForApproved": true,
+    "seeZoneCode": false,
+    "seeSignerRole": false,
+    "seeSignerName": false,
+    "seeSourceCaseRefs": false,
+    "seeWorkers": false,
+    "seeWorkerAssignments": false,
+    "seeInternalHandler": false,
+    "seeDetailTerms": false,
+    "seePrivacyScope": false,
+    "publishReschedule": false,
+    "acceptArrangement": false,
+    "dispatchDuty": false,
+    "revokeReminder": false,
+    "lockReview": false,
+    "editInternalDetails": false
+  }
+}

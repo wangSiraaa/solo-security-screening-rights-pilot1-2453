@@ -1,5 +1,5 @@
 {
-  "exportedAt": "2026-11-27T01:56:16.812Z",
+  "exportedAt": "2026-12-07T06:43:33.775Z",
   "post": "desk",
   "architecture": "ONE_TIME_LOCAL_LEDGER",
   "protocol": {
@@ -17,7 +17,7 @@
       "witnessId": "WIT-0002",
       "agreedTitle": "《雾港回声》4K 修复版（含乙馆旧别名《夜航雾港》）",
       "status": "ACTIVE",
-      "confirmedAt": "2026-11-27T01:56:16.811Z",
+      "confirmedAt": "2026-12-07T06:43:33.774Z",
       "archiveCatalogRefs": {
         "a": "A-CAT-01",
         "b": "B-CAT-01"
@@ -50,7 +50,7 @@
           "allowedPublicText": "澜州都会放映圈独占；独占期 2026-11-10 至 2026-12-15。"
         }
       ],
-      "dispatchedAt": "2026-11-27T01:56:16.812Z"
+      "dispatchedAt": "2026-12-07T06:43:33.774Z"
     },
     {
       "releaseId": "REL-SP",
@@ -59,7 +59,7 @@
       "witnessId": "WIT-0003",
       "agreedTitle": "《春分特快/春分列车》35mm 同版",
       "status": "ACTIVE",
-      "confirmedAt": "2026-11-27T01:56:16.812Z",
+      "confirmedAt": "2026-12-07T06:43:33.774Z",
       "archiveCatalogRefs": {
         "a": "A-CAT-03",
         "b": "B-CAT-03"
@@ -92,7 +92,7 @@
           "allowedPublicText": "《春分列车》澜州独占；独占期至 2026-12-19 22:00；先授予顺位。"
         }
       ],
-      "dispatchedAt": "2026-11-27T01:56:16.812Z"
+      "dispatchedAt": "2026-12-07T06:43:33.774Z"
     }
   ],
   "minimizedScreeningSubmissions": [
@@ -148,8 +148,8 @@
       "workKey": "HB",
       "releaseId": "REL-HB",
       "status": "PAUSED",
-      "createdAt": "2026-11-27T01:56:16.812Z",
-      "updatedAt": "2026-11-27T01:56:16.812Z",
+      "createdAt": "2026-12-07T06:43:33.775Z",
+      "updatedAt": "2026-12-07T06:43:33.775Z",
       "currentSummary": "PAUSED",
       "targetScreeningIds": [
         "SCR-B-HB"
@@ -158,7 +158,7 @@
         {
           "workOrderId": "WO-HB-1212",
           "round": 1,
-          "at": "2026-11-27T01:56:16.812Z",
+          "at": "2026-12-07T06:43:33.775Z",
           "trigger": "INITIAL_LOCAL_SCREENING_SHEETS",
           "evaluation": {
             "releaseId": "REL-HB",
@@ -215,8 +215,8 @@
       "workKey": "SP",
       "releaseId": "REL-SP",
       "status": "PAUSED",
-      "createdAt": "2026-11-27T01:56:16.812Z",
-      "updatedAt": "2026-11-27T01:56:16.812Z",
+      "createdAt": "2026-12-07T06:43:33.775Z",
+      "updatedAt": "2026-12-07T06:43:33.775Z",
       "currentSummary": "PAUSED",
       "targetScreeningIds": [
         "SCR-A-SP-PM",
@@ -226,7 +226,7 @@
         {
           "workOrderId": "WO-SP-1219",
           "round": 1,
-          "at": "2026-11-27T01:56:16.812Z",
+          "at": "2026-12-07T06:43:33.775Z",
           "trigger": "INITIAL_LOCAL_SCREENING_SHEETS",
           "evaluation": {
             "releaseId": "REL-SP",
@@ -296,17 +296,17 @@
   ],
   "deskActions": [
     {
-      "at": "2026-11-27T01:56:16.812Z",
+      "at": "2026-12-07T06:43:33.774Z",
       "action": "RELEASE_RECEIVED_MINIMIZED",
       "releaseId": "REL-HB"
     },
     {
-      "at": "2026-11-27T01:56:16.812Z",
+      "at": "2026-12-07T06:43:33.774Z",
       "action": "RELEASE_RECEIVED_MINIMIZED",
       "releaseId": "REL-SP"
     },
     {
-      "at": "2026-11-27T01:56:16.812Z",
+      "at": "2026-12-07T06:43:33.775Z",
       "action": "ADJUDICATION_ROUND",
       "woId": "WO-HB-1212",
       "round": 1,
@@ -316,7 +316,7 @@
       ]
     },
     {
-      "at": "2026-11-27T01:56:16.812Z",
+      "at": "2026-12-07T06:43:33.775Z",
       "action": "ADJUDICATION_ROUND",
       "woId": "WO-SP-1219",
       "round": 1,

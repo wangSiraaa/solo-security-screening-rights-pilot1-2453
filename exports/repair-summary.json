@@ -1,0 +1,30 @@
+{
+  "ok": true,
+  "answerToOpeningQuestion": "场次暂停说明更新后，馆外维修单公开到“已批准公告版本内的维修时窗段”粒度：公开号 + 看板栏目 + 日期/起止时段 + 区域公开概称 + 公开版本；部分时窗解除必须逐段投影。经办人、细工单条款、工人身份/电话、授权维护区名单、隐私复核范围、签署人真名、排映案号与未批草稿不进匿名公开投影。",
+  "chosenPath": "B_BATCH_VERIFIED_FINE_SEGMENTS",
+  "pathDecision": "白天看板一次重排配额留给两馆批次（CR-2026-011 的 HB 整单解除、AMEND-LIC-A-SP-01 的 SP 部分解除）核齐签字后的协调细时段发布；旧粗安排与独立提醒保留为可查版本，失实提醒被撤销，隐私事项锁定，按维护区授权创建值班行程。",
+  "granularity": {
+    "prepared": true,
+    "chosenPath": "B_BATCH_VERIFIED_FINE_SEGMENTS",
+    "counts": {
+      "orders": 2,
+      "signals": 4,
+      "announcements": 4,
+      "dutyTrips": 3,
+      "activeReminders": 0,
+      "revokedReminders": 1,
+      "lockedReviews": 1,
+      "batchesReconciled": 2,
+      "boardReschedules": 1
+    }
+  },
+  "traceChecks": [
+    "baseline_checks/cut.mjs",
+    "baseline_checks/window.mjs"
+  ],
+  "exports": [
+    "exports/repair-desk.json",
+    "exports/repair-public-board.json",
+    "exports/repair-contractor-view.json"
+  ]
+}
