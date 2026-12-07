@@ -1,0 +1,557 @@
+{
+  "at": "2026-12-07T06:34:59.848Z",
+  "answer": {
+    "question": "片厅停映后，观众能用原场号领到哪种无记名补看凭条？",
+    "answerCode": "BEARER_ALTERNATIVE_MAKEUP_VOUCHER",
+    "answerLabel": "无记名替代补看凭条",
+    "qualificationPrefix": "AQ",
+    "voucherPrefix": "BV",
+    "receiptPrefix": "HX",
+    "originalScreeningId": "SCR-B-HB",
+    "keyBy": "原场号 SCR-B-HB + 原票号 T-B-HB-#### 按号追查",
+    "summary": "观众凭原场号 SCR-B-HB 与原票号核验出“替代资格”AQ-* 后，可在联合补看处领取不记名、可实际核销的替代补看凭条 BV-*；凭条载明明确范围（补看场、普通/陪看类别、合同段、互换条款版本），到补看场签到时按真实空位核销为 HX-*，同时原票对应份额转为已替代/冻结，两条用票轨迹按号并账。"
+  },
+  "privacyBoundary": {
+    "scope": "DESK_OUTSIDE_SESSION",
+    "rule": "场次之外只输出类别计数、座位余位、条款与无记名凭条；逐票记录仅在 sessionLedger(screeningId) 与 trace(number) 按号返回。",
+    "personalFieldsStored": []
+  },
+  "originalSession": {
+    "screeningId": "SCR-B-HB",
+    "hall": "西潮二厅",
+    "start": "2026-12-12T19:00:00+08:00",
+    "end": "2026-12-12T21:05:00+08:00",
+    "status": "STOPPED",
+    "workOrderId": "WO-HB-1212",
+    "notifiedBatch": {
+      "id": "NTF-HB-20261212-1835",
+      "at": "2026-12-12T18:35:00+08:00",
+      "ticketCount": 63
+    },
+    "soldCategories": {
+      "ledgerTotal": 63,
+      "sheetSold": 63,
+      "ledgerMatchesSheetSold": true,
+      "REGULAR": {
+        "category": "REGULAR",
+        "label": "普通场票",
+        "sold": 51,
+        "originalRedeemed": 3,
+        "eligibleTickets": 47,
+        "usableSegmentShares": 47
+      },
+      "COMPANION": {
+        "category": "COMPANION",
+        "label": "陪看场票",
+        "sold": 12,
+        "originalRedeemed": 0,
+        "eligibleTickets": 12,
+        "usableSegmentShares": 24
+      },
+      "totalOriginalRedeemed": 3,
+      "totalEligibleTickets": 59
+    },
+    "changeChainLength": 6
+  },
+  "makeupDesk": {
+    "independentCompanionReception": true,
+    "interchangeTerms": [
+      {
+        "id": "IT-SAME-KIND-REBOOK",
+        "version": "v2026.12",
+        "name": "同类别原票改补看条款",
+        "allows": [
+          {
+            "fromCategory": "REGULAR",
+            "segmentKind": "SCREENING",
+            "toKind": "REGULAR"
+          },
+          {
+            "fromCategory": "COMPANION",
+            "segmentKind": "SCREENING",
+            "toKind": "REGULAR"
+          },
+          {
+            "fromCategory": "COMPANION",
+            "segmentKind": "COMPANION",
+            "toKind": "COMPANION"
+          }
+        ],
+        "scopeText": "原票未兑份额可按原票号改领同类别补看场凭条，一个合同段对应一个真实座位份额。",
+        "requires": [
+          "ORIGINAL_SEGMENT_AVAILABLE",
+          "TARGET_SESSION_REAL_FREE_SEAT"
+        ]
+      },
+      {
+        "id": "IT-REG-TO-COMPANION",
+        "version": "v2026.12",
+        "name": "普通票互换陪看接待条款",
+        "allows": [
+          {
+            "fromCategory": "REGULAR",
+            "segmentKind": "SCREENING",
+            "toKind": "COMPANION"
+          }
+        ],
+        "scopeText": "普通场原票可在补看处互换为陪看补看场权益，使用独立陪看接待能力与陪看厅真实空位；范围以凭条载明的一场一段为限。",
+        "requires": [
+          "ORIGINAL_SEGMENT_AVAILABLE",
+          "COMPANION_RECEPTION_INDEPENDENT",
+          "TARGET_COMPANION_REAL_FREE_SEAT"
+        ]
+      },
+      {
+        "id": "IT-CMP-SCREEN-TO-REG",
+        "version": "v2026.12",
+        "name": "陪看票正片段改普通补看条款",
+        "allows": [
+          {
+            "fromCategory": "COMPANION",
+            "segmentKind": "SCREENING",
+            "toKind": "REGULAR"
+          }
+        ],
+        "scopeText": "陪看合同的正片放映段可单独改普通补看场；陪看接待段仍按“本合同限兑一段、兑出不补”处理。",
+        "requires": [
+          "ORIGINAL_SEGMENT_AVAILABLE",
+          "TARGET_SESSION_REAL_FREE_SEAT"
+        ]
+      },
+      {
+        "id": "IT-COMPANION-ONCE",
+        "version": "v2026.12",
+        "name": "陪看段单次履行条款",
+        "allows": [
+          {
+            "fromCategory": "COMPANION",
+            "segmentKind": "COMPANION",
+            "toKind": "COMPANION"
+          }
+        ],
+        "scopeText": "陪看课/陪看接待在本合同中只对应一段；该段一经陪看补看场核销即告履行，原场恢复时不得再领同一段。",
+        "requires": [
+          "COMPANION_SEGMENT_STILL_AVAILABLE",
+          "TARGET_COMPANION_REAL_FREE_SEAT"
+        ]
+      }
+    ],
+    "sessions": [
+      {
+        "id": "MK-IMM-1212",
+        "name": "停映当晚紧接着开放的补看新场",
+        "kind": "REGULAR",
+        "kindLabel": "普通补看场",
+        "venue": "两馆联合补看处",
+        "hall": "补看一号厅",
+        "start": "2026-12-12T21:40:00+08:00",
+        "end": "2026-12-12T23:40:00+08:00",
+        "checkinDeadline": "2026-12-12T21:45:00+08:00",
+        "status": "OPEN",
+        "capacity": 40,
+        "directSold": 30,
+        "remainingSeats": 9,
+        "reservedVouchers": 0,
+        "occupiedVouchers": 1,
+        "realFreeSeats": 9,
+        "companionReception": null,
+        "note": "原场停映后紧接着出票的新场；其出票早于原场可能的恢复。"
+      },
+      {
+        "id": "MK-REG-1213",
+        "name": "次日普通补看场",
+        "kind": "REGULAR",
+        "kindLabel": "普通补看场",
+        "venue": "两馆联合补看处",
+        "hall": "补看二号厅",
+        "start": "2026-12-13T19:00:00+08:00",
+        "end": "2026-12-13T21:05:00+08:00",
+        "checkinDeadline": "2026-12-13T19:05:00+08:00",
+        "status": "OPEN",
+        "capacity": 60,
+        "directSold": 20,
+        "remainingSeats": 40,
+        "reservedVouchers": 0,
+        "occupiedVouchers": 0,
+        "realFreeSeats": 40,
+        "companionReception": null,
+        "note": "供已通知者与后到者选择的明确范围普通补看场。"
+      },
+      {
+        "id": "MK-CMP-1213",
+        "name": "次日独立陪看补看场",
+        "kind": "COMPANION",
+        "kindLabel": "陪看补看场",
+        "venue": "两馆联合补看处·陪看接待区",
+        "hall": "陪看接待厅",
+        "start": "2026-12-13T15:00:00+08:00",
+        "end": "2026-12-13T16:50:00+08:00",
+        "checkinDeadline": "2026-12-13T15:05:00+08:00",
+        "status": "OPEN",
+        "capacity": 16,
+        "directSold": 6,
+        "remainingSeats": 10,
+        "reservedVouchers": 0,
+        "occupiedVouchers": 0,
+        "realFreeSeats": 10,
+        "companionReception": {
+          "independent": true,
+          "station": "补看处·独立陪看接待台",
+          "attendants": [
+            "陪看接待岗 C1",
+            "陪看接待岗 C2"
+          ],
+          "serviceSegment": "COMPANION",
+          "note": "与普通补看接待能力相互独立，可单独签到、核销陪看段。"
+        },
+        "note": "补看处同时具备的独立陪看接待能力与真实陪看空位。"
+      }
+    ],
+    "allocationPolicy": {
+      "priorityOrder": [
+        "EARLY_COMMITTED：已早先承兑/已核销者，席位与原票份额已锁定，不再参与分配",
+        "NOTIFIED_PENDING：停映公告已通知且尚未选择者，按原票号（通知批次内顺序）分配",
+        "LATE_ARRIVAL：后到者，按到场时间 FIFO 分配通知者未领完的真实余位"
+      ],
+      "rules": [
+        "停映通知按原场号批次发出，台账只记票号/座位号/类别与通知时间，不记姓名或联系方式。",
+        "已通知者可在替代场签到截止前选择“明确范围”的替代权益；早先承兑一部分即冻结原票对应份额。",
+        "分配只扣真实余位：签发凭条即预留座位，核销把预留转为占用，作废则释放；任何一步都不超卖。",
+        "余位不足时，已通知未决者与后到者进入下一场或原场恢复召回队列，不生成无法核销的凭条。",
+        "原场恢复晚于新场出票时：已合法核销的替代凭条继续有效；已转化份额与已兑陪看段不回滚、不重复领取；未转化份额在恢复原场按号使用。",
+        "陪看合同只有一段陪看接待份额；该段一旦在独立陪看场核销，原场恢复后不再发放同一段。"
+      ]
+    },
+    "latecomerQueue": [
+      {
+        "requestNo": "LC-20261212-01",
+        "arrivedAt": "2026-12-12T21:05:00+08:00",
+        "category": "REGULAR",
+        "ticketNo": "T-B-HB-0017",
+        "status": "WAITING",
+        "allocatedVoucherNo": null
+      },
+      {
+        "requestNo": "LC-20261212-02",
+        "arrivedAt": "2026-12-12T21:20:00+08:00",
+        "category": "COMPANION",
+        "ticketNo": "T-B-HB-0036",
+        "status": "WAITING",
+        "allocatedVoucherNo": null
+      }
+    ]
+  },
+  "instruments": {
+    "qualifications": [
+      {
+        "qualificationId": "AQ-0001",
+        "ticketNo": "T-B-HB-0001",
+        "originalScreeningId": "SCR-B-HB",
+        "category": "REGULAR",
+        "seatNo": "B2-R01-S01",
+        "status": "SETTLED",
+        "source": "SEED_CANONICAL",
+        "createdAt": "2026-12-12T18:20:00+08:00",
+        "verifiedAt": "2026-12-12T18:20:00+08:00",
+        "notified": true,
+        "notifiedAt": "2026-12-12T18:35:00+08:00",
+        "verify": {
+          "soldCategories": {
+            "ledgerTotal": 63,
+            "sheetSold": 63,
+            "ledgerMatchesSheetSold": true,
+            "categories": {
+              "REGULAR": {
+                "category": "REGULAR",
+                "label": "普通场票",
+                "sold": 51,
+                "originalRedeemed": 3,
+                "eligibleTickets": 48,
+                "usableSegmentShares": 48
+              },
+              "COMPANION": {
+                "category": "COMPANION",
+                "label": "陪看场票",
+                "sold": 12,
+                "originalRedeemed": 0,
+                "eligibleTickets": 12,
+                "usableSegmentShares": 24
+              }
+            }
+          },
+          "realOriginalRedemptions": [
+            {
+              "ticketNo": "T-B-HB-0002",
+              "at": "2026-12-12T18:02:00+08:00",
+              "gate": "西潮二厅·1 号检票口"
+            },
+            {
+              "ticketNo": "T-B-HB-0010",
+              "at": "2026-12-12T18:07:00+08:00",
+              "gate": "西潮二厅·1 号检票口"
+            },
+            {
+              "ticketNo": "T-B-HB-0025",
+              "at": "2026-12-12T18:11:00+08:00",
+              "gate": "西潮二厅·2 号检票口"
+            }
+          ],
+          "changeChain": [
+            {
+              "at": "2026-12-07T06:34:59.846Z",
+              "kind": "CORE_WO_ROUND_LIVE",
+              "ref": "WO-HB-1212#round-1",
+              "workOrderId": "WO-HB-1212",
+              "round": 1,
+              "status": "PAUSED",
+              "reasonCode": "SOLD_SHOW_IN_DOUBLE_EXCLUSIVE_OVERLAP_LATER_GRANT",
+              "trigger": "INITIAL_LOCAL_SCREENING_SHEETS"
+            },
+            {
+              "at": "2026-12-07T06:34:59.846Z",
+              "kind": "CORE_WORK_ORDER_ROUND",
+              "ref": "WO-HB-1212#round-1",
+              "workOrderId": "WO-HB-1212",
+              "round": 1,
+              "status": "PAUSED",
+              "reasonCode": "SOLD_SHOW_IN_DOUBLE_EXCLUSIVE_OVERLAP_LATER_GRANT",
+              "detail": "原场 SCR-B-HB（西潮二厅）已售 63 张，落入双重独占交集且为后授予方，排映台判定 PAUSE。"
+            },
+            {
+              "at": "2026-12-12T18:30:00+08:00",
+              "kind": "SCREENING_HALT",
+              "ref": "HALT-SCR-B-HB-20261212",
+              "screeningId": "SCR-B-HB",
+              "from": "PAUSED_FOR_RIGHTS_COLLISION",
+              "to": "STOPPED_FOR_RIGHTS_COLLISION",
+              "detail": "片厅停映：原场号冻结为停映状态，票务启动替代资格核验。"
+            },
+            {
+              "at": "2026-12-12T18:35:00+08:00",
+              "kind": "NOTICE_BATCH",
+              "ref": "NTF-HB-20261212-1835",
+              "screeningId": "SCR-B-HB",
+              "channel": "原购票渠道 + 馆方公告",
+              "ticketCount": 63,
+              "detail": "按原场号批次通知全部 63 张已售票；通知台账只含票号/座位/类别，不含个人身份信息。"
+            }
+          ]
+        },
+        "scopeItems": [
+          {
+            "voucherNo": "BV-0001",
+            "termsId": "IT-SAME-KIND-REBOOK",
+            "termsVersion": "v2026.12",
+            "scope": {
+              "sessionId": "MK-IMM-1212",
+              "sessionName": "停映当晚紧接着开放的补看新场",
+              "sessionKind": "REGULAR",
+              "hall": "补看一号厅",
+              "start": "2026-12-12T21:40:00+08:00",
+              "segmentKind": "SCREENING",
+              "segmentLabel": "正片放映段（一个座位份额）",
+              "seats": 1,
+              "explicitScope": "停映当晚紧接着开放的补看新场 / 补看一号厅 / 2026-12-12T21:40:00+08:00 / 正片放映段（一个座位份额） / 1 座份额"
+            },
+            "status": "REDEEMED",
+            "at": "2026-12-12T18:42:00+08:00"
+          }
+        ],
+        "voucherNos": [
+          "BV-0001"
+        ],
+        "path": "SEED_CANONICAL",
+        "changes": [
+          {
+            "at": "2026-12-12T18:20:00+08:00",
+            "action": "QUALIFICATION_VERIFIED",
+            "detail": "已核查本场已售类别、真实兑票与有效变更链"
+          },
+          {
+            "at": "2026-12-12T18:42:00+08:00",
+            "action": "VOUCHER_ISSUED",
+            "detail": {
+              "voucherNo": "BV-0001",
+              "segmentKind": "SCREENING",
+              "sessionId": "MK-IMM-1212",
+              "termsId": "IT-SAME-KIND-REBOOK"
+            }
+          },
+          {
+            "at": "2026-12-12T21:28:00+08:00",
+            "action": "VOUCHER_REDEEMED",
+            "detail": {
+              "voucherNo": "BV-0001",
+              "receiptNo": "HX-0001"
+            }
+          }
+        ]
+      }
+    ],
+    "vouchers": [
+      {
+        "voucherNo": "BV-0001",
+        "kind": "BEARER_ALTERNATIVE_MAKEUP_VOUCHER",
+        "label": "无记名替代补看凭条",
+        "bearer": true,
+        "qualificationId": "AQ-0001",
+        "originalTicketNo": "T-B-HB-0001",
+        "originalScreeningId": "SCR-B-HB",
+        "termsId": "IT-SAME-KIND-REBOOK",
+        "termsVersion": "v2026.12",
+        "scope": {
+          "sessionId": "MK-IMM-1212",
+          "sessionName": "停映当晚紧接着开放的补看新场",
+          "sessionKind": "REGULAR",
+          "hall": "补看一号厅",
+          "start": "2026-12-12T21:40:00+08:00",
+          "segmentKind": "SCREENING",
+          "segmentLabel": "正片放映段（一个座位份额）",
+          "seats": 1,
+          "explicitScope": "停映当晚紧接着开放的补看新场 / 补看一号厅 / 2026-12-12T21:40:00+08:00 / 正片放映段（一个座位份额） / 1 座份额"
+        },
+        "status": "REDEEMED",
+        "issuedAt": "2026-12-12T18:42:00+08:00",
+        "issuedBy": "补看处票务台（种子合法补看）",
+        "redemption": {
+          "receiptNo": "HX-0001",
+          "voucherNo": "BV-0001",
+          "sessionId": "MK-IMM-1212",
+          "sessionName": "停映当晚紧接着开放的补看新场",
+          "seatNo": "MK1-R01-S03",
+          "redeemedAt": "2026-12-12T21:28:00+08:00",
+          "clerk": "补看处核销岗 M-01",
+          "gate": "补看一号厅·签到核销口",
+          "method": "BEARER_VOUCHER_SCAN",
+          "verifiable": true
+        },
+        "voidInfo": null
+      }
+    ],
+    "receipts": [
+      {
+        "receiptNo": "HX-0001",
+        "voucherNo": "BV-0001",
+        "sessionId": "MK-IMM-1212",
+        "sessionName": "停映当晚紧接着开放的补看新场",
+        "seatNo": "MK1-R01-S03",
+        "redeemedAt": "2026-12-12T21:28:00+08:00",
+        "clerk": "补看处核销岗 M-01",
+        "gate": "补看一号厅·签到核销口",
+        "method": "BEARER_VOUCHER_SCAN",
+        "verifiable": true
+      }
+    ],
+    "allocationRuns": []
+  },
+  "counts": {
+    "tickets": 63,
+    "qualifications": 1,
+    "vouchers": 1,
+    "redeemedVouchers": 1,
+    "latecomersWaiting": 2
+  },
+  "reconcile": {
+    "ok": true,
+    "at": "2026-12-07T06:34:59.851Z",
+    "checks": [
+      {
+        "code": "LEDGER_COUNT_EQUALS_SHEET_SOLD",
+        "ok": true,
+        "detail": {
+          "ledgerTotal": 63,
+          "sheetSold": 63
+        }
+      },
+      {
+        "code": "CATEGORY_SUMS_TO_TOTAL",
+        "ok": true,
+        "detail": {
+          "regular": 51,
+          "companion": 12
+        }
+      },
+      {
+        "code": "TICKET_SHARE_CONSERVATION_AND_VOUCHER_LINKS",
+        "ok": true,
+        "detail": {
+          "tickets": 63
+        }
+      },
+      {
+        "code": "SEAT_LEDGER_AND_REAL_OCCUPANCY",
+        "ok": true,
+        "detail": [
+          {
+            "id": "MK-IMM-1212",
+            "remaining": 9,
+            "ledgerExpected": 9,
+            "nonNegative": true,
+            "assignmentUnique": true,
+            "countsMatch": true
+          },
+          {
+            "id": "MK-REG-1213",
+            "remaining": 40,
+            "ledgerExpected": 40,
+            "nonNegative": true,
+            "assignmentUnique": true,
+            "countsMatch": true
+          },
+          {
+            "id": "MK-CMP-1213",
+            "remaining": 10,
+            "ledgerExpected": 10,
+            "nonNegative": true,
+            "assignmentUnique": true,
+            "countsMatch": true
+          }
+        ]
+      },
+      {
+        "code": "COMPANION_SEGMENT_REDEEMED_AT_MOST_ONCE",
+        "ok": true,
+        "detail": {}
+      },
+      {
+        "code": "PRE_HALT_ORIGINAL_REDEMPTION_EXCLUDED_FROM_ALTERNATIVE",
+        "ok": true,
+        "detail": {
+          "preHaltRedeemedTickets": [
+            "T-B-HB-0002",
+            "T-B-HB-0010",
+            "T-B-HB-0025"
+          ]
+        }
+      },
+      {
+        "code": "CANONICAL_LEGAL_MAKEUP_TICKET_PRESERVED",
+        "ok": true,
+        "detail": {
+          "voucherNo": "BV-0001",
+          "receiptNo": "HX-0001"
+        }
+      },
+      {
+        "code": "NO_PERSONAL_IDENTITY_RECORDS",
+        "ok": true,
+        "detail": {
+          "leakedKeys": [],
+          "scannedRecords": 66
+        }
+      }
+    ],
+    "totals": {
+      "tickets": 63,
+      "categories": {
+        "REGULAR": 51,
+        "COMPANION": 12
+      },
+      "qualifications": 1,
+      "vouchers": 1,
+      "redeemed": 1,
+      "seatAssignments": 1,
+      "latecomers": 2
+    }
+  }
+}

@@ -1,5 +1,5 @@
 {
-  "exportedAt": "2026-11-27T01:56:16.816Z",
+  "exportedAt": "2026-12-07T06:34:59.598Z",
   "post": "archive-a",
   "architecture": "ONE_TIME_LOCAL_LEDGER",
   "postName": "东屿资料馆",
@@ -161,28 +161,28 @@
       "pairId": "P-HB",
       "workKey": "HB",
       "result": "SAME_EDITION_HIT_CONFIRMED",
-      "confirmedAt": "2026-11-27T01:56:16.811Z",
+      "confirmedAt": "2026-12-07T06:34:59.582Z",
       "sessionPurpose": "INITIAL_THREE_PROGRAMS"
     },
     {
       "pairId": "P-LT",
       "workKey": "LT",
       "result": "NOT_SAME_EDITION_ACKNOWLEDGED",
-      "acknowledgedAt": "2026-11-27T01:56:16.812Z",
+      "acknowledgedAt": "2026-12-07T06:34:59.582Z",
       "sessionPurpose": "INITIAL_THREE_PROGRAMS"
     },
     {
       "pairId": "P-SP",
       "workKey": "SP",
       "result": "SAME_EDITION_HIT_CONFIRMED",
-      "confirmedAt": "2026-11-27T01:56:16.812Z",
+      "confirmedAt": "2026-12-07T06:34:59.583Z",
       "sessionPurpose": "INITIAL_THREE_PROGRAMS"
     },
     {
       "pairId": "P-HB",
       "workKey": "HB",
       "result": "NOT_SAME_EDITION_ACKNOWLEDGED",
-      "acknowledgedAt": "2026-11-27T01:56:16.813Z",
+      "acknowledgedAt": "2026-12-07T06:34:59.589Z",
       "sessionPurpose": "CORRECTION_CR-2026-011_WO-HB-1212"
     }
   ],

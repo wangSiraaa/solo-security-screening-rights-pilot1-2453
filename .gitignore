@@ -1,0 +1,6 @@
+# 另挂的 Git 起点检出（git worktree），由 scripts/git-start-check.mjs 核验
+.worktrees/
+
+# 零第三方依赖；保留常见 Node 忽略项
+node_modules/
+*.log

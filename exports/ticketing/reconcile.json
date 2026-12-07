@@ -1,0 +1,103 @@
+{
+  "ok": true,
+  "at": "2026-12-07T06:34:59.860Z",
+  "checks": [
+    {
+      "code": "LEDGER_COUNT_EQUALS_SHEET_SOLD",
+      "ok": true,
+      "detail": {
+        "ledgerTotal": 63,
+        "sheetSold": 63
+      }
+    },
+    {
+      "code": "CATEGORY_SUMS_TO_TOTAL",
+      "ok": true,
+      "detail": {
+        "regular": 51,
+        "companion": 12
+      }
+    },
+    {
+      "code": "TICKET_SHARE_CONSERVATION_AND_VOUCHER_LINKS",
+      "ok": true,
+      "detail": {
+        "tickets": 63
+      }
+    },
+    {
+      "code": "SEAT_LEDGER_AND_REAL_OCCUPANCY",
+      "ok": true,
+      "detail": [
+        {
+          "id": "MK-IMM-1212",
+          "remaining": 9,
+          "ledgerExpected": 9,
+          "nonNegative": true,
+          "assignmentUnique": true,
+          "countsMatch": true
+        },
+        {
+          "id": "MK-REG-1213",
+          "remaining": 40,
+          "ledgerExpected": 40,
+          "nonNegative": true,
+          "assignmentUnique": true,
+          "countsMatch": true
+        },
+        {
+          "id": "MK-CMP-1213",
+          "remaining": 10,
+          "ledgerExpected": 10,
+          "nonNegative": true,
+          "assignmentUnique": true,
+          "countsMatch": true
+        }
+      ]
+    },
+    {
+      "code": "COMPANION_SEGMENT_REDEEMED_AT_MOST_ONCE",
+      "ok": true,
+      "detail": {}
+    },
+    {
+      "code": "PRE_HALT_ORIGINAL_REDEMPTION_EXCLUDED_FROM_ALTERNATIVE",
+      "ok": true,
+      "detail": {
+        "preHaltRedeemedTickets": [
+          "T-B-HB-0002",
+          "T-B-HB-0010",
+          "T-B-HB-0025"
+        ]
+      }
+    },
+    {
+      "code": "CANONICAL_LEGAL_MAKEUP_TICKET_PRESERVED",
+      "ok": true,
+      "detail": {
+        "voucherNo": "BV-0001",
+        "receiptNo": "HX-0001"
+      }
+    },
+    {
+      "code": "NO_PERSONAL_IDENTITY_RECORDS",
+      "ok": true,
+      "detail": {
+        "leakedKeys": [],
+        "scannedRecords": 66
+      }
+    }
+  ],
+  "totals": {
+    "tickets": 63,
+    "categories": {
+      "REGULAR": 51,
+      "COMPANION": 12
+    },
+    "qualifications": 1,
+    "vouchers": 1,
+    "redeemed": 1,
+    "seatAssignments": 1,
+    "latecomers": 2
+  }
+}

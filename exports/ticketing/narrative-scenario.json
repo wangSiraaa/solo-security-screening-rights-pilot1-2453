@@ -1,0 +1,240 @@
+{
+  "ok": true,
+  "answer": {
+    "question": "片厅停映后，观众能用原场号领到哪种无记名补看凭条？",
+    "answerCode": "BEARER_ALTERNATIVE_MAKEUP_VOUCHER",
+    "answerLabel": "无记名替代补看凭条",
+    "qualificationPrefix": "AQ",
+    "voucherPrefix": "BV",
+    "receiptPrefix": "HX",
+    "originalScreeningId": "SCR-B-HB",
+    "keyBy": "原场号 SCR-B-HB + 原票号 T-B-HB-#### 按号追查",
+    "summary": "观众凭原场号 SCR-B-HB 与原票号核验出“替代资格”AQ-* 后，可在联合补看处领取不记名、可实际核销的替代补看凭条 BV-*；凭条载明明确范围（补看场、普通/陪看类别、合同段、互换条款版本），到补看场签到时按真实空位核销为 HX-*，同时原票对应份额转为已替代/冻结，两条用票轨迹按号并账。"
+  },
+  "timeline": [
+    {
+      "stage": "CANONICAL_MAKEUP_PRESERVED",
+      "at": "2026-12-12T18:50:00+08:00",
+      "summary": "T-B-HB-0001 的无记名凭条已真实核销，原正片份额已转化",
+      "voucherNo": "BV-0001",
+      "receiptNo": "HX-0001",
+      "sessionId": "MK-IMM-1212",
+      "seatNo": "MK1-R01-S03"
+    },
+    {
+      "stage": "CATEGORY_REDEMPTION_CHAIN_VERIFIED",
+      "at": "2026-12-12T18:50:00+08:00",
+      "summary": "63 张=51 普通+12 陪看；3 张停映前已真实检票；变更链含 WO-HB-1212 暂停轮",
+      "categories": {
+        "REGULAR": 51,
+        "COMPANION": 12
+      },
+      "preHaltRedeemed": [
+        "T-B-HB-0002",
+        "T-B-HB-0010",
+        "T-B-HB-0025"
+      ],
+      "chainSteps": 6
+    },
+    {
+      "stage": "ORIGINAL_REDEEMED_EXCLUDED",
+      "at": "2026-12-12T18:50:00+08:00",
+      "summary": "T-B-HB-0002/0010/0025 已真实兑原服务，资格核验直接拒绝",
+      "code": "ORIGINAL_SERVICE_ALREADY_REDEEMED"
+    },
+    {
+      "stage": "EARLY_PARTIAL_FREEZE",
+      "at": "2026-12-12T18:50:00+08:00",
+      "summary": "T-B-HB-0004 早先承兑唯一陪看段，BV 签发即预留陪看厅真位并冻结该段",
+      "ticketNo": "T-B-HB-0004",
+      "voucherNo": "BV-0002",
+      "termsId": "IT-COMPANION-ONCE",
+      "frozenSegment": "COMPANION",
+      "remainingAfterReserve": 9
+    },
+    {
+      "stage": "COMPANION_SEGMENT_REDEEMED",
+      "at": "2026-12-13T14:52:00+08:00",
+      "summary": "陪看段在独立陪看场核销为 HX，原票该段转为 CONVERTED；重复核销被拒",
+      "voucherNo": "BV-0002",
+      "receiptNo": "HX-0002",
+      "seatNo": "CMP-R1-S02"
+    },
+    {
+      "stage": "ORIGINAL_RESUME_AND_SEGMENT_EFFECTS",
+      "at": "2026-12-13T10:00:00+08:00",
+      "summary": "原场恢复后 T-B-HB-0004 正片段兑原服务；陪看段保持已转化",
+      "changedFields": [
+        "status"
+      ],
+      "admitAt": "2026-12-13T18:40:00+08:00",
+      "screeningEffect": "REDEEMED_ORIGINAL",
+      "companionEffect": "CONVERTED_VIA_HX"
+    },
+    {
+      "stage": "CONSUMED_COMPANION_SEGMENT_NOT_REISSUED",
+      "at": "2026-12-13T10:00:00+08:00",
+      "summary": "T-B-HB-0004 已兑陪看段再次申领被 SEGMENT_ALREADY_CONVERTED 拒绝；正片段重复检票幂等"
+    },
+    {
+      "stage": "LATE_COMMIT_BEFORE_CHECKIN",
+      "at": "2026-12-13T18:58:00+08:00",
+      "summary": "T-B-HB-0006 直到 MK-REG-1213 签到前才确定：资格→凭条→核销一次完成",
+      "ticketNo": "T-B-HB-0006",
+      "voucherNo": "BV-0003",
+      "receiptNo": "HX-0003"
+    },
+    {
+      "stage": "NOTIFIED_FIRST_ALLOCATION",
+      "at": "2026-12-13T18:00:00+08:00",
+      "summary": "3 个余位按票号优先分给已通知未决者 T-0003/0005/0007；后到者仍等候",
+      "issued": [
+        {
+          "ticketNo": "T-B-HB-0003",
+          "voucherNo": "BV-0004",
+          "cohort": "NOTIFIED_PENDING"
+        },
+        {
+          "ticketNo": "T-B-HB-0005",
+          "voucherNo": "BV-0005",
+          "cohort": "NOTIFIED_PENDING"
+        },
+        {
+          "ticketNo": "T-B-HB-0007",
+          "voucherNo": "BV-0006",
+          "cohort": "NOTIFIED_PENDING"
+        }
+      ],
+      "lateWaiting": [
+        "LC-20261212-01",
+        "LC-20261212-02"
+      ]
+    },
+    {
+      "stage": "LATECOMER_FIFO_ALLOCATION",
+      "at": "2026-12-13T18:20:00+08:00",
+      "summary": "加出的 2 个真位按到场先后分给 LC-01(T-0017)、LC-02(T-0036)，首张已核销",
+      "allocated": [
+        {
+          "requestNo": "LC-20261212-01",
+          "voucherNo": "BV-0007",
+          "ticketNo": "T-B-HB-0017",
+          "segmentKind": "SCREENING"
+        },
+        {
+          "requestNo": "LC-20261212-02",
+          "voucherNo": "BV-0008",
+          "ticketNo": "T-B-HB-0036",
+          "segmentKind": "SCREENING"
+        }
+      ],
+      "firstRedemption": "HX-0004"
+    }
+  ],
+  "outcomes": {
+    "canonical": {
+      "ticketNo": "T-B-HB-0001",
+      "voucherNo": "BV-0001",
+      "receiptNo": "HX-0001"
+    },
+    "categorySales": {
+      "REGULAR": 51,
+      "COMPANION": 12,
+      "preHaltRedeemed": 3,
+      "ledgerMatchesSheet": true
+    },
+    "earlyPartialPath": {
+      "ticketNo": "T-B-HB-0004",
+      "voucherNo": "BV-0002",
+      "receiptNo": "HX-0002",
+      "companionSegment": "CONVERTED",
+      "screeningSegmentAfterResume": "REDEEMED_ORIGINAL",
+      "reClaimBlocked": "SEGMENT_ALREADY_CONVERTED"
+    },
+    "lateCheckinPath": {
+      "ticketNo": "T-B-HB-0006",
+      "voucherNo": "BV-0003",
+      "receiptNo": "HX-0003"
+    },
+    "allocation": {
+      "notified": [
+        "T-B-HB-0003",
+        "T-B-HB-0005",
+        "T-B-HB-0007"
+      ],
+      "latecomers": [
+        {
+          "requestNo": "LC-20261212-01",
+          "ticketNo": "T-B-HB-0017",
+          "voucherNo": "BV-0007"
+        },
+        {
+          "requestNo": "LC-20261212-02",
+          "ticketNo": "T-B-HB-0036",
+          "voucherNo": "BV-0008"
+        }
+      ],
+      "policy": "NOTIFIED_PENDING_BY_TICKET_NO_FIRST; LATE_ARRIVAL_BY_ARRIVAL_FIFO"
+    },
+    "reconcile": {
+      "ok": true,
+      "checks": [
+        {
+          "code": "LEDGER_COUNT_EQUALS_SHEET_SOLD",
+          "ok": true
+        },
+        {
+          "code": "CATEGORY_SUMS_TO_TOTAL",
+          "ok": true
+        },
+        {
+          "code": "TICKET_SHARE_CONSERVATION_AND_VOUCHER_LINKS",
+          "ok": true
+        },
+        {
+          "code": "SEAT_LEDGER_AND_REAL_OCCUPANCY",
+          "ok": true
+        },
+        {
+          "code": "COMPANION_SEGMENT_REDEEMED_AT_MOST_ONCE",
+          "ok": true
+        },
+        {
+          "code": "PRE_HALT_ORIGINAL_REDEMPTION_EXCLUDED_FROM_ALTERNATIVE",
+          "ok": true
+        },
+        {
+          "code": "CANONICAL_LEGAL_MAKEUP_TICKET_PRESERVED",
+          "ok": true
+        },
+        {
+          "code": "NO_PERSONAL_IDENTITY_RECORDS",
+          "ok": true
+        }
+      ],
+      "totals": {
+        "tickets": 63,
+        "categories": {
+          "REGULAR": 51,
+          "COMPANION": 12
+        },
+        "qualifications": 8,
+        "vouchers": 8,
+        "redeemed": 4,
+        "seatAssignments": 4,
+        "latecomers": 2
+      }
+    },
+    "dailyAfterResumeHeadline": "ORIGINAL_RESUME_RECALL",
+    "twoTreatments": {
+      "statusOnlyHeadline": "ORIGINAL_RESUME_RECALL",
+      "seatsOnlyImmediateCode": "IMMEDIATE_SESSION_FULL_LATE_WAITLIST",
+      "distinctionVerified": true
+    },
+    "allocationExplanation": {
+      "notified": "停映批次已通知的 63 张票持有人：可在签到截止前选择明确范围替代；早先承兑者份额已冻结/锁定；稀缺余位时已通知未决者按票号顺序优先分配。",
+      "latecomers": "未在通知批次内完成选择、现场后到者登记 LC-*：在已通知者分配后，按到场时间 FIFO 分配真实余位；无原票号的散客只进下一场/原场召回等候，不签发无依据凭条。",
+      "resumeAfterNewTickets": "原场恢复晚于新场出票时，已核销 BV/HX 继续有效且份额不回滚；未转化份额回恢复原场按号使用；已兑陪看段不重复发放。"
+    }
+  }
+}

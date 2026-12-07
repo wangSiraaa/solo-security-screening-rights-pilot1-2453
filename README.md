@@ -20,6 +20,11 @@ npm start
 
 ```bash
 npm test
+# 链条：原四岗自检 → 日常入口两种处理 → 票务自检 → baseline_checks/ticketing.mjs
+#       → cut/window 窗口回归（主工作区）→ Git 起点检出核验
+npm run daily            # 只演示“先仅改状态 / 再单改剩余位”两种日常处理
+npm run regress:window   # cut.mjs（复办原案）与 window.mjs（只取消一晚限制）区分
+npm run check:git-start  # 核验 .worktrees/start 起点检出
 ```
 
 自检会生成：
@@ -92,15 +97,48 @@ POST /api/archives/:side/import-catalog    # body 为目录数组或 { catalog: 
 
 细粒度会话接口也已保留：`/api/sessions/open`、`/api/sessions/:id/submit`、`/api/sessions/:id/confirm`、`/api/sessions/:id/acknowledge`、`/api/sessions/:id/close`。
 
+## 停映补看票务：无记名替代补看凭条（2455 扩展）
+
+在版权/排映链之上，本仓库新增了**本馆票务**子系统（详见 [`TICKETING.md`](./TICKETING.md)）。回答开场问题：
+
+> 片厅 `SCR-B-HB`（WO-HB-1212 暂停场，已售 63 张=51 普通票+12 陪看票）停映后，观众凭**原场号 `SCR-B-HB` + 原票号 `T-B-HB-####`** 核验出可核查的**替代资格 `AQ-*`**（本场已售类别、停映前真实兑票、WO 变更链三者齐备），在补看处领取**《无记名替代补看凭条》`BV-*`**；凭条无身份字段、可在补看场按真实空位**核销为 `HX-*`**，并把原票对应份额（可用/冻结/转化/已兑）与凭条核销按号双轨对账。
+
+要点：
+
+- 补看处同时有**独立陪看接待能力**（`MK-CMP-1213`）、**票类互换条款**（普通↔陪看、陪看段单次履行等 4 个版本条款）和**逐笔台账的真实空位**（签发预留、核销占用、作废释放，不超卖）。
+- 陪看合同只含一段陪看份额；`T-B-HB-0004` 早先承兑并核销该段后，原场恢复时再次申领被 `SEGMENT_ALREADY_CONVERTED` 拒绝；其正片段仍可在恢复原场按号兑票。另有 `T-B-HB-0006`“签到前才确定兑现”的晚决策路径，以及已通知者按票号优先、后到者按到场 FIFO 的分配。
+- 种子固定保留一张合法补看票 `T-B-HB-0001 → AQ-0001 → BV-0001 → HX-0001`（`MK-IMM-1212`）。
+- 日常入口 `scripts/daily-entry.mjs`（或 `GET /api/ticketing/daily`）只读取相互独立的 `status` 与 `remainingSeats`：**先仅改场次状态**得到 `ORIGINAL_RESUME_RECALL`（余位不变），**再单改剩余位**得到 `IMMEDIATE_SESSION_FULL_LATE_WAITLIST`（状态不变），两种处理由 `POST /api/ticketing/demo/two-treatments` 与 `exports/ticketing/daily-two-treatments.json` 固化。
+- 隐私边界：场次之外的 `GET /api/ticketing/desk` 只给计数/条款/无记名凭条，不含逐票个人记录；逐票核查仅在 `/api/ticketing/sessions/SCR-B-HB/ledger` 与 `/api/ticketing/trace/:number` 按号返回；全模块无姓名/电话/证件字段，`reconcile()` 八项不变量全过。
+
+### Git 起点检出与窗口回归区分两条路径
+
+已用 `git worktree add --detach /workspace/.worktrees/start fd072b4` 另挂一个固定在任务起点提交的检出（`npm run check:git-start` 核验并可自愈挂回，证据 `exports/git-start-checkout.json`）。两条基线的真实分工（以提交内容与直接执行为准）：
+
+- **`baseline_checks/cut.mjs` → 复办原案**：HB 版次剪辑版订正 `CR-2026-011`，在**原工单 `WO-HB-1212`** 上复办为 `LIFTED_DIFFERENT_CUT`，解除 `SCR-B-HB`。
+- **`baseline_checks/window.mjs` → 只取消一晚限制**：SP 仅把独占窗口缩到 12-19 18:00（`AMEND-LIC-A-SP-01`），原工单 `WO-SP-1219` 复办后下午场仍 `PAUSE`、晚场 `PLAYABLE`。
+
+`npm run regress:window`（`baseline_checks/run-window-regression.mjs`）会在主工作区与起点检出分别跑这两个脚本并结构化复算、断言两路径可区分，报告在 `exports/window-regression.json` 与 `exports/window-regression-start-checkout.json`。
+
+票务接口挂在同一服务的 `/api/ticketing/*` 下，控制台新增“补看票务/无记名凭条”标签页。完整说明、接口清单与核验产物见 [`TICKETING.md`](./TICKETING.md)。
+
 ## 文件结构
 
 ```text
-server.js                  零依赖 HTTP 服务/静态页面
+server.js                  零依赖 HTTP 服务/静态页面（含 /api/ticketing/* 票务路由）
 src/system.js              状态、比对、边界投影、工单复办和场景规则
-public/                    本地控制台页面
+src/ticketing.js           替代资格、无记名补看凭条、真实核销、座位台账、分配、日常入口、按号追查
+src/ticketing-scenario.js  补看叙事十阶段场景（路径 A 早先承兑 / 路径 B 签到前兑现 / 分配 / 恢复）
+public/                    本地控制台页面（含“补看票务/无记名凭条”标签页）
 imports/                   两馆分别导入的目录 JSON 样例
-scripts/selftest.js        断言 + 生成 exports/
-exports/                   最近一次自检生成的岗位导出和快照
+scripts/selftest.js        原四岗断言 + 生成 exports/
+scripts/daily-entry.mjs    日常入口：状态-only vs 余位-only 两种处理
+scripts/ticketing-selftest.js  票务断言 + 生成 exports/ticketing/
+scripts/git-start-check.mjs   核验/自愈 Git 起点 worktree 与起点内两条基线
+baseline_checks/           cut.mjs（复办原案）、window.mjs（只取消一晚限制）、ticketing.mjs、窗口回归 runner
+exports/                   最近一次自检生成的岗位导出、快照、票务报告与回归证据
+.worktrees/start/          另挂的 Git 起点检出（detached @ fd072b4，已 gitignore）
+TICKETING.md               补看票务完整设计、条款、分配政策与核验说明
 ```
 
 这是逻辑边界清晰的单机模拟：所有状态在同一个 Node 进程中，便于审计和测试。真实部署若要满足更强的岗位隔离，应把两馆原册、受托回执服务和排映台拆成独立进程/存储，并把这里的不透明封签替换成双方认可的密码学 PSI/签名见证或保管室方案。

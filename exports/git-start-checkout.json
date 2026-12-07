@@ -1,0 +1,35 @@
+{
+  "ok": true,
+  "generatedAt": "2026-12-07T06:35:00.532Z",
+  "mainRoot": "/workspace",
+  "initialCommit": "fd072b4dd6af9783978c58262c48ecc194b5d70d",
+  "startCheckout": {
+    "path": "/workspace/.worktrees/start",
+    "existsInWorktreeList": true,
+    "autoAttached": false,
+    "head": "fd072b4dd6af9783978c58262c48ecc194b5d70d",
+    "headPinnedToInitial": true,
+    "workingTreeDirty": false,
+    "statusShort": "",
+    "ticketingFeaturePresentInStart": false
+  },
+  "gitWorktreeList": "worktree /workspace\nHEAD fd072b4dd6af9783978c58262c48ecc194b5d70d\ndetached\n\nworktree /workspace/.worktrees/start\nHEAD fd072b4dd6af9783978c58262c48ecc194b5d70d\ndetached",
+  "baselineChecksInStart": [
+    {
+      "script": "baseline_checks/window.mjs",
+      "exitCode": 0,
+      "stdout": "The noon hold survives the shorter window and the evening screening becomes playable.",
+      "stderr": ""
+    },
+    {
+      "script": "baseline_checks/cut.mjs",
+      "exitCode": 0,
+      "stdout": "Edition correction releases the one blocked screening and preserves the earlier work order.",
+      "stderr": ""
+    }
+  ],
+  "distinction": {
+    "cut.mjs": "复办原案：CR-2026-011 剪辑版订正 + 原工单 WO-HB-1212 复办 → LIFTED_DIFFERENT_CUT",
+    "window.mjs": "只取消一晚限制：AMEND-LIC-A-SP-01 把 SP 独占窗口缩到 18:00 → PM 仍 PAUSE、EVE PLAYABLE"
+  }
+}

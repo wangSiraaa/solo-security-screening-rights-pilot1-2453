@@ -1,0 +1,1017 @@
+{
+  "scope": "SESSION_LEDGER",
+  "screeningId": "SCR-B-HB",
+  "privacyNote": "仅场次内按号核查；不含任何个人身份字段。",
+  "categorySales": {
+    "screeningId": "SCR-B-HB",
+    "originalStatus": "STOPPED",
+    "sheetSold": 63,
+    "ledgerTotal": 63,
+    "ledgerMatchesSheetSold": true,
+    "categories": {
+      "REGULAR": {
+        "category": "REGULAR",
+        "label": "普通场票",
+        "sold": 51,
+        "originalRedeemed": 3,
+        "eligibleTickets": 47,
+        "usableSegmentShares": 47
+      },
+      "COMPANION": {
+        "category": "COMPANION",
+        "label": "陪看场票",
+        "sold": 12,
+        "originalRedeemed": 0,
+        "eligibleTickets": 12,
+        "usableSegmentShares": 24
+      }
+    },
+    "totalOriginalRedeemed": 3,
+    "totalEligibleTickets": 59,
+    "note": "已售类别来自真实票台账（逐票号），不是场次 sold 计数的转述；真实兑票以原服务检票记录为准。"
+  },
+  "changeChain": [
+    {
+      "at": "2026-12-07T06:34:59.846Z",
+      "kind": "CORE_WO_ROUND_LIVE",
+      "ref": "WO-HB-1212#round-1",
+      "workOrderId": "WO-HB-1212",
+      "round": 1,
+      "status": "PAUSED",
+      "reasonCode": "SOLD_SHOW_IN_DOUBLE_EXCLUSIVE_OVERLAP_LATER_GRANT",
+      "trigger": "INITIAL_LOCAL_SCREENING_SHEETS"
+    },
+    {
+      "at": "2026-12-07T06:34:59.846Z",
+      "kind": "CORE_WORK_ORDER_ROUND",
+      "ref": "WO-HB-1212#round-1",
+      "workOrderId": "WO-HB-1212",
+      "round": 1,
+      "status": "PAUSED",
+      "reasonCode": "SOLD_SHOW_IN_DOUBLE_EXCLUSIVE_OVERLAP_LATER_GRANT",
+      "detail": "原场 SCR-B-HB（西潮二厅）已售 63 张，落入双重独占交集且为后授予方，排映台判定 PAUSE。"
+    },
+    {
+      "at": "2026-12-12T18:30:00+08:00",
+      "kind": "SCREENING_HALT",
+      "ref": "HALT-SCR-B-HB-20261212",
+      "screeningId": "SCR-B-HB",
+      "from": "PAUSED_FOR_RIGHTS_COLLISION",
+      "to": "STOPPED_FOR_RIGHTS_COLLISION",
+      "detail": "片厅停映：原场号冻结为停映状态，票务启动替代资格核验。"
+    },
+    {
+      "at": "2026-12-12T18:35:00+08:00",
+      "kind": "NOTICE_BATCH",
+      "ref": "NTF-HB-20261212-1835",
+      "screeningId": "SCR-B-HB",
+      "channel": "原购票渠道 + 馆方公告",
+      "ticketCount": 63,
+      "detail": "按原场号批次通知全部 63 张已售票；通知台账只含票号/座位/类别，不含个人身份信息。"
+    },
+    {
+      "at": "2026-12-12T18:42:00+08:00",
+      "kind": "TICKET_VOUCHER_ISSUED",
+      "ref": "BV-0001",
+      "detail": {
+        "voucherNo": "BV-0001",
+        "qualificationId": "AQ-0001",
+        "ticketNo": "T-B-HB-0001",
+        "sessionId": "MK-IMM-1212",
+        "segmentKind": "SCREENING"
+      }
+    },
+    {
+      "at": "2026-12-12T21:28:00+08:00",
+      "kind": "TICKET_VOUCHER_REDEEMED",
+      "ref": "BV-0001",
+      "detail": {
+        "voucherNo": "BV-0001",
+        "receiptNo": "HX-0001",
+        "sessionId": "MK-IMM-1212",
+        "ticketNo": "T-B-HB-0001",
+        "seatNo": "MK1-R01-S03"
+      }
+    }
+  ],
+  "tickets": [
+    {
+      "ticketNo": "T-B-HB-0001",
+      "seatNo": "B2-R01-S01",
+      "category": "REGULAR",
+      "saleStatus": "SOLD",
+      "originalRedeemed": null,
+      "notifiedAt": "2026-12-12T18:35:00+08:00",
+      "qualificationId": "AQ-0001",
+      "segmentStates": {
+        "SCREENING": "CONVERTED"
+      },
+      "linkedVouchers": [
+        {
+          "voucherNo": "BV-0001",
+          "status": "REDEEMED",
+          "sessionId": "MK-IMM-1212"
+        }
+      ]
+    },
+    {
+      "ticketNo": "T-B-HB-0002",
+      "seatNo": "B2-R01-S02",
+      "category": "REGULAR",
+      "saleStatus": "SOLD",
+      "originalRedeemed": {
+        "at": "2026-12-12T18:02:00+08:00",
+        "gate": "西潮二厅·1 号检票口"
+      },
+      "notifiedAt": "2026-12-12T18:35:00+08:00",
+      "qualificationId": null,
+      "segmentStates": {
+        "SCREENING": "REDEEMED_ORIGINAL"
+      },
+      "linkedVouchers": []
+    },
+    {
+      "ticketNo": "T-B-HB-0003",
+      "seatNo": "B2-R01-S03",
+      "category": "REGULAR",
+      "saleStatus": "SOLD",
+      "originalRedeemed": null,
+      "notifiedAt": "2026-12-12T18:35:00+08:00",
+      "qualificationId": null,
+      "segmentStates": {
+        "SCREENING": "AVAILABLE"
+      },
+      "linkedVouchers": []
+    },
+    {
+      "ticketNo": "T-B-HB-0004",
+      "seatNo": "B2C-R01-S04",
+      "category": "COMPANION",
+      "saleStatus": "SOLD",
+      "originalRedeemed": null,
+      "notifiedAt": "2026-12-12T18:35:00+08:00",
+      "qualificationId": null,
+      "segmentStates": {
+        "SCREENING": "AVAILABLE",
+        "COMPANION": "AVAILABLE"
+      },
+      "linkedVouchers": []
+    },
+    {
+      "ticketNo": "T-B-HB-0005",
+      "seatNo": "B2-R01-S05",
+      "category": "REGULAR",
+      "saleStatus": "SOLD",
+      "originalRedeemed": null,
+      "notifiedAt": "2026-12-12T18:35:00+08:00",
+      "qualificationId": null,
+      "segmentStates": {
+        "SCREENING": "AVAILABLE"
+      },
+      "linkedVouchers": []
+    },
+    {
+      "ticketNo": "T-B-HB-0006",
+      "seatNo": "B2-R01-S06",
+      "category": "REGULAR",
+      "saleStatus": "SOLD",
+      "originalRedeemed": null,
+      "notifiedAt": "2026-12-12T18:35:00+08:00",
+      "qualificationId": null,
+      "segmentStates": {
+        "SCREENING": "AVAILABLE"
+      },
+      "linkedVouchers": []
+    },
+    {
+      "ticketNo": "T-B-HB-0007",
+      "seatNo": "B2-R01-S07",
+      "category": "REGULAR",
+      "saleStatus": "SOLD",
+      "originalRedeemed": null,
+      "notifiedAt": "2026-12-12T18:35:00+08:00",
+      "qualificationId": null,
+      "segmentStates": {
+        "SCREENING": "AVAILABLE"
+      },
+      "linkedVouchers": []
+    },
+    {
+      "ticketNo": "T-B-HB-0008",
+      "seatNo": "B2C-R01-S08",
+      "category": "COMPANION",
+      "saleStatus": "SOLD",
+      "originalRedeemed": null,
+      "notifiedAt": "2026-12-12T18:35:00+08:00",
+      "qualificationId": null,
+      "segmentStates": {
+        "SCREENING": "AVAILABLE",
+        "COMPANION": "AVAILABLE"
+      },
+      "linkedVouchers": []
+    },
+    {
+      "ticketNo": "T-B-HB-0009",
+      "seatNo": "B2-R01-S09",
+      "category": "REGULAR",
+      "saleStatus": "SOLD",
+      "originalRedeemed": null,
+      "notifiedAt": "2026-12-12T18:35:00+08:00",
+      "qualificationId": null,
+      "segmentStates": {
+        "SCREENING": "AVAILABLE"
+      },
+      "linkedVouchers": []
+    },
+    {
+      "ticketNo": "T-B-HB-0010",
+      "seatNo": "B2-R02-S01",
+      "category": "REGULAR",
+      "saleStatus": "SOLD",
+      "originalRedeemed": {
+        "at": "2026-12-12T18:07:00+08:00",
+        "gate": "西潮二厅·1 号检票口"
+      },
+      "notifiedAt": "2026-12-12T18:35:00+08:00",
+      "qualificationId": null,
+      "segmentStates": {
+        "SCREENING": "REDEEMED_ORIGINAL"
+      },
+      "linkedVouchers": []
+    },
+    {
+      "ticketNo": "T-B-HB-0011",
+      "seatNo": "B2-R02-S02",
+      "category": "REGULAR",
+      "saleStatus": "SOLD",
+      "originalRedeemed": null,
+      "notifiedAt": "2026-12-12T18:35:00+08:00",
+      "qualificationId": null,
+      "segmentStates": {
+        "SCREENING": "AVAILABLE"
+      },
+      "linkedVouchers": []
+    },
+    {
+      "ticketNo": "T-B-HB-0012",
+      "seatNo": "B2C-R02-S03",
+      "category": "COMPANION",
+      "saleStatus": "SOLD",
+      "originalRedeemed": null,
+      "notifiedAt": "2026-12-12T18:35:00+08:00",
+      "qualificationId": null,
+      "segmentStates": {
+        "SCREENING": "AVAILABLE",
+        "COMPANION": "AVAILABLE"
+      },
+      "linkedVouchers": []
+    },
+    {
+      "ticketNo": "T-B-HB-0013",
+      "seatNo": "B2-R02-S04",
+      "category": "REGULAR",
+      "saleStatus": "SOLD",
+      "originalRedeemed": null,
+      "notifiedAt": "2026-12-12T18:35:00+08:00",
+      "qualificationId": null,
+      "segmentStates": {
+        "SCREENING": "AVAILABLE"
+      },
+      "linkedVouchers": []
+    },
+    {
+      "ticketNo": "T-B-HB-0014",
+      "seatNo": "B2-R02-S05",
+      "category": "REGULAR",
+      "saleStatus": "SOLD",
+      "originalRedeemed": null,
+      "notifiedAt": "2026-12-12T18:35:00+08:00",
+      "qualificationId": null,
+      "segmentStates": {
+        "SCREENING": "AVAILABLE"
+      },
+      "linkedVouchers": []
+    },
+    {
+      "ticketNo": "T-B-HB-0015",
+      "seatNo": "B2-R02-S06",
+      "category": "REGULAR",
+      "saleStatus": "SOLD",
+      "originalRedeemed": null,
+      "notifiedAt": "2026-12-12T18:35:00+08:00",
+      "qualificationId": null,
+      "segmentStates": {
+        "SCREENING": "AVAILABLE"
+      },
+      "linkedVouchers": []
+    },
+    {
+      "ticketNo": "T-B-HB-0016",
+      "seatNo": "B2C-R02-S07",
+      "category": "COMPANION",
+      "saleStatus": "SOLD",
+      "originalRedeemed": null,
+      "notifiedAt": "2026-12-12T18:35:00+08:00",
+      "qualificationId": null,
+      "segmentStates": {
+        "SCREENING": "AVAILABLE",
+        "COMPANION": "AVAILABLE"
+      },
+      "linkedVouchers": []
+    },
+    {
+      "ticketNo": "T-B-HB-0017",
+      "seatNo": "B2-R02-S08",
+      "category": "REGULAR",
+      "saleStatus": "SOLD",
+      "originalRedeemed": null,
+      "notifiedAt": "2026-12-12T18:35:00+08:00",
+      "qualificationId": null,
+      "segmentStates": {
+        "SCREENING": "AVAILABLE"
+      },
+      "linkedVouchers": []
+    },
+    {
+      "ticketNo": "T-B-HB-0018",
+      "seatNo": "B2-R02-S09",
+      "category": "REGULAR",
+      "saleStatus": "SOLD",
+      "originalRedeemed": null,
+      "notifiedAt": "2026-12-12T18:35:00+08:00",
+      "qualificationId": null,
+      "segmentStates": {
+        "SCREENING": "AVAILABLE"
+      },
+      "linkedVouchers": []
+    },
+    {
+      "ticketNo": "T-B-HB-0019",
+      "seatNo": "B2-R03-S01",
+      "category": "REGULAR",
+      "saleStatus": "SOLD",
+      "originalRedeemed": null,
+      "notifiedAt": "2026-12-12T18:35:00+08:00",
+      "qualificationId": null,
+      "segmentStates": {
+        "SCREENING": "AVAILABLE"
+      },
+      "linkedVouchers": []
+    },
+    {
+      "ticketNo": "T-B-HB-0020",
+      "seatNo": "B2C-R03-S02",
+      "category": "COMPANION",
+      "saleStatus": "SOLD",
+      "originalRedeemed": null,
+      "notifiedAt": "2026-12-12T18:35:00+08:00",
+      "qualificationId": null,
+      "segmentStates": {
+        "SCREENING": "AVAILABLE",
+        "COMPANION": "AVAILABLE"
+      },
+      "linkedVouchers": []
+    },
+    {
+      "ticketNo": "T-B-HB-0021",
+      "seatNo": "B2-R03-S03",
+      "category": "REGULAR",
+      "saleStatus": "SOLD",
+      "originalRedeemed": null,
+      "notifiedAt": "2026-12-12T18:35:00+08:00",
+      "qualificationId": null,
+      "segmentStates": {
+        "SCREENING": "AVAILABLE"
+      },
+      "linkedVouchers": []
+    },
+    {
+      "ticketNo": "T-B-HB-0022",
+      "seatNo": "B2-R03-S04",
+      "category": "REGULAR",
+      "saleStatus": "SOLD",
+      "originalRedeemed": null,
+      "notifiedAt": "2026-12-12T18:35:00+08:00",
+      "qualificationId": null,
+      "segmentStates": {
+        "SCREENING": "AVAILABLE"
+      },
+      "linkedVouchers": []
+    },
+    {
+      "ticketNo": "T-B-HB-0023",
+      "seatNo": "B2-R03-S05",
+      "category": "REGULAR",
+      "saleStatus": "SOLD",
+      "originalRedeemed": null,
+      "notifiedAt": "2026-12-12T18:35:00+08:00",
+      "qualificationId": null,
+      "segmentStates": {
+        "SCREENING": "AVAILABLE"
+      },
+      "linkedVouchers": []
+    },
+    {
+      "ticketNo": "T-B-HB-0024",
+      "seatNo": "B2C-R03-S06",
+      "category": "COMPANION",
+      "saleStatus": "SOLD",
+      "originalRedeemed": null,
+      "notifiedAt": "2026-12-12T18:35:00+08:00",
+      "qualificationId": null,
+      "segmentStates": {
+        "SCREENING": "AVAILABLE",
+        "COMPANION": "AVAILABLE"
+      },
+      "linkedVouchers": []
+    },
+    {
+      "ticketNo": "T-B-HB-0025",
+      "seatNo": "B2-R03-S07",
+      "category": "REGULAR",
+      "saleStatus": "SOLD",
+      "originalRedeemed": {
+        "at": "2026-12-12T18:11:00+08:00",
+        "gate": "西潮二厅·2 号检票口"
+      },
+      "notifiedAt": "2026-12-12T18:35:00+08:00",
+      "qualificationId": null,
+      "segmentStates": {
+        "SCREENING": "REDEEMED_ORIGINAL"
+      },
+      "linkedVouchers": []
+    },
+    {
+      "ticketNo": "T-B-HB-0026",
+      "seatNo": "B2-R03-S08",
+      "category": "REGULAR",
+      "saleStatus": "SOLD",
+      "originalRedeemed": null,
+      "notifiedAt": "2026-12-12T18:35:00+08:00",
+      "qualificationId": null,
+      "segmentStates": {
+        "SCREENING": "AVAILABLE"
+      },
+      "linkedVouchers": []
+    },
+    {
+      "ticketNo": "T-B-HB-0027",
+      "seatNo": "B2-R03-S09",
+      "category": "REGULAR",
+      "saleStatus": "SOLD",
+      "originalRedeemed": null,
+      "notifiedAt": "2026-12-12T18:35:00+08:00",
+      "qualificationId": null,
+      "segmentStates": {
+        "SCREENING": "AVAILABLE"
+      },
+      "linkedVouchers": []
+    },
+    {
+      "ticketNo": "T-B-HB-0028",
+      "seatNo": "B2C-R04-S01",
+      "category": "COMPANION",
+      "saleStatus": "SOLD",
+      "originalRedeemed": null,
+      "notifiedAt": "2026-12-12T18:35:00+08:00",
+      "qualificationId": null,
+      "segmentStates": {
+        "SCREENING": "AVAILABLE",
+        "COMPANION": "AVAILABLE"
+      },
+      "linkedVouchers": []
+    },
+    {
+      "ticketNo": "T-B-HB-0029",
+      "seatNo": "B2-R04-S02",
+      "category": "REGULAR",
+      "saleStatus": "SOLD",
+      "originalRedeemed": null,
+      "notifiedAt": "2026-12-12T18:35:00+08:00",
+      "qualificationId": null,
+      "segmentStates": {
+        "SCREENING": "AVAILABLE"
+      },
+      "linkedVouchers": []
+    },
+    {
+      "ticketNo": "T-B-HB-0030",
+      "seatNo": "B2-R04-S03",
+      "category": "REGULAR",
+      "saleStatus": "SOLD",
+      "originalRedeemed": null,
+      "notifiedAt": "2026-12-12T18:35:00+08:00",
+      "qualificationId": null,
+      "segmentStates": {
+        "SCREENING": "AVAILABLE"
+      },
+      "linkedVouchers": []
+    },
+    {
+      "ticketNo": "T-B-HB-0031",
+      "seatNo": "B2-R04-S04",
+      "category": "REGULAR",
+      "saleStatus": "SOLD",
+      "originalRedeemed": null,
+      "notifiedAt": "2026-12-12T18:35:00+08:00",
+      "qualificationId": null,
+      "segmentStates": {
+        "SCREENING": "AVAILABLE"
+      },
+      "linkedVouchers": []
+    },
+    {
+      "ticketNo": "T-B-HB-0032",
+      "seatNo": "B2C-R04-S05",
+      "category": "COMPANION",
+      "saleStatus": "SOLD",
+      "originalRedeemed": null,
+      "notifiedAt": "2026-12-12T18:35:00+08:00",
+      "qualificationId": null,
+      "segmentStates": {
+        "SCREENING": "AVAILABLE",
+        "COMPANION": "AVAILABLE"
+      },
+      "linkedVouchers": []
+    },
+    {
+      "ticketNo": "T-B-HB-0033",
+      "seatNo": "B2-R04-S06",
+      "category": "REGULAR",
+      "saleStatus": "SOLD",
+      "originalRedeemed": null,
+      "notifiedAt": "2026-12-12T18:35:00+08:00",
+      "qualificationId": null,
+      "segmentStates": {
+        "SCREENING": "AVAILABLE"
+      },
+      "linkedVouchers": []
+    },
+    {
+      "ticketNo": "T-B-HB-0034",
+      "seatNo": "B2-R04-S07",
+      "category": "REGULAR",
+      "saleStatus": "SOLD",
+      "originalRedeemed": null,
+      "notifiedAt": "2026-12-12T18:35:00+08:00",
+      "qualificationId": null,
+      "segmentStates": {
+        "SCREENING": "AVAILABLE"
+      },
+      "linkedVouchers": []
+    },
+    {
+      "ticketNo": "T-B-HB-0035",
+      "seatNo": "B2-R04-S08",
+      "category": "REGULAR",
+      "saleStatus": "SOLD",
+      "originalRedeemed": null,
+      "notifiedAt": "2026-12-12T18:35:00+08:00",
+      "qualificationId": null,
+      "segmentStates": {
+        "SCREENING": "AVAILABLE"
+      },
+      "linkedVouchers": []
+    },
+    {
+      "ticketNo": "T-B-HB-0036",
+      "seatNo": "B2C-R04-S09",
+      "category": "COMPANION",
+      "saleStatus": "SOLD",
+      "originalRedeemed": null,
+      "notifiedAt": "2026-12-12T18:35:00+08:00",
+      "qualificationId": null,
+      "segmentStates": {
+        "SCREENING": "AVAILABLE",
+        "COMPANION": "AVAILABLE"
+      },
+      "linkedVouchers": []
+    },
+    {
+      "ticketNo": "T-B-HB-0037",
+      "seatNo": "B2-R05-S01",
+      "category": "REGULAR",
+      "saleStatus": "SOLD",
+      "originalRedeemed": null,
+      "notifiedAt": "2026-12-12T18:35:00+08:00",
+      "qualificationId": null,
+      "segmentStates": {
+        "SCREENING": "AVAILABLE"
+      },
+      "linkedVouchers": []
+    },
+    {
+      "ticketNo": "T-B-HB-0038",
+      "seatNo": "B2-R05-S02",
+      "category": "REGULAR",
+      "saleStatus": "SOLD",
+      "originalRedeemed": null,
+      "notifiedAt": "2026-12-12T18:35:00+08:00",
+      "qualificationId": null,
+      "segmentStates": {
+        "SCREENING": "AVAILABLE"
+      },
+      "linkedVouchers": []
+    },
+    {
+      "ticketNo": "T-B-HB-0039",
+      "seatNo": "B2-R05-S03",
+      "category": "REGULAR",
+      "saleStatus": "SOLD",
+      "originalRedeemed": null,
+      "notifiedAt": "2026-12-12T18:35:00+08:00",
+      "qualificationId": null,
+      "segmentStates": {
+        "SCREENING": "AVAILABLE"
+      },
+      "linkedVouchers": []
+    },
+    {
+      "ticketNo": "T-B-HB-0040",
+      "seatNo": "B2C-R05-S04",
+      "category": "COMPANION",
+      "saleStatus": "SOLD",
+      "originalRedeemed": null,
+      "notifiedAt": "2026-12-12T18:35:00+08:00",
+      "qualificationId": null,
+      "segmentStates": {
+        "SCREENING": "AVAILABLE",
+        "COMPANION": "AVAILABLE"
+      },
+      "linkedVouchers": []
+    },
+    {
+      "ticketNo": "T-B-HB-0041",
+      "seatNo": "B2-R05-S05",
+      "category": "REGULAR",
+      "saleStatus": "SOLD",
+      "originalRedeemed": null,
+      "notifiedAt": "2026-12-12T18:35:00+08:00",
+      "qualificationId": null,
+      "segmentStates": {
+        "SCREENING": "AVAILABLE"
+      },
+      "linkedVouchers": []
+    },
+    {
+      "ticketNo": "T-B-HB-0042",
+      "seatNo": "B2-R05-S06",
+      "category": "REGULAR",
+      "saleStatus": "SOLD",
+      "originalRedeemed": null,
+      "notifiedAt": "2026-12-12T18:35:00+08:00",
+      "qualificationId": null,
+      "segmentStates": {
+        "SCREENING": "AVAILABLE"
+      },
+      "linkedVouchers": []
+    },
+    {
+      "ticketNo": "T-B-HB-0043",
+      "seatNo": "B2-R05-S07",
+      "category": "REGULAR",
+      "saleStatus": "SOLD",
+      "originalRedeemed": null,
+      "notifiedAt": "2026-12-12T18:35:00+08:00",
+      "qualificationId": null,
+      "segmentStates": {
+        "SCREENING": "AVAILABLE"
+      },
+      "linkedVouchers": []
+    },
+    {
+      "ticketNo": "T-B-HB-0044",
+      "seatNo": "B2C-R05-S08",
+      "category": "COMPANION",
+      "saleStatus": "SOLD",
+      "originalRedeemed": null,
+      "notifiedAt": "2026-12-12T18:35:00+08:00",
+      "qualificationId": null,
+      "segmentStates": {
+        "SCREENING": "AVAILABLE",
+        "COMPANION": "AVAILABLE"
+      },
+      "linkedVouchers": []
+    },
+    {
+      "ticketNo": "T-B-HB-0045",
+      "seatNo": "B2-R05-S09",
+      "category": "REGULAR",
+      "saleStatus": "SOLD",
+      "originalRedeemed": null,
+      "notifiedAt": "2026-12-12T18:35:00+08:00",
+      "qualificationId": null,
+      "segmentStates": {
+        "SCREENING": "AVAILABLE"
+      },
+      "linkedVouchers": []
+    },
+    {
+      "ticketNo": "T-B-HB-0046",
+      "seatNo": "B2-R06-S01",
+      "category": "REGULAR",
+      "saleStatus": "SOLD",
+      "originalRedeemed": null,
+      "notifiedAt": "2026-12-12T18:35:00+08:00",
+      "qualificationId": null,
+      "segmentStates": {
+        "SCREENING": "AVAILABLE"
+      },
+      "linkedVouchers": []
+    },
+    {
+      "ticketNo": "T-B-HB-0047",
+      "seatNo": "B2-R06-S02",
+      "category": "REGULAR",
+      "saleStatus": "SOLD",
+      "originalRedeemed": null,
+      "notifiedAt": "2026-12-12T18:35:00+08:00",
+      "qualificationId": null,
+      "segmentStates": {
+        "SCREENING": "AVAILABLE"
+      },
+      "linkedVouchers": []
+    },
+    {
+      "ticketNo": "T-B-HB-0048",
+      "seatNo": "B2C-R06-S03",
+      "category": "COMPANION",
+      "saleStatus": "SOLD",
+      "originalRedeemed": null,
+      "notifiedAt": "2026-12-12T18:35:00+08:00",
+      "qualificationId": null,
+      "segmentStates": {
+        "SCREENING": "AVAILABLE",
+        "COMPANION": "AVAILABLE"
+      },
+      "linkedVouchers": []
+    },
+    {
+      "ticketNo": "T-B-HB-0049",
+      "seatNo": "B2-R06-S04",
+      "category": "REGULAR",
+      "saleStatus": "SOLD",
+      "originalRedeemed": null,
+      "notifiedAt": "2026-12-12T18:35:00+08:00",
+      "qualificationId": null,
+      "segmentStates": {
+        "SCREENING": "AVAILABLE"
+      },
+      "linkedVouchers": []
+    },
+    {
+      "ticketNo": "T-B-HB-0050",
+      "seatNo": "B2-R06-S05",
+      "category": "REGULAR",
+      "saleStatus": "SOLD",
+      "originalRedeemed": null,
+      "notifiedAt": "2026-12-12T18:35:00+08:00",
+      "qualificationId": null,
+      "segmentStates": {
+        "SCREENING": "AVAILABLE"
+      },
+      "linkedVouchers": []
+    },
+    {
+      "ticketNo": "T-B-HB-0051",
+      "seatNo": "B2-R06-S06",
+      "category": "REGULAR",
+      "saleStatus": "SOLD",
+      "originalRedeemed": null,
+      "notifiedAt": "2026-12-12T18:35:00+08:00",
+      "qualificationId": null,
+      "segmentStates": {
+        "SCREENING": "AVAILABLE"
+      },
+      "linkedVouchers": []
+    },
+    {
+      "ticketNo": "T-B-HB-0052",
+      "seatNo": "B2-R06-S07",
+      "category": "REGULAR",
+      "saleStatus": "SOLD",
+      "originalRedeemed": null,
+      "notifiedAt": "2026-12-12T18:35:00+08:00",
+      "qualificationId": null,
+      "segmentStates": {
+        "SCREENING": "AVAILABLE"
+      },
+      "linkedVouchers": []
+    },
+    {
+      "ticketNo": "T-B-HB-0053",
+      "seatNo": "B2-R06-S08",
+      "category": "REGULAR",
+      "saleStatus": "SOLD",
+      "originalRedeemed": null,
+      "notifiedAt": "2026-12-12T18:35:00+08:00",
+      "qualificationId": null,
+      "segmentStates": {
+        "SCREENING": "AVAILABLE"
+      },
+      "linkedVouchers": []
+    },
+    {
+      "ticketNo": "T-B-HB-0054",
+      "seatNo": "B2-R06-S09",
+      "category": "REGULAR",
+      "saleStatus": "SOLD",
+      "originalRedeemed": null,
+      "notifiedAt": "2026-12-12T18:35:00+08:00",
+      "qualificationId": null,
+      "segmentStates": {
+        "SCREENING": "AVAILABLE"
+      },
+      "linkedVouchers": []
+    },
+    {
+      "ticketNo": "T-B-HB-0055",
+      "seatNo": "B2-R07-S01",
+      "category": "REGULAR",
+      "saleStatus": "SOLD",
+      "originalRedeemed": null,
+      "notifiedAt": "2026-12-12T18:35:00+08:00",
+      "qualificationId": null,
+      "segmentStates": {
+        "SCREENING": "AVAILABLE"
+      },
+      "linkedVouchers": []
+    },
+    {
+      "ticketNo": "T-B-HB-0056",
+      "seatNo": "B2-R07-S02",
+      "category": "REGULAR",
+      "saleStatus": "SOLD",
+      "originalRedeemed": null,
+      "notifiedAt": "2026-12-12T18:35:00+08:00",
+      "qualificationId": null,
+      "segmentStates": {
+        "SCREENING": "AVAILABLE"
+      },
+      "linkedVouchers": []
+    },
+    {
+      "ticketNo": "T-B-HB-0057",
+      "seatNo": "B2-R07-S03",
+      "category": "REGULAR",
+      "saleStatus": "SOLD",
+      "originalRedeemed": null,
+      "notifiedAt": "2026-12-12T18:35:00+08:00",
+      "qualificationId": null,
+      "segmentStates": {
+        "SCREENING": "AVAILABLE"
+      },
+      "linkedVouchers": []
+    },
+    {
+      "ticketNo": "T-B-HB-0058",
+      "seatNo": "B2-R07-S04",
+      "category": "REGULAR",
+      "saleStatus": "SOLD",
+      "originalRedeemed": null,
+      "notifiedAt": "2026-12-12T18:35:00+08:00",
+      "qualificationId": null,
+      "segmentStates": {
+        "SCREENING": "AVAILABLE"
+      },
+      "linkedVouchers": []
+    },
+    {
+      "ticketNo": "T-B-HB-0059",
+      "seatNo": "B2-R07-S05",
+      "category": "REGULAR",
+      "saleStatus": "SOLD",
+      "originalRedeemed": null,
+      "notifiedAt": "2026-12-12T18:35:00+08:00",
+      "qualificationId": null,
+      "segmentStates": {
+        "SCREENING": "AVAILABLE"
+      },
+      "linkedVouchers": []
+    },
+    {
+      "ticketNo": "T-B-HB-0060",
+      "seatNo": "B2-R07-S06",
+      "category": "REGULAR",
+      "saleStatus": "SOLD",
+      "originalRedeemed": null,
+      "notifiedAt": "2026-12-12T18:35:00+08:00",
+      "qualificationId": null,
+      "segmentStates": {
+        "SCREENING": "AVAILABLE"
+      },
+      "linkedVouchers": []
+    },
+    {
+      "ticketNo": "T-B-HB-0061",
+      "seatNo": "B2-R07-S07",
+      "category": "REGULAR",
+      "saleStatus": "SOLD",
+      "originalRedeemed": null,
+      "notifiedAt": "2026-12-12T18:35:00+08:00",
+      "qualificationId": null,
+      "segmentStates": {
+        "SCREENING": "AVAILABLE"
+      },
+      "linkedVouchers": []
+    },
+    {
+      "ticketNo": "T-B-HB-0062",
+      "seatNo": "B2-R07-S08",
+      "category": "REGULAR",
+      "saleStatus": "SOLD",
+      "originalRedeemed": null,
+      "notifiedAt": "2026-12-12T18:35:00+08:00",
+      "qualificationId": null,
+      "segmentStates": {
+        "SCREENING": "AVAILABLE"
+      },
+      "linkedVouchers": []
+    },
+    {
+      "ticketNo": "T-B-HB-0063",
+      "seatNo": "B2-R07-S09",
+      "category": "REGULAR",
+      "saleStatus": "SOLD",
+      "originalRedeemed": null,
+      "notifiedAt": "2026-12-12T18:35:00+08:00",
+      "qualificationId": null,
+      "segmentStates": {
+        "SCREENING": "AVAILABLE"
+      },
+      "linkedVouchers": []
+    }
+  ],
+  "notificationBatch": {
+    "id": "NTF-HB-20261212-1835",
+    "at": "2026-12-12T18:35:00+08:00",
+    "screeningId": "SCR-B-HB",
+    "channel": "原购票渠道 + 馆方公告",
+    "ticketCount": 63,
+    "ticketNos": [
+      "T-B-HB-0001",
+      "T-B-HB-0002",
+      "T-B-HB-0003",
+      "T-B-HB-0004",
+      "T-B-HB-0005",
+      "T-B-HB-0006",
+      "T-B-HB-0007",
+      "T-B-HB-0008",
+      "T-B-HB-0009",
+      "T-B-HB-0010",
+      "T-B-HB-0011",
+      "T-B-HB-0012",
+      "T-B-HB-0013",
+      "T-B-HB-0014",
+      "T-B-HB-0015",
+      "T-B-HB-0016",
+      "T-B-HB-0017",
+      "T-B-HB-0018",
+      "T-B-HB-0019",
+      "T-B-HB-0020",
+      "T-B-HB-0021",
+      "T-B-HB-0022",
+      "T-B-HB-0023",
+      "T-B-HB-0024",
+      "T-B-HB-0025",
+      "T-B-HB-0026",
+      "T-B-HB-0027",
+      "T-B-HB-0028",
+      "T-B-HB-0029",
+      "T-B-HB-0030",
+      "T-B-HB-0031",
+      "T-B-HB-0032",
+      "T-B-HB-0033",
+      "T-B-HB-0034",
+      "T-B-HB-0035",
+      "T-B-HB-0036",
+      "T-B-HB-0037",
+      "T-B-HB-0038",
+      "T-B-HB-0039",
+      "T-B-HB-0040",
+      "T-B-HB-0041",
+      "T-B-HB-0042",
+      "T-B-HB-0043",
+      "T-B-HB-0044",
+      "T-B-HB-0045",
+      "T-B-HB-0046",
+      "T-B-HB-0047",
+      "T-B-HB-0048",
+      "T-B-HB-0049",
+      "T-B-HB-0050",
+      "T-B-HB-0051",
+      "T-B-HB-0052",
+      "T-B-HB-0053",
+      "T-B-HB-0054",
+      "T-B-HB-0055",
+      "T-B-HB-0056",
+      "T-B-HB-0057",
+      "T-B-HB-0058",
+      "T-B-HB-0059",
+      "T-B-HB-0060",
+      "T-B-HB-0061",
+      "T-B-HB-0062",
+      "T-B-HB-0063"
+    ]
+  }
+}

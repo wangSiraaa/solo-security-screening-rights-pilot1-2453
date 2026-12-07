@@ -1,0 +1,35 @@
+{
+  "ok": true,
+  "answer": {
+    "question": "片厅停映后，观众能用原场号领到哪种无记名补看凭条？",
+    "answerCode": "BEARER_ALTERNATIVE_MAKEUP_VOUCHER",
+    "answerLabel": "无记名替代补看凭条",
+    "qualificationPrefix": "AQ",
+    "voucherPrefix": "BV",
+    "receiptPrefix": "HX",
+    "originalScreeningId": "SCR-B-HB",
+    "keyBy": "原场号 SCR-B-HB + 原票号 T-B-HB-#### 按号追查",
+    "summary": "观众凭原场号 SCR-B-HB 与原票号核验出“替代资格”AQ-* 后，可在联合补看处领取不记名、可实际核销的替代补看凭条 BV-*；凭条载明明确范围（补看场、普通/陪看类别、合同段、互换条款版本），到补看场签到时按真实空位核销为 HX-*，同时原票对应份额转为已替代/冻结，两条用票轨迹按号并账。"
+  },
+  "exports": [
+    "exports/ticketing/desk.json",
+    "exports/ticketing/session-SCR-B-HB-ledger.json",
+    "exports/ticketing/trace-T-B-HB-0001.json",
+    "exports/ticketing/reconcile.json",
+    "exports/ticketing/narrative-scenario.json",
+    "exports/ticketing/daily-two-treatments.json",
+    "exports/ticketing/core-replay-resume.json",
+    "exports/ticketing/cut-path-distinction.json"
+  ],
+  "checks": {
+    "narrativeTimelineSteps": 10,
+    "reconcileOk": true,
+    "twoTreatmentsDistinguished": true,
+    "coreReplayResume": "LIFTED_DIFFERENT_CUT",
+    "cutPath": {
+      "pm": "PAUSE",
+      "eve": "PLAYABLE"
+    },
+    "privacyBoundary": "NO_PERSONAL_FIELDS"
+  }
+}

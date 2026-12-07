@@ -1,0 +1,8 @@
+{
+  "path": "ONLY_ONE_NIGHT_RESTRICTION_CUT",
+  "workOrderId": "WO-SP-1219",
+  "pm": "PAUSE",
+  "eve": "PLAYABLE",
+  "ticketingOriginalScreeningStill": "SCR-B-HB",
+  "note": "window.mjs 的 SP 窗口订正（只取消一晚限制）与 cut.mjs 的 HB 剪辑版复办（复办原案）是两条不同变更链；补看票务锚定 HB 停映原场。"
+}

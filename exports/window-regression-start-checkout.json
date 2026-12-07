@@ -1,0 +1,63 @@
+{
+  "ok": true,
+  "generatedAt": "2026-12-07T06:26:24.421Z",
+  "root": "/workspace/.worktrees/start",
+  "runner": "baseline_checks/run-window-regression.mjs",
+  "scriptPathMapping": {
+    "cut.mjs": "REPLAY_ORIGINAL_CASE（复办原案：版次剪辑版订正 + 原工单 WO-HB-1212 复办解除）",
+    "window.mjs": "ONLY_ONE_NIGHT_RESTRICTION_CUT（只取消一晚限制：SP 独占窗口缩到 18:00，PM 暂停/EVE 可播）"
+  },
+  "scripts": [
+    {
+      "pathCode": "REPLAY_ORIGINAL_CASE",
+      "pathLabel": "复办原案",
+      "script": "cut.mjs",
+      "file": "/workspace/.worktrees/start/baseline_checks/cut.mjs",
+      "exitCode": 0,
+      "expectedPhrase": "Edition correction releases the one blocked screening",
+      "phraseMatched": true,
+      "stdout": "Edition correction releases the one blocked screening and preserves the earlier work order.",
+      "stderr": ""
+    },
+    {
+      "pathCode": "ONLY_ONE_NIGHT_RESTRICTION_CUT",
+      "pathLabel": "只取消一晚限制",
+      "script": "window.mjs",
+      "file": "/workspace/.worktrees/start/baseline_checks/window.mjs",
+      "exitCode": 0,
+      "expectedPhrase": "The noon hold survives the shorter window",
+      "phraseMatched": true,
+      "stdout": "The noon hold survives the shorter window and the evening screening becomes playable.",
+      "stderr": ""
+    }
+  ],
+  "classification": {
+    "replayOriginalCase": {
+      "pathCode": "REPLAY_ORIGINAL_CASE",
+      "checkScript": "cut.mjs",
+      "workOrderId": "WO-HB-1212",
+      "sameWorkOrderPreserved": true,
+      "beforeStatus": "PAUSED",
+      "afterStatus": "LIFTED_DIFFERENT_CUT",
+      "latestReasonCode": "DIFFERENT_CUT",
+      "targetScreeningIdsAfter": [],
+      "roundCount": 2,
+      "correctionId": "CR-2026-011",
+      "classificationOk": true
+    },
+    "onlyOneNightRestrictionCut": {
+      "pathCode": "ONLY_ONE_NIGHT_RESTRICTION_CUT",
+      "checkScript": "window.mjs",
+      "workOrderId": "WO-SP-1219",
+      "amendmentId": "AMEND-LIC-A-SP-01",
+      "exclusiveEndAfter": "2026-12-19T18:00:00+08:00",
+      "pmDecision": "PAUSE",
+      "eveDecision": "PLAYABLE",
+      "pmStillPaused": true,
+      "eveningPlayable": true,
+      "classificationOk": true
+    },
+    "pathsDistinct": true
+  },
+  "classificationError": null
+}

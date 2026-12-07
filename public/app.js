@@ -100,16 +100,18 @@ async function loadOverview() {
 async function loadTab(tab = activeTab) {
   activeTab = tab;
   document.querySelectorAll('.tab').forEach((btn) => btn.classList.toggle('active', btn.dataset.tab === tab));
-  exportLink.href = `/api/export/${tab}`;
+  exportLink.href = tab === 'ticketing' ? '/api/ticketing/export' : `/api/export/${tab}`;
   const titles = {
     desk: '联合排映台：只见确认同版作品、公开片段、最小放映字段和工单',
     'archive-a': '东屿资料馆：本馆原册、完整合同与电子放映单',
     'archive-b': '西潮影像馆：本馆原册、完整合同与电子放映单',
     trust: '本地卖方回执/一次性会话岗：可见封签与订正，不见两馆放映单',
     governance: '岗位导出矩阵与凭案号单独复查结果',
+    ticketing: '本馆票务：停映替代资格、无记名补看凭条与按号核销追查',
   };
   viewTitle.textContent = titles[tab];
   roleView.innerHTML = '<p class="muted">正在读取本岗导出视图…</p>';
+  if (tab === 'ticketing') return loadTicketing();
   const { body } = await api(`/api/role/${tab}`);
   roleCache.set(tab, body);
   if (tab === 'desk') roleView.innerHTML = renderDesk(body);
@@ -395,6 +397,281 @@ $('#btn-alone').addEventListener('click', async () => {
   setNotice('warn', '接口返回 <code>409 NEEDS_BOTH_PARTIES</code>：可凭案号读旧卷，但不能仅凭案号重算同版；方案 B 必须两馆再次配合。');
 });
 
+// —— 补看票务 / 无记名替代凭条 ——
+const TK_STATUS_META = {
+  STOPPED: ['停映', 'pause'],
+  RESUMED: ['原场已恢复', 'ok'],
+  CANCELLED: ['已取消', 'pause'],
+  OPEN: ['开放', 'play'],
+  FULL: ['满员/余位 0', 'pause'],
+  CLOSED: ['关闭', 'neutral'],
+  ISSUED: ['凭条已签发待核销', 'pending'],
+  REDEEMED: ['已核销', 'ok'],
+  VOID: ['已作废', 'neutral'],
+  ELIGIBLE: ['资格已核验', 'active'],
+  ACCEPTED_PARTIAL: ['已早先承兑部分', 'pending'],
+  VOUCHER_ISSUED: ['凭条已签发', 'pending'],
+  SETTLED: ['已结清', 'ok'],
+  ORIGINAL_FULFILLED: ['原场已兑', 'ok'],
+  WAITING: ['等候分配', 'warn'],
+  ALLOCATED: ['已分配', 'ok'],
+};
+function tkBadge(status) {
+  const [label, cls] = TK_STATUS_META[status] || [status || '—', 'neutral'];
+  return `<span class="badge ${cls}">${esc(label)}</span>`;
+}
+
+function renderTicketing(d) {
+  const o = d.originalSession;
+  const sales = o.soldCategories;
+  const sessions = d.makeupDesk.sessions;
+  const vouchers = d.instruments.vouchers;
+  const terms = d.makeupDesk.interchangeTerms;
+  const late = d.makeupDesk.latecomerQueue;
+  const recOk = d.reconcile.ok;
+  return `
+    <div class="notice info"><b>${esc(d.answer.question)}</b><br>
+      答案：观众凭原场号 <code>${esc(d.answer.originalScreeningId)}</code> 核验“替代资格”后，领取
+      <b>《${esc(d.answer.answerLabel)}》</b>（<code>BV-*</code>，无记名、可实际核销的 <code>HX-*</code> 回执）；
+      替代权益核销与原票可用份额按票号 <code>T-B-HB-####</code> 双轨追查。</div>
+
+    <div class="tk-action-bar">
+      <button class="small primary" id="tk-demo-two">运行两种日常处理（状态-only / 余位-only 隔离演示）</button>
+      <button class="small" id="tk-demo-narrative">运行完整叙事场景（两条选择路径+分配）</button>
+      <button class="small" id="tk-status-resume">① 仅改原场状态为已恢复</button>
+      <button class="small" id="tk-seats-zero">② 仅把紧接新场余位改为 0</button>
+      <button class="small" id="tk-reset">重置票务种子</button>
+    </div>
+    <div id="tk-result"></div>
+
+    <h3 class="section-title">停映原场与本场已售类别（真实票台账）</h3>
+    <div class="grid-2">
+      <article class="item-card">
+        <h4><code>${esc(o.screeningId)}</code> · ${esc(o.hall)}</h4>
+        <div class="pill-row">${tkBadge(o.status)}<span class="badge neutral">工单 ${esc(o.workOrderId)}</span>
+          <span class="badge ${sales.ledgerMatchesSheetSold ? 'ok' : 'pause'}">台账 ${sales.ledgerTotal}=放映单 ${sales.sheetSold}</span></div>
+        <p class="muted">${dayTime(o.start)}–${new Date(o.end).toLocaleTimeString('zh-CN', { timeZone: 'Asia/Shanghai', hour: '2-digit', minute: '2-digit' })}；
+          通知批次 <code>${esc(o.notifiedBatch?.id || '')}</code> 已通知 ${o.notifiedBatch?.ticketCount ?? '—'} 张（只存票号，不存个人信息）。</p>
+        <div class="table-wrap"><table>
+          <thead><tr><th>票类</th><th>已售</th><th>停映前真实兑票</th><th>仍有可用份额</th></tr></thead>
+          <tbody>
+            <tr><td>普通场票 REGULAR</td><td class="num">${sales.REGULAR.sold}</td><td class="num">${sales.REGULAR.originalRedeemed}</td><td class="num">${sales.REGULAR.eligibleTickets}</td></tr>
+            <tr><td>陪看场票 COMPANION</td><td class="num">${sales.COMPANION.sold}</td><td class="num">${sales.COMPANION.originalRedeemed}</td><td class="num">${sales.COMPANION.eligibleTickets}</td></tr>
+          </tbody>
+        </table></div>
+        <p class="muted">有效变更链长度 ${o.changeChainLength}（含 WO-HB-1212 真实暂停轮、停映、通知、票务变更）；可在下方按号追查查看全链。</p>
+      </article>
+
+      <article class="item-card">
+        <h4>补看处三项必备能力</h4>
+        <ul class="tk-checklist">
+          <li><b>独立陪看接待能力：</b>${d.makeupDesk.independentCompanionReception ? '已具备（MK-CMP-1213 独立接待台/陪看岗，可单独签到核销陪看段）' : '缺失'}</li>
+          <li><b>票类互换条款：</b>${terms.length} 个版本条款（同类别改补看、普通↔陪看互换、陪看段单次履行），每条凭条记录条款版本。</li>
+          <li><b>真实空位：</b>余位由容量−直售−凭条预留/占用逐笔台账维护，签发预留、核销转占用、作废释放，不超卖。</li>
+        </ul>
+        <div class="notice ${recOk ? 'ok' : 'danger'}">全局对账：${recOk ? '8 项不变量全部通过' : '存在失败'}（份额守恒/座位台账/陪看段单次/隐私边界等）。</div>
+      </article>
+    </div>
+
+    <h3 class="section-title">补看场与真实余位</h3>
+    <div class="table-wrap"><table>
+      <thead><tr><th>补看场</th><th>类别</th><th>时间</th><th>厅/能力</th><th>容量</th><th>直售</th><th>凭条预留</th><th>已核销占用</th><th>真实余位</th><th>状态</th></tr></thead>
+      <tbody>${sessions.map((s) => `
+        <tr>
+          <td><code>${esc(s.id)}</code><div class="muted">${esc(s.name)}</div></td>
+          <td>${s.kindLabel}</td>
+          <td>${dayTime(s.start)}</td>
+          <td>${esc(s.hall)}${s.companionReception ? `<div class="muted">独立陪看接待：${esc(s.companionReception.station)}</div>` : ''}</td>
+          <td class="num">${s.capacity}</td>
+          <td class="num">${s.directSold}</td>
+          <td class="num">${s.reservedVouchers}</td>
+          <td class="num">${s.occupiedVouchers}</td>
+          <td class="num"><b>${s.remainingSeats}</b></td>
+          <td>${tkBadge(s.status)}</td>
+        </tr>`).join('')}
+      </tbody>
+    </table></div>
+
+    <h3 class="section-title">票类互换条款（明确范围）</h3>
+    <div class="grid-2">${terms.map((t) => `
+      <article class="item-card">
+        <h4><code>${esc(t.id)}</code> <span class="muted">${esc(t.version)}</span></h4>
+        <p>${esc(t.name)}</p>
+        <p class="muted">${esc(t.scopeText)}</p>
+        <div class="pill-row">${t.allows.map((a) => `<span class="badge neutral">${esc(a.fromCategory)}/${esc(a.segmentKind)} → ${esc(a.toKind)}</span>`).join('')}</div>
+      </article>`).join('')}
+    </div>
+
+    <h3 class="section-title">无记名替代凭条与核销（按号追查）</h3>
+    <div class="table-wrap"><table>
+      <thead><tr><th>凭条号</th><th>状态</th><th>关联原票</th><th>范围</th><th>条款</th><th>核销回执/座位</th></tr></thead>
+      <tbody>${vouchers.map((v) => `
+        <tr>
+          <td><code>${esc(v.voucherNo)}</code><div class="muted">无记名 bearer</div></td>
+          <td>${tkBadge(v.status)}</td>
+          <td><code>${esc(v.originalTicketNo)}</code></td>
+          <td>${esc(v.scope.sessionId)} · ${esc(v.scope.segmentKind)}<div class="muted">${esc(v.scope.explicitScope)}</div></td>
+          <td><code>${esc(v.termsId)}</code><div class="muted">${esc(v.termsVersion)}</div></td>
+          <td>${v.redemption ? `<code>${esc(v.redemption.receiptNo)}</code><div class="muted">${dayTime(v.redemption.redeemedAt)} · 座 ${esc(v.redemption.seatNo)} · ${esc(v.redemption.gate)}</div>` : '—'}</td>
+        </tr>`).join('')}
+      </tbody>
+    </table></div>
+
+    <h3 class="section-title">后到者队列（已通知者优先，后到 FIFO）</h3>
+    <div class="table-wrap"><table>
+      <thead><tr><th>请求号</th><th>到场时间</th><th>类别</th><th>原票号</th><th>状态</th><th>分配凭条</th></tr></thead>
+      <tbody>${late.map((l) => `
+        <tr><td><code>${esc(l.requestNo)}</code></td><td>${dayTime(l.arrivedAt)}</td><td>${l.category === 'COMPANION' ? '陪看' : '普通'}</td>
+        <td><code>${esc(l.ticketNo || '无原票')}</code></td><td>${tkBadge(l.status)}</td><td>${l.allocatedVoucherNo ? `<code>${esc(l.allocatedVoucherNo)}</code>` : '—'}</td></tr>`).join('')}
+      </tbody>
+    </table></div>
+
+    <h3 class="section-title">按号追查（原票 T-* / 资格 AQ-* / 凭条 BV-* / 回执 HX-* / 后到 LC-*）</h3>
+    <form id="tk-trace-form" class="tk-trace-bar">
+      <input id="tk-trace-input" type="text" placeholder="例如 T-B-HB-0001 或 BV-0001" value="T-B-HB-0001" />
+      <button class="small primary" type="submit">追查</button>
+      <button class="small" type="button" data-trace="BV-0001">查 BV-0001</button>
+      <button class="small" type="button" data-trace="HX-0001">查 HX-0001</button>
+      <button class="small" type="button" data-trace="LC-20261212-01">查后到 LC-01</button>
+    </form>
+    <div id="tk-trace-result"></div>
+
+    <h3 class="section-title">分配政策与两类人如何分配</h3>
+    <article class="item-card">
+      <ul class="tk-checklist">${d.makeupDesk.allocationPolicy.rules.map((r) => `<li>${esc(r)}</li>`).join('')}</ul>
+      <p class="muted">优先级：${d.makeupDesk.allocationPolicy.priorityOrder.map(esc).join(' → ')}</p>
+    </article>
+  `;
+}
+
+function renderTrace(t) {
+  const head = `<div class="notice info"><b>追查 ${esc(t.query)}</b> · 类型 ${esc(t.kind)} · 答案：${esc(t.answer?.answerLabel || '无记名替代补看凭条')}</div>`;
+  let body = '';
+  if (t.kind === 'ORIGINAL_TICKET') {
+    body = `
+      <div class="grid-2">
+        <article class="item-card"><h4>原票份额双轨账</h4>
+          <dl class="kv">
+            <dt>票号/座位/类别</dt><dd><code>${esc(t.ticket.ticketNo)}</code> · ${esc(t.ticket.seatNo)} · ${esc(t.ticket.category)}</dd>
+            <dt>原票可用份额</dt><dd>${t.shareAccount.availableOriginalShares}</dd>
+            <dt>冻结份额（早先承兑）</dt><dd>${t.shareAccount.frozenShares}</dd>
+            <dt>已转化替代份额（凭条已核销）</dt><dd>${t.shareAccount.convertedAlternativeShares}</dd>
+            <dt>原服务已兑份额</dt><dd>${t.shareAccount.redeemedOriginalShares}</dd>
+          </dl>
+          <pre class="pre">${esc(JSON.stringify(t.shareAccount.segments, null, 2))}</pre>
+          <p class="${t.reconciliation.ok ? 'muted' : ''}">段-凭条对账：${t.reconciliation.ok ? 'OK' : esc(t.reconciliation.problems.join('；'))}</p>
+        </article>
+        <article class="item-card"><h4>关联资格与凭条</h4>
+          <p>资格：${t.qualifications.map((q) => `<code>${esc(q.qualificationId)}</code> ${tkBadge(q.status)}`).join('；') || '无'}</p>
+          <p>凭条：${t.vouchers.map((v) => `<code>${esc(v.voucherNo)}</code> ${tkBadge(v.status)}${v.redemption ? ` → <code>${esc(v.redemption.receiptNo)}</code>` : ''}`).join('；') || '无'}</p>
+          <h5>有效变更链（最近 24 步）</h5>
+          <pre class="pre">${esc(t.changeChain.map((c) => `${c.at || ''} ${c.kind} ${c.ref || ''} ${c.reasonCode || c.to || ''}`).join('\n'))}</pre>
+        </article>
+      </div>`;
+  } else if (t.kind === 'BEARER_VOUCHER') {
+    body = `<article class="item-card"><pre class="pre">${esc(JSON.stringify(t.voucher, null, 2))}</pre>
+      <p>可核销状态：${t.voucher.status === 'ISSUED' ? '可在补看场核销（真实座位已预留）' : t.voucher.status}</p>
+      ${t.receipt ? `<div class="notice ok">核销回执：<code>${esc(t.receipt.receiptNo)}</code> 座位 ${esc(t.receipt.seatNo)} @ ${esc(t.receipt.sessionId)}</div>` : ''}</article>`;
+  } else if (t.kind === 'REDEMPTION_RECEIPT') {
+    body = `<article class="item-card"><pre class="pre">${esc(JSON.stringify(t.receipt, null, 2))}</pre></article>`;
+  } else if (t.kind === 'LATECOMER_REQUEST') {
+    body = `<article class="item-card"><pre class="pre">${esc(JSON.stringify(t.latecomer, null, 2))}</pre></article>`;
+  } else {
+    body = `<article class="item-card"><pre class="pre">${esc(JSON.stringify(t, null, 2))}</pre></article>`;
+  }
+  return head + body;
+}
+
+async function loadTicketing(noticeHtml = '') {
+  const { body } = await api('/api/ticketing/desk');
+  roleView.innerHTML = renderTicketing(body);
+  bindTicketing();
+  const result = $('#tk-result');
+  if (result && noticeHtml) result.innerHTML = noticeHtml;
+}
+
+function tkNotice(type, html) {
+  return `<div class="notice ${type}">${html}</div>`;
+}
+
+function bindTicketing() {
+  const result = $('#tk-result');
+  const show = (type, html) => { if (result) result.innerHTML = tkNotice(type, html); };
+
+  $('#tk-demo-two')?.addEventListener('click', async () => {
+    try {
+      show('info', '正在用两个隔离实例跑“状态-only / 余位-only”…');
+      const { body } = await api('/api/ticketing/demo/two-treatments', { method: 'POST' });
+      const s = body.statusOnlyPath;
+      const c = body.seatsOnlyPath;
+      show(body.distinction.verified ? 'ok' : 'danger', `
+        <b>两种日常处理已区分（verified=${body.distinction.verified}）：</b>
+        <div class="grid-2" style="margin-top:8px">
+          <article class="item-card"><h4>① 仅改状态</h4><p>→ <b>${esc(s.dailyAfter.headline)}</b></p>
+            <p class="muted">${esc(s.dailyAfter.primaryTitle)}</p>
+            <p class="muted">余位未触碰：MK-IMM-1212 remaining=${s.isolation.mkImmRemainingSeatsAfterStatusOnlyChange}（基线 9）</p></article>
+          <article class="item-card"><h4>② 仅改剩余位</h4><p>→ <b>${esc(c.dailyAfter.immediate.code)}</b>（headline=${esc(c.dailyAfter.headline)}）</p>
+            <p class="muted">${esc(c.dailyAfter.primaryTitle)}</p>
+            <p class="muted">状态未触碰：原场=${esc(c.isolation.originalStatusAfterSeatOnlyChange)}，新场=${esc(c.isolation.immediateSessionStatusAfterSeatOnlyChange)}</p></article>
+        </div>`);
+    } catch (e) { show('danger', `演示失败：${esc(e.message)}`); }
+  });
+
+  $('#tk-demo-narrative')?.addEventListener('click', async () => {
+    try {
+      show('info', '正在运行完整叙事场景（含断言）…');
+      const { body } = await api('/api/ticketing/demo/narrative', { method: 'POST' });
+      show('ok', `<b>叙事场景 ${body.timeline.length} 个阶段全部通过。</b><ul>${body.timeline.map((t) => `<li><code>${esc(t.stage)}</code> — ${esc(t.summary)}</li>`).join('')}</ul>`);
+    } catch (e) { show('danger', `场景失败：${esc(e.message)}`); }
+  });
+
+  $('#tk-status-resume')?.addEventListener('click', async () => {
+    try {
+      await api('/api/ticketing/sessions/SCR-B-HB/status', { method: 'POST', body: { status: 'RESUMED', reason: '控制台日常操作：先仅改场次状态' } });
+      await loadTicketing(tkNotice('ok', '已<b>仅</b>把原场 SCR-B-HB 状态改为 RESUMED（未改任何余位）；日常入口现在产出 <code>ORIGINAL_RESUME_RECALL</code> 召回处理。'));
+    } catch (e) { show('danger', `操作失败：${esc(e.message)}`); }
+  });
+
+  $('#tk-seats-zero')?.addEventListener('click', async () => {
+    try {
+      await api('/api/ticketing/sessions/MK-IMM-1212/remaining-seats', { method: 'POST', body: { remainingSeats: 0, reason: '控制台日常操作：再单改紧接新场剩余位为 0' } });
+      await loadTicketing(tkNotice('warn', '已<b>仅</b>把 MK-IMM-1212 剩余位改为 0（场次状态仍 OPEN、原场仍 STOPPED）；紧接新场处理变为 <code>IMMEDIATE_SESSION_FULL_LATE_WAITLIST</code>。'));
+    } catch (e) { show('danger', `操作失败：${esc(e.message)}`); }
+  });
+
+  $('#tk-reset')?.addEventListener('click', async () => {
+    try {
+      await api('/api/ticketing/reset', { method: 'POST' });
+      await loadTicketing(tkNotice('ok', '票务种子已重置：保留 T-B-HB-0001 合法补看链 BV-0001/HX-0001。'));
+    } catch (e) { show('danger', `重置失败：${esc(e.message)}`); }
+  });
+
+  const traceForm = $('#tk-trace-form');
+  const runTrace = async (num) => {
+    const box = $('#tk-trace-result');
+    if (!num) return;
+    box.innerHTML = '<p class="muted">追查中…</p>';
+    try {
+      const { body } = await api(`/api/ticketing/trace/${encodeURIComponent(num)}`);
+      box.innerHTML = renderTrace(body);
+    } catch (e) {
+      box.innerHTML = `<div class="notice danger">追查失败：${esc(e.message)}</div>`;
+    }
+  };
+  traceForm?.addEventListener('submit', (event) => {
+    event.preventDefault();
+    runTrace($('#tk-trace-input').value.trim());
+  });
+  roleView.querySelectorAll('[data-trace]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      $('#tk-trace-input').value = btn.dataset.trace;
+      runTrace(btn.dataset.trace);
+    });
+  });
+  // 默认展示种子合法票追查。
+  runTrace('T-B-HB-0001');
+}
+
 (async function init() {
   try {
     await api('/api/demo/reset-and-prepare', { method: 'POST' });
@@ -404,3 +681,6 @@ $('#btn-alone').addEventListener('click', async () => {
     setNotice('danger', `初始化失败：${esc(e.message)}`);
   }
 })();
+
+// 供无浏览器的渲染冒烟测试复用（浏览器 <script type="module"> 中导出无害）。
+export { renderTicketing, renderTrace };

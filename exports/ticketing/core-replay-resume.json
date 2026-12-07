@@ -1,0 +1,60 @@
+{
+  "core": {
+    "correction": "CR-2026-011",
+    "workOrderId": "WO-HB-1212",
+    "workOrderStatus": "LIFTED_DIFFERENT_CUT",
+    "round": 2,
+    "reasonCode": "DIFFERENT_CUT",
+    "targetScreeningIds": []
+  },
+  "ticketingStatusChange": {
+    "target": "ORIGINAL",
+    "sessionId": "SCR-B-HB",
+    "from": "STOPPED",
+    "to": "RESUMED",
+    "changedFields": [
+      "status"
+    ],
+    "seatFieldsTouched": false,
+    "makeupSeatSnapshotsAfter": [
+      {
+        "sessionId": "MK-IMM-1212",
+        "capacity": 40,
+        "directSold": 30,
+        "remainingSeats": 9,
+        "reservedVouchers": 0,
+        "occupiedVouchers": 1
+      },
+      {
+        "sessionId": "MK-REG-1213",
+        "capacity": 60,
+        "directSold": 20,
+        "remainingSeats": 40,
+        "reservedVouchers": 0,
+        "occupiedVouchers": 0
+      },
+      {
+        "sessionId": "MK-CMP-1213",
+        "capacity": 16,
+        "directSold": 6,
+        "remainingSeats": 10,
+        "reservedVouchers": 0,
+        "occupiedVouchers": 0
+      }
+    ],
+    "change": {
+      "at": "2026-12-13T11:00:00+08:00",
+      "kind": "ORIGINAL_STATUS_CHANGED",
+      "ref": "WO-HB-1212#round-2-DIFFERENT_CUT",
+      "screeningId": "SCR-B-HB",
+      "from": "STOPPED",
+      "to": "RESUMED",
+      "reason": "复办原案 WO-HB-1212 第 2 轮：LIFTED_DIFFERENT_CUT / DIFFERENT_CUT",
+      "operator": "复办原案链（baseline_checks/cut.mjs 的 HB 剪辑版订正复办路径）",
+      "changedFields": [
+        "status"
+      ],
+      "seatFieldsTouched": false
+    }
+  }
+}

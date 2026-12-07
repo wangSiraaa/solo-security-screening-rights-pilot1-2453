@@ -154,3 +154,15 @@ td.num { font-family: var(--mono); text-align: right; }
   .brief { position: static; }
   .role-view { max-height: none; }
 }
+
+/* 补看票务视图 */
+.tk-action-bar { display: flex; flex-wrap: wrap; gap: 9px; margin: 12px 0; padding: 12px; border: 1px dashed #c9bda7; border-radius: 12px; background: #f8f4ea; }
+.tk-action-bar button { cursor: pointer; }
+.tk-trace-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 8px 0 12px; }
+.tk-trace-bar input { flex: 1 1 220px; padding: 8px 10px; border: 1px solid var(--line); border-radius: 8px; font-family: var(--mono); font-size: 13px; }
+.tk-trace-bar button { cursor: pointer; }
+.tk-checklist { margin: 6px 0 0; padding-left: 19px; line-height: 1.7; font-size: 13px; }
+#tk-result .grid-2 { margin-top: 8px; }
+#tk-result ul { margin: 8px 0 0; padding-left: 19px; line-height: 1.6; font-size: 13px; }
+.badge.pending { background: var(--warn-soft); color: #b54708; border-color: #f9dbaf; }
+.badge.active { background: var(--info-soft); color: var(--info); border-color: #b2ddff; }

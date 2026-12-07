@@ -6,8 +6,13 @@
   "description": "本地目录比对服务与联合排映台模拟（一次性会话方案）",
   "scripts": {
     "start": "node server.js",
-    "test": "node scripts/selftest.js",
-    "demo": "node scripts/selftest.js"
+    "test": "node scripts/selftest.js && node scripts/daily-entry.mjs && node scripts/ticketing-selftest.js && node baseline_checks/ticketing.mjs && node baseline_checks/run-window-regression.mjs && node scripts/git-start-check.mjs",
+    "demo": "node scripts/selftest.js",
+    "daily": "node scripts/daily-entry.mjs",
+    "test:ticketing": "node scripts/ticketing-selftest.js && node baseline_checks/ticketing.mjs",
+    "regress:window": "node baseline_checks/run-window-regression.mjs",
+    "check:git-start": "node scripts/git-start-check.mjs",
+    "check:baseline": "node baseline_checks/window.mjs && node baseline_checks/cut.mjs"
   },
   "engines": {
     "node": ">=20"

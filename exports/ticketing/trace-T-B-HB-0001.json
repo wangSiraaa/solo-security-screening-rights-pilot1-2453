@@ -1,0 +1,326 @@
+{
+  "query": "T-B-HB-0001",
+  "kind": "ORIGINAL_TICKET",
+  "answer": {
+    "question": "片厅停映后，观众能用原场号领到哪种无记名补看凭条？",
+    "answerCode": "BEARER_ALTERNATIVE_MAKEUP_VOUCHER",
+    "answerLabel": "无记名替代补看凭条",
+    "qualificationPrefix": "AQ",
+    "voucherPrefix": "BV",
+    "receiptPrefix": "HX",
+    "originalScreeningId": "SCR-B-HB",
+    "keyBy": "原场号 SCR-B-HB + 原票号 T-B-HB-#### 按号追查",
+    "summary": "观众凭原场号 SCR-B-HB 与原票号核验出“替代资格”AQ-* 后，可在联合补看处领取不记名、可实际核销的替代补看凭条 BV-*；凭条载明明确范围（补看场、普通/陪看类别、合同段、互换条款版本），到补看场签到时按真实空位核销为 HX-*，同时原票对应份额转为已替代/冻结，两条用票轨迹按号并账。"
+  },
+  "ticket": {
+    "ticketNo": "T-B-HB-0001",
+    "screeningId": "SCR-B-HB",
+    "workKey": "HB",
+    "seatNo": "B2-R01-S01",
+    "category": "REGULAR",
+    "saleStatus": "SOLD",
+    "originalRedemption": null,
+    "notifiedAt": "2026-12-12T18:35:00+08:00",
+    "notifyBatchId": "NTF-HB-20261212-1835",
+    "qualificationId": "AQ-0001",
+    "contract": {
+      "contractNo": "CT-B-HB-0001",
+      "termsVersion": "TKT-CONTRACT-v1",
+      "companionSegmentLimit": 0,
+      "segments": [
+        {
+          "segmentId": "SEG-SCREENING-0001",
+          "kind": "SCREENING",
+          "label": "正片放映段（一个座位份额）",
+          "share": 1,
+          "state": "CONVERTED",
+          "voucherNo": "BV-0001",
+          "at": null,
+          "frozenAt": "2026-12-12T18:42:00+08:00",
+          "convertedAt": "2026-12-12T21:28:00+08:00",
+          "receiptNo": "HX-0001"
+        }
+      ]
+    },
+    "createdAt": "2026-12-12T18:20:00+08:00"
+  },
+  "shareAccount": {
+    "ticketNo": "T-B-HB-0001",
+    "category": "REGULAR",
+    "totalShares": 1,
+    "availableOriginalShares": 0,
+    "frozenShares": 0,
+    "convertedAlternativeShares": 1,
+    "redeemedOriginalShares": 0,
+    "segments": [
+      {
+        "segmentId": "SEG-SCREENING-0001",
+        "kind": "SCREENING",
+        "label": "正片放映段（一个座位份额）",
+        "share": 1,
+        "state": "CONVERTED",
+        "voucherNo": "BV-0001",
+        "at": null,
+        "frozenAt": "2026-12-12T18:42:00+08:00",
+        "convertedAt": "2026-12-12T21:28:00+08:00",
+        "receiptNo": "HX-0001"
+      }
+    ]
+  },
+  "qualifications": [
+    {
+      "qualificationId": "AQ-0001",
+      "ticketNo": "T-B-HB-0001",
+      "originalScreeningId": "SCR-B-HB",
+      "category": "REGULAR",
+      "seatNo": "B2-R01-S01",
+      "status": "SETTLED",
+      "source": "SEED_CANONICAL",
+      "createdAt": "2026-12-12T18:20:00+08:00",
+      "verifiedAt": "2026-12-12T18:20:00+08:00",
+      "notified": true,
+      "notifiedAt": "2026-12-12T18:35:00+08:00",
+      "verify": {
+        "soldCategories": {
+          "ledgerTotal": 63,
+          "sheetSold": 63,
+          "ledgerMatchesSheetSold": true,
+          "categories": {
+            "REGULAR": {
+              "category": "REGULAR",
+              "label": "普通场票",
+              "sold": 51,
+              "originalRedeemed": 3,
+              "eligibleTickets": 48,
+              "usableSegmentShares": 48
+            },
+            "COMPANION": {
+              "category": "COMPANION",
+              "label": "陪看场票",
+              "sold": 12,
+              "originalRedeemed": 0,
+              "eligibleTickets": 12,
+              "usableSegmentShares": 24
+            }
+          }
+        },
+        "realOriginalRedemptions": [
+          {
+            "ticketNo": "T-B-HB-0002",
+            "at": "2026-12-12T18:02:00+08:00",
+            "gate": "西潮二厅·1 号检票口"
+          },
+          {
+            "ticketNo": "T-B-HB-0010",
+            "at": "2026-12-12T18:07:00+08:00",
+            "gate": "西潮二厅·1 号检票口"
+          },
+          {
+            "ticketNo": "T-B-HB-0025",
+            "at": "2026-12-12T18:11:00+08:00",
+            "gate": "西潮二厅·2 号检票口"
+          }
+        ],
+        "changeChain": [
+          {
+            "at": "2026-12-07T06:34:59.846Z",
+            "kind": "CORE_WO_ROUND_LIVE",
+            "ref": "WO-HB-1212#round-1",
+            "workOrderId": "WO-HB-1212",
+            "round": 1,
+            "status": "PAUSED",
+            "reasonCode": "SOLD_SHOW_IN_DOUBLE_EXCLUSIVE_OVERLAP_LATER_GRANT",
+            "trigger": "INITIAL_LOCAL_SCREENING_SHEETS"
+          },
+          {
+            "at": "2026-12-07T06:34:59.846Z",
+            "kind": "CORE_WORK_ORDER_ROUND",
+            "ref": "WO-HB-1212#round-1",
+            "workOrderId": "WO-HB-1212",
+            "round": 1,
+            "status": "PAUSED",
+            "reasonCode": "SOLD_SHOW_IN_DOUBLE_EXCLUSIVE_OVERLAP_LATER_GRANT",
+            "detail": "原场 SCR-B-HB（西潮二厅）已售 63 张，落入双重独占交集且为后授予方，排映台判定 PAUSE。"
+          },
+          {
+            "at": "2026-12-12T18:30:00+08:00",
+            "kind": "SCREENING_HALT",
+            "ref": "HALT-SCR-B-HB-20261212",
+            "screeningId": "SCR-B-HB",
+            "from": "PAUSED_FOR_RIGHTS_COLLISION",
+            "to": "STOPPED_FOR_RIGHTS_COLLISION",
+            "detail": "片厅停映：原场号冻结为停映状态，票务启动替代资格核验。"
+          },
+          {
+            "at": "2026-12-12T18:35:00+08:00",
+            "kind": "NOTICE_BATCH",
+            "ref": "NTF-HB-20261212-1835",
+            "screeningId": "SCR-B-HB",
+            "channel": "原购票渠道 + 馆方公告",
+            "ticketCount": 63,
+            "detail": "按原场号批次通知全部 63 张已售票；通知台账只含票号/座位/类别，不含个人身份信息。"
+          }
+        ]
+      },
+      "scopeItems": [
+        {
+          "voucherNo": "BV-0001",
+          "termsId": "IT-SAME-KIND-REBOOK",
+          "termsVersion": "v2026.12",
+          "scope": {
+            "sessionId": "MK-IMM-1212",
+            "sessionName": "停映当晚紧接着开放的补看新场",
+            "sessionKind": "REGULAR",
+            "hall": "补看一号厅",
+            "start": "2026-12-12T21:40:00+08:00",
+            "segmentKind": "SCREENING",
+            "segmentLabel": "正片放映段（一个座位份额）",
+            "seats": 1,
+            "explicitScope": "停映当晚紧接着开放的补看新场 / 补看一号厅 / 2026-12-12T21:40:00+08:00 / 正片放映段（一个座位份额） / 1 座份额"
+          },
+          "status": "REDEEMED",
+          "at": "2026-12-12T18:42:00+08:00"
+        }
+      ],
+      "voucherNos": [
+        "BV-0001"
+      ],
+      "path": "SEED_CANONICAL",
+      "changes": [
+        {
+          "at": "2026-12-12T18:20:00+08:00",
+          "action": "QUALIFICATION_VERIFIED",
+          "detail": "已核查本场已售类别、真实兑票与有效变更链"
+        },
+        {
+          "at": "2026-12-12T18:42:00+08:00",
+          "action": "VOUCHER_ISSUED",
+          "detail": {
+            "voucherNo": "BV-0001",
+            "segmentKind": "SCREENING",
+            "sessionId": "MK-IMM-1212",
+            "termsId": "IT-SAME-KIND-REBOOK"
+          }
+        },
+        {
+          "at": "2026-12-12T21:28:00+08:00",
+          "action": "VOUCHER_REDEEMED",
+          "detail": {
+            "voucherNo": "BV-0001",
+            "receiptNo": "HX-0001"
+          }
+        }
+      ]
+    }
+  ],
+  "vouchers": [
+    {
+      "voucherNo": "BV-0001",
+      "kind": "BEARER_ALTERNATIVE_MAKEUP_VOUCHER",
+      "label": "无记名替代补看凭条",
+      "bearer": true,
+      "qualificationId": "AQ-0001",
+      "originalTicketNo": "T-B-HB-0001",
+      "originalScreeningId": "SCR-B-HB",
+      "termsId": "IT-SAME-KIND-REBOOK",
+      "termsVersion": "v2026.12",
+      "scope": {
+        "sessionId": "MK-IMM-1212",
+        "sessionName": "停映当晚紧接着开放的补看新场",
+        "sessionKind": "REGULAR",
+        "hall": "补看一号厅",
+        "start": "2026-12-12T21:40:00+08:00",
+        "segmentKind": "SCREENING",
+        "segmentLabel": "正片放映段（一个座位份额）",
+        "seats": 1,
+        "explicitScope": "停映当晚紧接着开放的补看新场 / 补看一号厅 / 2026-12-12T21:40:00+08:00 / 正片放映段（一个座位份额） / 1 座份额"
+      },
+      "status": "REDEEMED",
+      "issuedAt": "2026-12-12T18:42:00+08:00",
+      "issuedBy": "补看处票务台（种子合法补看）",
+      "redemption": {
+        "receiptNo": "HX-0001",
+        "voucherNo": "BV-0001",
+        "sessionId": "MK-IMM-1212",
+        "sessionName": "停映当晚紧接着开放的补看新场",
+        "seatNo": "MK1-R01-S03",
+        "redeemedAt": "2026-12-12T21:28:00+08:00",
+        "clerk": "补看处核销岗 M-01",
+        "gate": "补看一号厅·签到核销口",
+        "method": "BEARER_VOUCHER_SCAN",
+        "verifiable": true
+      },
+      "voidInfo": null
+    }
+  ],
+  "changeChain": [
+    {
+      "at": "2026-12-07T06:34:59.846Z",
+      "kind": "CORE_WO_ROUND_LIVE",
+      "ref": "WO-HB-1212#round-1",
+      "workOrderId": "WO-HB-1212",
+      "round": 1,
+      "status": "PAUSED",
+      "reasonCode": "SOLD_SHOW_IN_DOUBLE_EXCLUSIVE_OVERLAP_LATER_GRANT",
+      "trigger": "INITIAL_LOCAL_SCREENING_SHEETS"
+    },
+    {
+      "at": "2026-12-07T06:34:59.846Z",
+      "kind": "CORE_WORK_ORDER_ROUND",
+      "ref": "WO-HB-1212#round-1",
+      "workOrderId": "WO-HB-1212",
+      "round": 1,
+      "status": "PAUSED",
+      "reasonCode": "SOLD_SHOW_IN_DOUBLE_EXCLUSIVE_OVERLAP_LATER_GRANT",
+      "detail": "原场 SCR-B-HB（西潮二厅）已售 63 张，落入双重独占交集且为后授予方，排映台判定 PAUSE。"
+    },
+    {
+      "at": "2026-12-12T18:30:00+08:00",
+      "kind": "SCREENING_HALT",
+      "ref": "HALT-SCR-B-HB-20261212",
+      "screeningId": "SCR-B-HB",
+      "from": "PAUSED_FOR_RIGHTS_COLLISION",
+      "to": "STOPPED_FOR_RIGHTS_COLLISION",
+      "detail": "片厅停映：原场号冻结为停映状态，票务启动替代资格核验。"
+    },
+    {
+      "at": "2026-12-12T18:35:00+08:00",
+      "kind": "NOTICE_BATCH",
+      "ref": "NTF-HB-20261212-1835",
+      "screeningId": "SCR-B-HB",
+      "channel": "原购票渠道 + 馆方公告",
+      "ticketCount": 63,
+      "detail": "按原场号批次通知全部 63 张已售票；通知台账只含票号/座位/类别，不含个人身份信息。"
+    },
+    {
+      "at": "2026-12-12T18:42:00+08:00",
+      "kind": "TICKET_VOUCHER_ISSUED",
+      "ref": "BV-0001",
+      "detail": {
+        "voucherNo": "BV-0001",
+        "qualificationId": "AQ-0001",
+        "ticketNo": "T-B-HB-0001",
+        "sessionId": "MK-IMM-1212",
+        "segmentKind": "SCREENING"
+      }
+    },
+    {
+      "at": "2026-12-12T21:28:00+08:00",
+      "kind": "TICKET_VOUCHER_REDEEMED",
+      "ref": "BV-0001",
+      "detail": {
+        "voucherNo": "BV-0001",
+        "receiptNo": "HX-0001",
+        "sessionId": "MK-IMM-1212",
+        "ticketNo": "T-B-HB-0001",
+        "seatNo": "MK1-R01-S03"
+      }
+    }
+  ],
+  "reconciliation": {
+    "totalShares": 1,
+    "voucherCount": 1,
+    "problems": [],
+    "ok": true
+  }
+}
