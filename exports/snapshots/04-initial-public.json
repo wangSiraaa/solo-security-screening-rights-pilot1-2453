@@ -1,0 +1,114 @@
+{
+  "updatedAt": "2026-12-08T20:13:00.548Z",
+  "post": "public",
+  "view": {
+    "side": null,
+    "restricted": false
+  },
+  "works": [
+    {
+      "releaseId": "REL-HB",
+      "workKey": "HB",
+      "title": "《雾港回声》4K 修复版（含乙馆旧别名《夜航雾港》）",
+      "witnessId": "WIT-0002",
+      "confirmedAt": "2026-12-08T20:13:00.546Z",
+      "publicNotes": [
+        {
+          "archive": "a",
+          "archiveName": "东屿资料馆",
+          "licenseId": "LIC-A-HB",
+          "territoryName": "澜州都会放映圈（虚构）",
+          "text": "澜州都会放映圈独占；独占期 2026-11-01 至 2026-12-20；先授予顺位。",
+          "amendedBy": null
+        },
+        {
+          "archive": "b",
+          "archiveName": "西潮影像馆",
+          "licenseId": "LIC-B-HB",
+          "territoryName": "澜州都会放映圈（虚构）",
+          "text": "澜州都会放映圈独占；独占期 2026-11-10 至 2026-12-15。",
+          "amendedBy": null
+        }
+      ],
+      "screenings": [
+        {
+          "screeningId": "SCR-A-HB",
+          "archive": "a",
+          "archiveName": "东屿资料馆",
+          "sheetId": "ESH-A-20261212",
+          "start": "2026-12-12T19:30:00+08:00",
+          "end": "2026-12-12T21:35:00+08:00",
+          "sold": 118,
+          "status": "PLAYABLE"
+        },
+        {
+          "screeningId": "SCR-B-HB",
+          "archive": "b",
+          "archiveName": "西潮影像馆",
+          "sheetId": "ESH-B-20261212",
+          "start": "2026-12-12T19:00:00+08:00",
+          "end": "2026-12-12T21:05:00+08:00",
+          "sold": 63,
+          "status": "PAUSED"
+        }
+      ]
+    },
+    {
+      "releaseId": "REL-SP",
+      "workKey": "SP",
+      "title": "《春分特快/春分列车》35mm 同版",
+      "witnessId": "WIT-0003",
+      "confirmedAt": "2026-12-08T20:13:00.547Z",
+      "publicNotes": [
+        {
+          "archive": "a",
+          "archiveName": "东屿资料馆",
+          "licenseId": "LIC-A-SP",
+          "territoryName": "澜州都会放映圈（虚构）",
+          "text": "《春分特快》澜州独占；初始独占截止 2026-12-19 22:30。",
+          "amendedBy": null
+        },
+        {
+          "archive": "b",
+          "archiveName": "西潮影像馆",
+          "licenseId": "LIC-B-SP",
+          "territoryName": "澜州都会放映圈（虚构）",
+          "text": "《春分列车》澜州独占；独占期至 2026-12-19 22:00；先授予顺位。",
+          "amendedBy": null
+        }
+      ],
+      "screenings": [
+        {
+          "screeningId": "SCR-A-SP-PM",
+          "archive": "a",
+          "archiveName": "东屿资料馆",
+          "sheetId": "ESH-A-20261219",
+          "start": "2026-12-19T14:30:00+08:00",
+          "end": "2026-12-19T16:20:00+08:00",
+          "sold": 41,
+          "status": "PAUSED"
+        },
+        {
+          "screeningId": "SCR-A-SP-EVE",
+          "archive": "a",
+          "archiveName": "东屿资料馆",
+          "sheetId": "ESH-A-20261219",
+          "start": "2026-12-19T19:30:00+08:00",
+          "end": "2026-12-19T21:20:00+08:00",
+          "sold": 77,
+          "status": "PAUSED"
+        },
+        {
+          "screeningId": "SCR-B-SP-EVE",
+          "archive": "b",
+          "archiveName": "西潮影像馆",
+          "sheetId": "ESH-B-20261219",
+          "start": "2026-12-19T20:00:00+08:00",
+          "end": "2026-12-19T21:40:00+08:00",
+          "sold": 102,
+          "status": "PLAYABLE"
+        }
+      ]
+    }
+  ]
+}

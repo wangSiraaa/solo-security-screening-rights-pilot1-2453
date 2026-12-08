@@ -13,24 +13,42 @@
 
 ```bash
 npm start
-# 打开 http://127.0.0.1:4318
+# 公众节目表： http://127.0.0.1:4318/public
+# 值班控制台： http://127.0.0.1:4318/desk.html
 ```
 
-另开终端运行无浏览器自检，并重新生成 `exports/`：
+服务启动时即准备种子排映，打开 `/public` 就能看到当前的公开节目表；根路径 `/` 会重定向到
+`/public`，公开访客默认只进入只读公众节目表，值班人员从 `/desk.html` 进入比对/排映控制台。
 
 ```bash
 npm test
 ```
+
+`npm test` 先跑内存系统断言（`scripts/selftest.js`，并生成 `exports/`），再起一个真实
+`server.js` 跑 HTTP 合同自检（`scripts/http-check.mjs`）：公开页内容、撤回退出、
+岗位可见性、幂等准备与首次传输体积。两者都为零依赖。
 
 自检会生成：
 
 - `exports/archive-a.json`、`exports/archive-b.json`：两馆最终单独导出；
 - `exports/trust.json`：回执/会话岗导出；
 - `exports/desk.json`：联合排映台导出；
+- `exports/public.json`、`exports/public-export.json`：公开节目表导出（撤回项已退出）；
 - `exports/governance.json`：架构与导出矩阵；
 - `exports/screening-sheets/*.csv`：几张本地电子放映单；
-- `exports/snapshots/01-initial-desk.json` 等：初始撞期、改名订正后、独占期缩短后的排映台快照；
+- `exports/snapshots/01-initial-desk.json` 等：初始撞期、改名订正后、独占期缩短后的排映台快照，
+  以及各阶段公开节目表快照（`04-initial-public.json` 等）；
 - `exports/export-matrix.md`：各岗位可单独导出/不能还原的资料。
+
+### 真实浏览器核对（可选）
+
+`scripts/browser-check.mjs` 用 `playwright-core` 在真实浏览器中核对公开页、撤回、
+岗位切换和首次传输体积。它不属于零依赖的 `npm test`，需在能启动 Chromium 的环境单独运行：
+
+```bash
+npm i playwright-core        # 另需 libnspr4/libnss3 等系统库
+node scripts/browser-check.mjs
+```
 
 也可以单独导入两馆目录样例：
 
@@ -73,21 +91,39 @@ curl -X POST http://127.0.0.1:4318/api/archives/b/import-sample
 
 ## 岗位导出边界
 
-- **东屿/西潮馆**：本馆原目录、自己的回执持执文本、完整许可（含 `feePrivate`、`internalNote`）、本馆放映单和确认记录；不能导出对馆目录、合同或散会句柄。
+- **公开岗位（公众/访客，只读）**：只看已获准公开的同版节目名、场次、时间和两馆准许公开的合同说明片段；**不**含未公开的本馆备注、私有费用、未确认同版的近似名；已撤回的发布包（含其标题、场次、见证）整体退出，公开页面与 `/public-export` 重新生成时都不再出现。
+- **值班内勤岗位（甲/乙馆）**：本馆原目录、自己的回执持执文本、完整许可（含 `feePrivate`、`internalNote`）、本馆放映单和确认记录；不能导出对馆目录、合同或散会句柄。
 - **回执/会话岗**：回执号、别名、内部版次封签、订正台账、见证状态、活动会话；最终活动会话为空。它不持有价格、完整合同、放映单或售票数。
 - **联合排映台**：确认同版后的 `confirmedReleases`、公开合同片段、最小放映字段（场次号、放映单号、起止时间、已售数）、工单与复办轮次。自检断言其 JSON 不含 `feePrivate`、`internalNote`、LT 近似名标题或 `RCPT-A-LT`。
 - **治理导出**：架构选择和完整导出矩阵。
 
+## 公开岗位与岗位切换合同
+
+- 公开页 `/public` 是**自包含单文档**：节目、场次、公开说明一次内联返回，不再取 JS/CSS/API。
+  首次打开公众节目表前的传输体积约 4.8KB，远低于旧版首次视图（shell+CSS+JS+初屏 API ≈ 58KB）。
+- 公开岗位是纯只读投影，`GET /public.json`、`GET /public-export`、`GET /api/public/:post` 均无写副作用；
+  打开或刷新公开页不会触发任何状态变更。
+- 控制台内的“公共岗位”标签与 `sessionStorage` 一起把岗位选择持久化：刷新、前进、后退、重复切换都回到同一岗位。
+- 所有岗位读取都走同一套**令牌+中止**合同：每次切换/刷新都会作废旧请求；只有仍是最新令牌且岗位未变时的响应才上屏。
+  迟到的“正常回复”、过期响应、旧缓存都被丢弃，绝不会用旧版本覆盖新岗位画面。
+- 一旦切到公开岗位，界面同步隐藏写操作与岗位导出、清空左侧值班计数/审计流，内存岗位缓存清空——
+  换到公开岗位后不再残留任何值班状态。合法值班岗位重新进入时恢复本馆备注与导出。
+
 ## 主要 HTTP 接口
 
 ```text
-POST /api/demo/reset-and-prepare
-POST /api/demo/correct-cut-and-replay      # CR-2026-011 + 新会话 + WO-HB-1212 复办
-POST /api/demo/shorten-sp-and-replay       # AMEND-LIC-A-SP-01 + WO-SP-1219 复办
-POST /api/work-orders/:id/recheck-alone    # 方案 B 下返回 409
-GET  /api/role/:post                       # archive-a | archive-b | trust | desk | governance
-GET  /api/export/:post                     # 同数据并带下载文件名
-POST /api/archives/:side/import-catalog    # body 为目录数组或 { catalog: [...] }
+GET  /public                              # 公开节目表（自包含单文档）
+GET  /public.json                         # 公开投影（无写副作用）
+GET  /public-export                       # 公开导出（重新生成，撤回项已退出）
+GET  /api/public/:post                    # 甲/乙馆值班可见的公开场次（仅本馆场次）
+POST /api/demo/reset-and-prepare          # 幂等：已准备则直接返回，不重跑/叠加
+POST /api/demo/reset                      # 显式重置
+POST /api/demo/correct-cut-and-replay     # CR-2026-011 + 新会话 + WO-HB-1212 复办
+POST /api/demo/shorten-sp-and-replay      # AMEND-LIC-A-SP-01 + WO-SP-1219 复办
+POST /api/work-orders/:id/recheck-alone   # 方案 B 下返回 409
+GET  /api/role/:post                      # archive-a | archive-b | trust | desk | governance
+GET  /api/export/:post                    # 同数据并带下载文件名
+POST /api/archives/:side/import-catalog   # body 为目录数组或 { catalog: [...] }
 ```
 
 细粒度会话接口也已保留：`/api/sessions/open`、`/api/sessions/:id/submit`、`/api/sessions/:id/confirm`、`/api/sessions/:id/acknowledge`、`/api/sessions/:id/close`。
@@ -95,12 +131,15 @@ POST /api/archives/:side/import-catalog    # body 为目录数组或 { catalog: 
 ## 文件结构
 
 ```text
-server.js                  零依赖 HTTP 服务/静态页面
-src/system.js              状态、比对、边界投影、工单复办和场景规则
-public/                    本地控制台页面
+server.js                  零依赖 HTTP 服务/公开页/岗位校验入口
+src/system.js              状态、比对、边界投影、公开投影、工单复办和场景规则
+public/desk.html           值班控制台页面（含“公共岗位”切换）
+public/app.js              控制台：令牌+中止的岗位切换、同步公开岗位锁
+public/styles.css          控制台样式
 imports/                   两馆分别导入的目录 JSON 样例
-scripts/selftest.js        断言 + 生成 exports/
-exports/                   最近一次自检生成的岗位导出和快照
+scripts/selftest.js        断言 + 生成 exports/（零依赖）
+scripts/browser-check.mjs  可选的真实浏览器核对（需 playwright-core）
+exports/                   最近一次自检生成的岗位导出/公开导出和快照
 ```
 
 这是逻辑边界清晰的单机模拟：所有状态在同一个 Node 进程中，便于审计和测试。真实部署若要满足更强的岗位隔离，应把两馆原册、受托回执服务和排映台拆成独立进程/存储，并把这里的不透明封签替换成双方认可的密码学 PSI/签名见证或保管室方案。

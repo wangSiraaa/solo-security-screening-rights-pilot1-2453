@@ -43,6 +43,8 @@ function seedState() {
   return {
     architecture: ARCHITECTURE,
     seq: 0,
+    revision: 0,
+    prepared: false,
     activeSessionId: null,
     sessions: {},
     receipts: [
@@ -269,6 +271,12 @@ function seedState() {
 
 export const EXPORT_MATRIX = [
   {
+    post: 'public',
+    name: '公开岗位（公众只读）',
+    aloneCanExport: ['已获准公开的同版节目名', '已获准公开的场次与起止时间', '两馆准许公开的合同说明片段'],
+    aloneCannotReconstruct: ['未公开的本馆内部备注', '合同底价/私有费用', '未确认同版的近似名记录', '已撤回的场次与发布包'],
+  },
+  {
     post: 'archive-a',
     name: '东屿资料馆岗位',
     aloneCanExport: ['甲馆原目录', '甲馆原始许可合同（含底价/内部备注）', '甲馆电子放映单与售票数', '甲馆自己的比对确认记录', '排映台发给甲馆的工单状态'],
@@ -304,6 +312,7 @@ export function createSystem() {
 
   function log(scope, action, detail = {}) {
     state.events.push({ at: fmt(), scope, action, detail });
+    state.revision += 1;
   }
 
   function clone(value) {
@@ -782,6 +791,7 @@ export function createSystem() {
   }
 
   function runCorrectionAndReplayHb() {
+    assert(state.prepared, '请先完成初始比对与排映');
     const correction = correctHbToAlternateCut();
     // 方案 B：仅凭旧案号不能重算同版；两馆必须用新回执，仅针对原 HB 候选再开一次性会话。
     const round = runFullComparisonRound({
@@ -803,6 +813,7 @@ export function createSystem() {
   }
 
   function shortenSpExclusivityToBeforeEvening() {
+    assert(state.prepared, '请先完成初始比对与排映');
     const targetEnd = '2026-12-19T18:00:00+08:00';
     const lic = state.archives.a.licenses.find((l) => l.id === 'LIC-A-SP');
     let amendment = state.corrections.find((c) => c.id === 'AMEND-LIC-A-SP-01');
@@ -863,8 +874,77 @@ export function createSystem() {
     return clone({ session });
   }
 
+  function activeWorkOrdersFor(workKey) {
+    return state.desk.workOrders.filter((wo) => wo.workKey === workKey);
+  }
+
+  // 从排映台公开状态投影出“排映面”：只取命名的节目、场次和公开说明。
+  // 撤回的发布包（如 REL-HB）整体退出：标题、片段、场次和发布包标识都不留在公开投影里。
+  // 值班岗位（archive-a/b）只看到属于本馆的场次，而非对馆放映单。
+  function publicWorksFor(post) {
+    const sideFilter = post === 'archive-a' ? 'a' : post === 'archive-b' ? 'b' : null;
+    const works = state.desk.releases
+      .filter((r) => r.status === 'ACTIVE' && r.agreedTitle)
+      .map((r) => {
+        const submissions = state.desk.screeningSubmissions.filter((s) => s.releaseId === r.releaseId);
+        const submissionsBySide = sideFilter
+          ? submissions.filter((s) => s.archive === sideFilter)
+          : submissions;
+        const workOrders = activeWorkOrdersFor(r.workKey);
+        const pauseIds = [...new Set(workOrders.filter((wo) => wo.status === 'PAUSED').flatMap((wo) => wo.targetScreeningIds || []))];
+        const releasedIds = new Set(
+          workOrders
+            .filter((wo) => wo.status === 'LIFTED_DIFFERENT_CUT' || wo.status === 'LIFTED')
+            .flatMap((wo) => (wo.rounds || []).flatMap((r) => (r.screeningDecisions || []).map((d) => d.screeningId))),
+        );
+        const screeningStatus = (s) => {
+          if (pauseIds.includes(s.screeningId)) return 'PAUSED';
+          if (releasedIds.has(s.screeningId)) return 'RELEASED_FROM_HOLD';
+          return 'PLAYABLE';
+        };
+        return {
+          releaseId: r.releaseId,
+          workKey: r.workKey,
+          title: r.agreedTitle,
+          witnessId: r.witnessId,
+          confirmedAt: r.confirmedAt,
+          publicNotes: r.publicFragments.map((f) => ({
+            archive: f.archive,
+            archiveName: f.archive === 'a' ? state.archives.a.name : state.archives.b.name,
+            licenseId: f.licenseId,
+            territoryName: f.territoryName,
+            text: f.allowedPublicText,
+            amendedBy: f.amendedBy || null,
+          })),
+          screenings: submissionsBySide.map((s) => ({
+            screeningId: s.screeningId,
+            archive: s.archive,
+            archiveName: s.archive === 'a' ? state.archives.a.name : state.archives.b.name,
+            sheetId: s.sheetId,
+            start: s.start,
+            end: s.end,
+            sold: s.sold,
+            status: screeningStatus(s),
+          })),
+        };
+      });
+    return {
+      updatedAt: fmt(),
+      post: post || 'public',
+      view: sideFilter ? { side: sideFilter, restricted: true } : { side: null, restricted: false },
+      works,
+    };
+  }
+
+  function sideOf(screeningId) {
+    if (String(screeningId).startsWith('SCR-A')) return state.archives.a;
+    if (String(screeningId).startsWith('SCR-B')) return state.archives.b;
+    return null;
+  }
+
   function roleExport(role) {
     const at = fmt();
+    const revision = state.revision;
     if (role === 'archive-a' || role === 'archive-b') {
       const side = role === 'archive-a' ? 'a' : 'b';
       const archive = state.archives[side];
@@ -873,6 +953,7 @@ export function createSystem() {
       state.receipts.filter((r) => r.archive === side).forEach((r) => receiptIds.add(r.id));
       return {
         exportedAt: at,
+        revision,
         post: role,
         architecture: ARCHITECTURE,
         postName: archive.name,
@@ -887,6 +968,7 @@ export function createSystem() {
     if (role === 'trust') {
       return {
         exportedAt: at,
+        revision,
         post: 'trust',
         architecture: ARCHITECTURE,
         activeOneTimeSessions: clone(Object.values(state.sessions)),
@@ -899,6 +981,7 @@ export function createSystem() {
     if (role === 'desk') {
       return {
         exportedAt: at,
+        revision,
         post: 'desk',
         architecture: ARCHITECTURE,
         protocol: clone(state.desk.protocol),
@@ -909,9 +992,24 @@ export function createSystem() {
         boundary: EXPORT_MATRIX.find((x) => x.post === 'desk'),
       };
     }
+    if (role === 'public') {
+      return {
+        ...publicWorksFor('public'),
+        exportedAt: at,
+        revision,
+        architecture: ARCHITECTURE,
+        boundary: {
+          post: 'public',
+          name: '公开岗位（公众只读）',
+          aloneCanExport: ['已获准公开的同版节目名', '已获准公开的场次与时间', '两馆准许公开的合同说明片段'],
+          aloneCannotReconstruct: ['未公开的本馆备注', '私有费用', '未确认同版的近似名', '已撤回的场次与发布包'],
+        },
+      };
+    }
     if (role === 'governance') {
       return {
         exportedAt: at,
+        revision,
         architecture: ARCHITECTURE,
         choice: 'B：各馆只持本地原册，一次性会话比对、分别确认，散会删除跨轮标识。',
         rejectedAlternative: 'A：双方认可的保管室暂存原目录并可凭案号复查误配；本样例不采用该集中留存路径。',
@@ -945,15 +1043,19 @@ export function createSystem() {
   }
 
   function prepareInitialCollision() {
+    if (state.prepared) return { ok: true, alreadyPrepared: true };
     const comparison = runFullComparisonRound({ purpose: 'INITIAL_THREE_PROGRAMS' });
     dispatchToDesk();
     const adjudications = adjudicateAll({ trigger: 'INITIAL_LOCAL_SCREENING_SHEETS' });
+    state.prepared = true;
     return { comparison, adjudications };
   }
 
   function overviewForUi() {
     return {
       architecture: ARCHITECTURE,
+      revision: state.revision,
+      prepared: state.prepared,
       activeSession: state.activeSessionId ? sessionView(state.activeSessionId) : null,
       events: clone(state.events.slice(-80)),
       counts: {
@@ -961,6 +1063,7 @@ export function createSystem() {
         catalogB: state.archives.b.catalog.length,
         activeSessions: Object.keys(state.sessions).length,
         deskReleases: state.desk.releases.length,
+        activeReleases: state.desk.releases.filter((r) => r.status === 'ACTIVE').length,
         workOrders: state.desk.workOrders.length,
         corrections: state.corrections.length,
       },
@@ -985,9 +1088,11 @@ export function createSystem() {
     attemptCaseNumberOnlyRecheck,
     reviewPackage,
     roleExport,
+    publicWorksFor,
     overviewForUi,
     prepareInitialCollision,
     titleSimilarity,
+    revision: () => state.revision,
     // 测试/脚本可直接读取投影，不直接暴露可变 state。
     _debugState: () => state,
   };

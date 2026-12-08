@@ -6,7 +6,9 @@
   "description": "本地目录比对服务与联合排映台模拟（一次性会话方案）",
   "scripts": {
     "start": "node server.js",
-    "test": "node scripts/selftest.js",
+    "test": "node scripts/selftest.js && node scripts/http-check.mjs",
+    "test:http": "node scripts/http-check.mjs",
+    "test:browser": "node scripts/browser-check.mjs",
     "demo": "node scripts/selftest.js"
   },
   "engines": {

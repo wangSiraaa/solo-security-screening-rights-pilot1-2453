@@ -1,9 +1,25 @@
 {
-  "exportedAt": "2026-11-27T01:56:16.816Z",
+  "exportedAt": "2026-12-08T20:13:00.552Z",
+  "revision": 16,
   "architecture": "ONE_TIME_LOCAL_LEDGER",
   "choice": "B：各馆只持本地原册，一次性会话比对、分别确认，散会删除跨轮标识。",
   "rejectedAlternative": "A：双方认可的保管室暂存原目录并可凭案号复查误配；本样例不采用该集中留存路径。",
   "exportMatrix": [
+    {
+      "post": "public",
+      "name": "公开岗位（公众只读）",
+      "aloneCanExport": [
+        "已获准公开的同版节目名",
+        "已获准公开的场次与起止时间",
+        "两馆准许公开的合同说明片段"
+      ],
+      "aloneCannotReconstruct": [
+        "未公开的本馆内部备注",
+        "合同底价/私有费用",
+        "未确认同版的近似名记录",
+        "已撤回的场次与发布包"
+      ]
+    },
     {
       "post": "archive-a",
       "name": "东屿资料馆岗位",

@@ -1,5 +1,6 @@
 {
-  "exportedAt": "2026-11-27T01:56:16.816Z",
+  "exportedAt": "2026-12-08T20:13:00.552Z",
+  "revision": 16,
   "post": "archive-b",
   "architecture": "ONE_TIME_LOCAL_LEDGER",
   "postName": "西潮影像馆",
@@ -64,7 +65,7 @@
       "archive": "b",
       "alias": "夜航雾港（导演剪辑版）",
       "status": "VALID",
-      "issuedAt": "2026-11-27T01:56:16.813Z",
+      "issuedAt": "2026-12-08T20:13:00.549Z",
       "correctionOrderId": "CR-2026-011",
       "statement": "卖方订正回执：旧别名误挂 4K 修复版，实际对应另一剪辑版。"
     }
@@ -162,28 +163,28 @@
       "pairId": "P-HB",
       "workKey": "HB",
       "result": "SAME_EDITION_HIT_CONFIRMED",
-      "confirmedAt": "2026-11-27T01:56:16.811Z",
+      "confirmedAt": "2026-12-08T20:13:00.546Z",
       "sessionPurpose": "INITIAL_THREE_PROGRAMS"
     },
     {
       "pairId": "P-LT",
       "workKey": "LT",
       "result": "NOT_SAME_EDITION_ACKNOWLEDGED",
-      "acknowledgedAt": "2026-11-27T01:56:16.812Z",
+      "acknowledgedAt": "2026-12-08T20:13:00.546Z",
       "sessionPurpose": "INITIAL_THREE_PROGRAMS"
     },
     {
       "pairId": "P-SP",
       "workKey": "SP",
       "result": "SAME_EDITION_HIT_CONFIRMED",
-      "confirmedAt": "2026-11-27T01:56:16.812Z",
+      "confirmedAt": "2026-12-08T20:13:00.547Z",
       "sessionPurpose": "INITIAL_THREE_PROGRAMS"
     },
     {
       "pairId": "P-HB",
       "workKey": "HB",
       "result": "NOT_SAME_EDITION_ACKNOWLEDGED",
-      "acknowledgedAt": "2026-11-27T01:56:16.813Z",
+      "acknowledgedAt": "2026-12-08T20:13:00.549Z",
       "sessionPurpose": "CORRECTION_CR-2026-011_WO-HB-1212"
     }
   ],

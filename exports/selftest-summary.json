@@ -31,6 +31,21 @@
     "exports/archive-b.json",
     "exports/trust.json",
     "exports/desk.json",
-    "exports/governance.json"
-  ]
+    "exports/governance.json",
+    "exports/public.json",
+    "exports/public-export.json"
+  ],
+  "publicBoard": {
+    "activeWorks": [
+      "SP"
+    ],
+    "withdrawn": [
+      "REL-HB"
+    ],
+    "screeningStatus": {
+      "SCR-A-SP-PM": "PAUSED",
+      "SCR-A-SP-EVE": "PLAYABLE",
+      "SCR-B-SP-EVE": "PLAYABLE"
+    }
+  }
 }

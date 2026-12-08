@@ -19,6 +19,16 @@ const writeJson = async (relative, value) => {
   await writeFile(path, `${JSON.stringify(value, null, 2)}\n`, 'utf8');
 };
 
+function publicProjection(role) {
+  return system.publicWorksFor(role);
+}
+function workByKey(projection, workKey) {
+  return projection.works.find((w) => w.workKey === workKey);
+}
+function publicText(projection) {
+  return JSON.stringify(projection);
+}
+
 function latestRound(wo) {
   return wo.rounds.at(-1);
 }
@@ -58,6 +68,28 @@ let archiveB = system.roleExport('archive-b');
 assert.equal(archiveA.electronicScreeningSheets.find((s) => s.id === 'SCR-B-HB'), undefined);
 assert.equal(archiveB.electronicScreeningSheets.find((s) => s.id === 'SCR-A-HB'), undefined);
 
+// 1b. 公开岗位：已获准公开的节目与场次可见；未公开备注、私有费用不可见。
+let publicView = publicProjection('public');
+await writeJson('snapshots/04-initial-public.json', publicView);
+assert.equal(publicView.works.length, 2, '公开节目表只应含 HB、SP');
+const hbPublic = workByKey(publicView, 'HB');
+const spPublic = workByKey(publicView, 'SP');
+assert.ok(hbPublic && spPublic, 'HB、SP 均应在公开节目表');
+assert.ok(hbPublic.screenings.some((s) => s.screeningId === 'SCR-B-HB' && s.status === 'PAUSED'));
+assert.ok(hbPublic.screenings.some((s) => s.screeningId === 'SCR-A-HB' && s.status === 'PLAYABLE'));
+assert.ok(!workByKey(publicView, 'LT'), '近似名 LT 不应出现在公开节目表');
+const publicText0 = publicText(publicView);
+assert.ok(!publicText0.includes('feePrivate') && !publicText0.includes('internalNote'), '公开节目表不得含私有费用/内部备注');
+assert.ok(!publicText0.includes('午夜信笺') && !publicText0.includes('午夜信札'), '公开节目表不得含近似名');
+assert.ok(!publicText0.includes('RCPT-A-LT') && !publicText0.includes('RCPT-B-LT'), '公开节目表不得含非重合回执');
+assert.ok(!publicText0.includes('采购底价'), '公开节目表不得含底价文本');
+
+// 值班岗位下有本馆可见性：甲馆只见 A 场，乙馆只见 B 场；未公开备注仍属本馆合法可见。
+const aStaffView = publicProjection('archive-a');
+assert.ok(workByKey(aStaffView, 'HB').screenings.every((s) => s.archive === 'a'), '甲馆岗位不应看到乙馆放映单');
+const bStaffView = publicProjection('archive-b');
+assert.ok(workByKey(bStaffView, 'HB').screenings.every((s) => s.archive === 'b'), '乙馆岗位不应看到甲馆放映单');
+
 // 2. 改名/版次订正为不同剪辑版；方案 B 必须重开 bilateral session 并复办原 WO。
 const correction = system.runCorrectionAndReplayHb();
 desk = system.roleExport('desk');
@@ -71,6 +103,20 @@ assert.equal(latestRound(hbAfterCut).reasonCode, 'DIFFERENT_CUT');
 const bHb = system.roleExport('archive-b').electronicScreeningSheets.find((s) => s.id === 'SCR-B-HB');
 assert.equal(bHb.holdStatus, 'PLAYABLE_AFTER_RECHECK');
 assert.equal(bHb.deskWorkOrderId, 'WO-HB-1212');
+
+// HB 撤回后，公开节目表必须整包退出：不再有 HB 标题/场次/见证，只有撤回记录。
+publicView = publicProjection('public');
+await writeJson('snapshots/05-after-cut-correction-public.json', publicView);
+assert.ok(!workByKey(publicView, 'HB'), '撤回的 HB 发布包不得继续出现在公开节目表');
+assert.ok(workByKey(publicView, 'SP'), 'SP 仍应保留在公开节目表');
+const publicText1 = publicText(publicView);
+assert.ok(!publicText1.includes('SCR-B-HB'), '已撤回场次不得残留在公开节目表');
+assert.ok(!publicText1.includes('雾港回声') && !publicText1.includes('夜航雾港'), '已撤回节目名不得残留在公开节目表');
+assert.ok(!publicText1.includes('REL-HB') && !publicText1.includes('WIT-0002'), '撤回发布包/被推翻见证不得残留在公开投影');
+assert.deepEqual(publicView.works.map((w) => w.workKey), ['SP'], '撤回后公开投影只应保留 SP');
+
+// 值班内勤视图：合法值班者仍可读取获准的本馆备注（此处以本馆完整合同为准）。
+assert.ok(system.roleExport('archive-a').originalLicenses.some((l) => l.internalNote.includes('甲馆首任独占')), '甲馆值班视图应保留本馆内部备注');
 
 const trustAfterCorrection = system.roleExport('trust');
 assert.equal(trustAfterCorrection.activeOneTimeSessions.length, 0, '散会后不得保留活动会话');
@@ -101,15 +147,27 @@ const eve = archiveA.electronicScreeningSheets.find((s) => s.id === 'SCR-A-SP-EV
 assert.equal(pm.holdStatus, 'PAUSED_FOR_RIGHTS_COLLISION');
 assert.equal(eve.holdStatus, 'PLAYABLE_AFTER_RECHECK');
 
-// 4. 最终四岗导出。
+// SP 订正后公开节目表跟随新版本：下午场暂停、晚场可放映。
+publicView = publicProjection('public');
+await writeJson('snapshots/06-after-exclusivity-amendment-public.json', publicView);
+const spAfter = workByKey(publicView, 'SP');
+assert.equal(spAfter.screenings.find((s) => s.screeningId === 'SCR-A-SP-PM').status, 'PAUSED');
+assert.equal(spAfter.screenings.find((s) => s.screeningId === 'SCR-A-SP-EVE').status, 'PLAYABLE');
+
+// 4. 最终四岗导出 + 公开节目表导出。
 const finalExports = {
   'archive-a.json': system.roleExport('archive-a'),
   'archive-b.json': system.roleExport('archive-b'),
   'trust.json': system.roleExport('trust'),
   'desk.json': desk,
   'governance.json': system.roleExport('governance'),
+  'public.json': publicView,
 };
 for (const [name, data] of Object.entries(finalExports)) await writeJson(name, data);
+// 独立的公开东/西潮岗位投影与公开导出（重新生成，可单独核对）。
+await writeJson('public-export.json', system.roleExport('public'));
+await writeJson('snapshots/07-final-public-staff-a.json', system.publicWorksFor('archive-a'));
+await writeJson('snapshots/08-final-public-staff-b.json', system.publicWorksFor('archive-b'));
 
 // 5. 边界断言：排映台不得见全合同/非重合目录；各馆不得导出对馆原册。
 const deskText = JSON.stringify(desk);
@@ -119,10 +177,17 @@ assert.ok(!deskText.includes('午夜信笺'), '排映台不得见 A 馆非重合
 assert.ok(!deskText.includes('午夜信札'), '排映台不得见 B 馆非重合 LT 目录标题');
 assert.ok(!deskText.includes('RCPT-A-LT'), '排映台不得见非重合回执号');
 
+// 公开导出同样执行这些边界，并在撤回后不含 HB 场次/标题。
+const finalPublicText = JSON.stringify(finalExports['public.json']);
+assert.ok(!finalPublicText.includes('feePrivate') && !finalPublicText.includes('internalNote'));
+assert.ok(!finalPublicText.includes('RCPT-A-LT') && !finalPublicText.includes('午夜信笺') && !finalPublicText.includes('午夜信札'));
+assert.ok(!finalPublicText.includes('SCR-B-HB') && !finalPublicText.includes('夜航雾港'), '公开导出不得含已撤回场次');
+const publicExportText = JSON.stringify(system.roleExport('public'));
+assert.ok(!publicExportText.includes('SCR-B-HB') && !publicExportText.includes('WIT-0002') && !publicExportText.includes('REL-HB'), '公开导出不得残留撤回项');
+
 const aText = JSON.stringify(finalExports['archive-a.json']);
 assert.ok(!aText.includes('B-CAT-'), '甲馆导出不得含乙馆目录行号');
-assert.ok(!aText.includes('LIC-B-'), '甲馆导出不得含乙馆合同');
-const bText = JSON.stringify(finalExports['archive-b.json']);
+assert.ok(!aText.includes('LIC-B-'), '甲馆导出不得含乙馆合同');const bText = JSON.stringify(finalExports['archive-b.json']);
 assert.ok(!bText.includes('A-CAT-'), '乙馆导出不得含甲馆目录行号');
 assert.ok(!bText.includes('LIC-A-'), '乙馆导出不得含甲馆合同');
 const trustText = JSON.stringify(finalExports['trust.json']);
@@ -148,7 +213,7 @@ const matrixMd = [
   '# 各岗位最终可单独导出的资料',
   '',
   ...EXPORT_MATRIX.flatMap((row) => [
-    `## ${row.postName} (` + '`' + row.post + '`)',
+    `## ${row.name} (` + '`' + row.post + '`)',
     '',
     '**可以单独导出：**',
     ...row.aloneCanExport.map((x) => `- ${x}`),
@@ -173,7 +238,16 @@ const summary = {
     paused: ['SCR-A-SP-PM 14:30-16:20'],
     playable: ['SCR-A-SP-EVE 19:30-21:20'],
   },
-  exports: Object.keys(finalExports).map((f) => `exports/${f}`),
+  exports: Object.keys(finalExports).map((f) => `exports/${f}`).concat('exports/public-export.json'),
+  publicBoard: {
+    activeWorks: publicView.works.map((w) => w.workKey),
+    withdrawn: ['REL-HB'],
+    screeningStatus: {
+      'SCR-A-SP-PM': spAfter.screenings.find((s) => s.screeningId === 'SCR-A-SP-PM').status,
+      'SCR-A-SP-EVE': spAfter.screenings.find((s) => s.screeningId === 'SCR-A-SP-EVE').status,
+      'SCR-B-SP-EVE': spAfter.screenings.find((s) => s.screeningId === 'SCR-B-SP-EVE').status,
+    },
+  },
 };
 await writeJson('selftest-summary.json', summary);
 

@@ -2,20 +2,66 @@ const roleCache = new Map();
 let activeTab = 'desk';
 let aloneResult = null;
 
+// 岗位切换/刷新/重复点击都通过这一组令牌裁决“谁的结果可以上屏”。
+// 只有最新一次请求的 revision 与令牌都仍是最新时，响应才被接受；
+// 旧页面状态（过期响应、迟到的正常回复）一律丢弃，绝不会覆盖新岗位画面。
+let navToken = 0;
+const aborters = new Map();
+let publicLocked = false;
+
+// 岗位选择在会话内持久化；刷新、前进、后退都回到同一岗位与同一合同。
+const POST_STORE_KEY = 'screening-post';
+const VALID_POSTS = new Set(['desk', 'archive-a', 'archive-b', 'trust', 'governance', 'public']);
+
+function readStoredPost() {
+  try {
+    const raw = window.sessionStorage.getItem(POST_STORE_KEY);
+    return VALID_POSTS.has(raw) ? raw : null;
+  } catch {
+    return null;
+  }
+}
+
+function storePost(tab) {
+  try { window.sessionStorage.setItem(POST_STORE_KEY, tab); } catch { /* ignore */ }
+}
+
 const $ = (selector) => document.querySelector(selector);
 const roleView = $('#role-view');
 const exportLink = $('#export-link');
 const viewTitle = $('#view-title');
 
 async function api(path, options = {}) {
-  const res = await fetch(path, {
+  const init = {
     headers: { 'content-type': 'application/json' },
     ...options,
     body: options.body ? JSON.stringify(options.body) : undefined,
-  });
+  };
+  if (options.signal) init.signal = options.signal;
+  const res = await fetch(path, init);
   const body = await res.json().catch(() => ({}));
   if (!res.ok && !body.code) throw new Error(body.error || `请求失败 ${res.status}`);
   return { ok: res.ok, status: res.status, body };
+}
+
+function cancelAllLoads() {
+  for (const controller of aborters.values()) controller.abort();
+  aborters.clear();
+}
+
+function beginRequest(key) {
+  cancelAllLoads();
+  aborters.set(key, new AbortController());
+  navToken += 1;
+  return { token: navToken, signal: aborters.get(key).signal };
+}
+
+function isCurrent(token, tab) {
+  return token === navToken && tab === activeTab;
+}
+
+function renderJobError(message) {
+  roleView.innerHTML = `<p class="notice warn">${esc(message)}</p>`;
 }
 
 function esc(value) {
@@ -52,6 +98,7 @@ const STATUS_META = {
   WITHDRAWN_DIFFERENT_CUT: ['已撤回：不同剪辑版', 'neutral'],
   PENDING_CORRECTION_RECHECK: ['待订正复办', 'pending'],
   PLAYABLE: ['可播放', 'play'],
+  RELEASED_FROM_HOLD: ['解除暂停，可播放', 'play'],
   PROCEED_FIRST_GRANT: ['先授予，继续', 'proceed'],
   PAUSE: ['暂停本场', 'pause'],
   SCHEDULED: ['已排期', 'neutral'],
@@ -82,8 +129,7 @@ function setNotice(type, html) {
   $('#action-result').innerHTML = `<div class="notice ${type}">${html}</div>`;
 }
 
-async function loadOverview() {
-  const { body } = await api('/api/overview');
+function renderOverview(body) {
   $('#counts').innerHTML = `
     <div class="count"><b>${body.counts.catalogA}</b><span>甲馆目录</span></div>
     <div class="count"><b>${body.counts.catalogB}</b><span>乙馆目录</span></div>
@@ -97,26 +143,125 @@ async function loadOverview() {
   `).join('');
 }
 
-async function loadTab(tab = activeTab) {
+async function loadOverview(signal) {
+  const { body } = await api('/api/overview', signal ? { signal } : {});
+  renderOverview(body);
+}
+
+function renderPublicBoard(p) {
+  const works = p.works;
+  const worksHtml = works.length
+    ? works.map((w) => {
+      const notes = w.publicNotes.map((n) => `
+        <li><span class="tag">${esc(n.archiveName)} · ${esc(n.licenseId)}</span> ${esc(n.territoryName ? `${n.territoryName}；` : '')}${esc(n.text)}</li>`).join('');
+      const rows = w.screenings.map((s) => `
+        <tr>
+          <td>${esc(s.archiveName)}</td>
+          <td><code>${esc(s.screeningId)}</code><div class="muted">放映单 ${esc(s.sheetId)}</div></td>
+          <td>${dayTime(s.start)}<div class="muted">至 ${dayTime(s.end)}</div></td>
+          <td>${badge(s.status)}</td>
+        </tr>`).join('');
+      return `
+        <article class="wo" id="public-work-${esc(w.workKey)}" data-release="${esc(w.releaseId)}" data-witness="${esc(w.witnessId)}">
+          <div class="wo-head"><h4>${esc(w.title)}</h4>${badge('ACTIVE')}</div>
+          <p class="muted">发布包 <code>${esc(w.releaseId)}</code> · 同版见证 <code>${esc(w.witnessId)}</code> · 确认于 ${dt(w.confirmedAt)}</p>
+          <div class="table-wrap"><table>
+            <thead><tr><th>馆别</th><th>场次</th><th>时间</th><th>状态</th></tr></thead>
+            <tbody>${rows}</tbody>
+          </table></div>
+          <h5>公开说明</h5>
+          <ul class="public-notes">${notes}</ul>
+        </article>`;
+    }).join('')
+    : '<p class="muted">当前没有已获准公开的场次。</p>';
+  const worksWithdrawnNote = '<div class="notice neutral">已撤回的场次与发布包不在此页出现；本屏只保留当前有效版本。</div>';
+  return `
+    <div class="notice info"><b>公开岗位：</b>只展示已获准公开的同版节目、场次与公开说明；未公开备注和已撤回场次不在本屏出现。</div>
+    ${worksWithdrawnNote}
+    <div id="public-board-list">${worksHtml}</div>`;
+}
+
+// 公开岗位安全闸门：一旦切到公开岗位，立刻同步清除屏上残留的值班状态——
+// 隐藏写操作与岗位导出、清空左侧计数/审计流，避免任何旧页面状态残留在公开岗位。
+function applyPublicChrome(isPublic) {
+  const writeButtons = ['#btn-prepare', '#btn-cut', '#btn-shorten', '#btn-alone', '#btn-refresh'];
+  writeButtons.forEach((sel) => { const el = $(sel); if (el) el.hidden = isPublic; });
+  const briefPanel = document.querySelector('.brief');
+  if (briefPanel) briefPanel.hidden = isPublic;
+  const exportLinkEl = $('#export-link');
+  if (exportLinkEl) exportLinkEl.hidden = isPublic;
+  if (isPublic) {
+    $('#counts') && ($('#counts').innerHTML = '');
+    $('#events') && ($('#events').innerHTML = '');
+  }
+  // 由公开岗位返回值班岗位时，重新拉回左侧计数/审计流（同一令牌合同下）。
+  if (!isPublic && publicLocked) {
+    const token = navToken;
+    api('/api/overview').then(({ body }) => {
+      if (navToken !== token || activeTab === 'public') return;
+      renderOverview(body);
+    }).catch(() => {});
+  }
+  publicLocked = isPublic;
+}
+
+function renderTab(body, tab) {
+  if (tab === 'desk') roleView.innerHTML = renderDesk(body);
+  else if (tab === 'archive-a' || tab === 'archive-b') roleView.innerHTML = renderArchive(body);
+  else if (tab === 'trust') roleView.innerHTML = renderTrust(body);
+  else if (tab === 'governance') roleView.innerHTML = renderGovernance(body);
+  else if (tab === 'public') roleView.innerHTML = renderPublicBoard(body);
+  if (tab === 'archive-a' || tab === 'archive-b') bindArchiveImport(tab);
+}
+
+async function loadTab(tab = activeTab, ctx = null) {
+  const isPublic = tab === 'public';
   activeTab = tab;
+  storePost(tab);
+  applyPublicChrome(isPublic);
   document.querySelectorAll('.tab').forEach((btn) => btn.classList.toggle('active', btn.dataset.tab === tab));
-  exportLink.href = `/api/export/${tab}`;
+  if (isPublic) {
+    exportLink.hidden = true;
+    exportLink.removeAttribute('href');
+  } else {
+    exportLink.hidden = false;
+    exportLink.href = `/api/export/${tab}`;
+  }
   const titles = {
     desk: '联合排映台：只见确认同版作品、公开片段、最小放映字段和工单',
     'archive-a': '东屿资料馆：本馆原册、完整合同与电子放映单',
     'archive-b': '西潮影像馆：本馆原册、完整合同与电子放映单',
     trust: '本地卖方回执/一次性会话岗：可见封签与订正，不见两馆放映单',
     governance: '岗位导出矩阵与凭案号单独复查结果',
+    public: '公开岗位：只读公开节目表，不持有值班备注、导出与写操作',
   };
   viewTitle.textContent = titles[tab];
   roleView.innerHTML = '<p class="muted">正在读取本岗导出视图…</p>';
-  const { body } = await api(`/api/role/${tab}`);
-  roleCache.set(tab, body);
-  if (tab === 'desk') roleView.innerHTML = renderDesk(body);
-  if (tab === 'archive-a' || tab === 'archive-b') roleView.innerHTML = renderArchive(body);
-  if (tab === 'trust') roleView.innerHTML = renderTrust(body);
-  if (tab === 'governance') roleView.innerHTML = renderGovernance(body);
-  if (tab === 'archive-a' || tab === 'archive-b') bindArchiveImport(tab);
+
+  const { token, signal } = ctx || beginRequest(`tab:${tab}`);
+  let body;
+  try {
+    const path = isPublic ? '/public.json' : `/api/role/${tab}`;
+    ({ body } = await api(path, { signal }));
+  } catch (error) {
+    if (error.name === 'AbortError') return; // 已被更新的岗位切换取代，丢弃。
+    if (!isCurrent(token, tab)) return;
+    renderJobError('读取失败，请刷新重试。');
+    return;
+  }
+  // 迟到的“正常回复”也不能上屏：过期令牌或岗位已切换则整体丢弃。
+  if (!isCurrent(token, tab)) return;
+
+  if (isPublic) {
+    // 换到公开岗位后，任何旧岗位缓存都必须清空，且不得再持有值班导出。
+    roleCache.clear();
+    exportLink.hidden = true;
+    exportLink.removeAttribute('href');
+  } else {
+    // 值班岗位每次切换都从服务端取最新版本，避免旧页面状态在后再上屏。
+    roleCache.set(tab, body);
+  }
+  renderTab(body, tab);
 }
 
 function bindArchiveImport(tab) {
@@ -128,6 +273,7 @@ function bindArchiveImport(tab) {
     try {
       const catalog = JSON.parse(await file.text());
       const { body } = await api(`/api/archives/${side}/import-catalog`, { method: 'POST', body: { catalog } });
+      if (activeTab !== tab) return;
       roleCache.set(tab, body);
       roleView.innerHTML = renderArchive(body);
       bindArchiveImport(tab);
@@ -138,12 +284,13 @@ function bindArchiveImport(tab) {
   });
   $('#catalog-sample')?.addEventListener('click', async () => {
     const { body } = await api(`/api/archives/${side}/import-sample`, { method: 'POST' });
+    // 只有仍停留在同一值班岗位时才允许上屏；切换后丢弃这次正常回复。
+    if (activeTab !== tab) return;
     roleCache.set(tab, body);
     roleView.innerHTML = renderArchive(body);
     bindArchiveImport(tab);
     const msg = $('#import-message');
     if (msg) msg.textContent = '内置样例目录已重新导入本岗。';
-    loadOverview();
   });
 }
 
@@ -347,15 +494,18 @@ document.querySelectorAll('.tab').forEach((btn) => {
 
 $('#btn-refresh').addEventListener('click', async () => {
   roleCache.clear();
-  await Promise.all([loadOverview(), loadTab(activeTab)]);
+  const ctx = beginRequest('refresh');
+  await Promise.all([loadOverview(ctx.signal), loadTab(activeTab, ctx)]);
 });
 
 $('#btn-prepare').addEventListener('click', async () => {
   try {
+    await api('/api/demo/reset', { method: 'POST' }).catch(() => {});
     const { body } = await api('/api/demo/reset-and-prepare', { method: 'POST' });
-    setNotice('ok', `已重置并完成初始比对：签发见证 ${body.comparison.closeSummary.issuedWitnessIds.join('、')}；排映台生成 ${body.adjudications.length} 份核查结果。`);
+    const witnesses = body.comparison?.closeSummary?.issuedWitnessIds?.join('、') || '无';
+    setNotice('ok', `已重置并完成初始比对：签发见证 ${witnesses}；排映台生成 ${(body.adjudications || []).length} 份核查结果。`);
     roleCache.clear();
-    await Promise.all([loadOverview(), loadTab(activeTab)]);
+    await Promise.all([loadOverview(), loadTab('desk')]);
   } catch (e) {
     setNotice('danger', esc(e.message));
   }
@@ -367,7 +517,6 @@ $('#btn-cut').addEventListener('click', async () => {
     setNotice('ok', `订正单 <code>${body.correction.id}</code> 已把回执改为 <code>${body.correction.newLock}</code>；新一次性会话无同版见证，原工单 <code>${body.workOrder.id}</code> 第 ${body.workOrder.rounds.length} 轮复办为 <b>${body.workOrder.status}</b>，原暂停场已解除。`);
     roleCache.clear();
     await Promise.all([loadOverview(), loadTab('desk')]);
-    document.querySelector('.tab[data-tab="desk"]').click();
   } catch (e) {
     setNotice('danger', `${esc(e.message)}。请先点击“重置并跑初始比对/排映”。`);
   }
@@ -382,7 +531,6 @@ $('#btn-shorten').addEventListener('click', async () => {
     setNotice('ok', `合同修订 <code>${body.amendment.id}</code> 后复办 <code>${body.workOrder.id}</code>：下午场 <b>${badge(pm.decision)}</b>，晚场 <b>${badge(eve.decision)}</b>。`);
     roleCache.clear();
     await Promise.all([loadOverview(), loadTab('desk')]);
-    document.querySelector('.tab[data-tab="desk"]').click();
   } catch (e) {
     setNotice('danger', `${esc(e.message)}。请先点击“重置并跑初始比对/排映”。`);
   }
@@ -395,12 +543,20 @@ $('#btn-alone').addEventListener('click', async () => {
   setNotice('warn', '接口返回 <code>409 NEEDS_BOTH_PARTIES</code>：可凭案号读旧卷，但不能仅凭案号重算同版；方案 B 必须两馆再次配合。');
 });
 
-(async function init() {
+async function init() {
   try {
+    // 幂等：服务端若已准备则直接返回，不会反复重置或叠加场次。
     await api('/api/demo/reset-and-prepare', { method: 'POST' });
-    await Promise.all([loadOverview(), loadTab('desk')]);
-    setNotice('info', '已自动载入种子并跑通初始流程。可依次点击上方三个订正/复查按钮。');
+    // 刷新/返回时回到上次岗位；公开岗位也照此恢复，绝不再上屏旧值班画面。
+    const startTab = readStoredPost() || 'desk';
+    await Promise.all([loadOverview(), loadTab(startTab)]);
+    if (startTab !== 'public') setNotice('info', '已自动载入种子并跑通初始流程。可依次点击上方三个订正/复查按钮。');
   } catch (e) {
     setNotice('danger', `初始化失败：${esc(e.message)}`);
   }
-})();
+}
+
+// 前进/后退：popstate 时按同一条令牌合同重放当前岗位，旧请求一律作废。
+window.addEventListener('popstate', () => { loadTab(activeTab); });
+
+init();

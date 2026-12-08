@@ -146,6 +146,8 @@ td.num { font-family: var(--mono); text-align: right; }
 .round { border-left: 3px solid var(--accent); background: #f8f5ed; padding: 10px 12px; border-radius: 8px; margin-top: 10px; }
 .round h5 { margin: 0 0 7px; font-size: 13px; }
 .pill-row { display: flex; flex-wrap: wrap; gap: 7px; margin: 8px 0; }
+.public-notes { margin: 0; padding-left: 18px; display: grid; gap: 6px; font-size: 13px; line-height: 1.55; }
+.public-notes .tag { color: var(--accent); font-weight: 700; }
 
 @media (max-width: 1100px) {
   .topbar { position: static; flex-direction: column; }
